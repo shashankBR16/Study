@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Hub — Personal Vault</title>
+    <style>
+      /* =========================================
+       1. DESIGN TOKENS (LIGHT & DARK THEMES)
+       ========================================= */
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-muted: #f1f5f9;
+        --text-primary: #0f172a;
+        --text-secondary: #64748b;
+        --border: #e2e8f0;
+        --accent: #4f46e5;
+        --accent-hover: #4338ca;
+        --accent-soft: #eef2ff;
+        --success-bg: #ecfdf5;
+        --success-text: #059669;
+        --error: #dc2626;
+        --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+        --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+        --radius-lg: 20px;
+        --radius-md: 14px;
+      }
+
+      [data-theme="dark"] {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-muted: #1e293b;
+        --text-primary: #f8fafc;
+        --text-secondary: #94a3b8;
+        --border: #1e293b;
+        --accent: #6366f1;
+        --accent-hover: #818cf8;
+        --accent-soft: rgba(99, 102, 241, 0.14);
+        --success-bg: rgba(16, 185, 129, 0.14);
+        --success-text: #34d399;
+        --error: #f87171;
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+      }
+
+      /* =========================================
+       2. MOBILE-FIRST BASE STYLES
+       ========================================= */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter,
+          sans-serif;
+        background-color: var(--bg);
+        color: var(--text-primary);
+        min-height: 100dvh;
+        line-height: 1.5;
+        transition:
+          background-color 0.25s ease,
+          color 0.25s ease;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* =========================================
+       3. PASSWORD LOCK SCREEN
+       ========================================= */
+      .lock-screen {
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .lock-card {
+        width: 100%;
+        max-width: 390px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 32px 24px;
+        box-shadow: var(--shadow-md);
+        text-align: center;
+      }
+
+      .lock-icon {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 18px;
+        border-radius: 16px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+      }
+
+      .lock-card h1 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 6px;
+      }
+
+      .lock-card p {
+        font-size: 0.92rem;
+        color: var(--text-secondary);
+        margin-bottom: 24px;
+      }
+
+      .input-group {
+        position: relative;
+        margin-bottom: 14px;
+      }
+
+      .input-group input {
+        width: 100%;
+        height: 50px;
+        padding: 0 48px 0 16px;
+        border-radius: var(--radius-md);
+        border: 1.5px solid var(--border);
+        background: var(--bg);
+        color: var(--text-primary);
+        font-size: 1rem;
+        outline: none;
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .input-group input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 4px var(--accent-soft);
+      }
+
+      .toggle-pw {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 6px;
+      }
+
+      .btn-primary {
+        width: 100%;
+        height: 50px;
+        border: none;
+        border-radius: var(--radius-md);
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background-color 0.2s ease,
+          transform 0.1s ease;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+      }
+
+      .btn-primary:active {
+        transform: scale(0.98);
+      }
+
+      .error-msg {
+        margin-top: 12px;
+        font-size: 0.88rem;
+        color: var(--error);
+        min-height: 20px;
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20%,
+        60% {
+          transform: translateX(-6px);
+        }
+        40%,
+        80% {
+          transform: translateX(6px);
+        }
+      }
+
+      .shake {
+        animation: shake 0.32s ease;
+      }
+
+      /* =========================================
+       4. MAIN DASHBOARD (MOBILE-FIRST)
+       ========================================= */
+      .app-container {
+        width: 100%;
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 20px 18px 48px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 20px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .brand h2 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .brand span {
+        font-size: 0.82rem;
+        color: var(--text-secondary);
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .icon-btn {
+        height: 40px;
+        padding: 0 12px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text-primary);
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .icon-btn:hover {
+        background: var(--surface-muted);
+      }
+
+      .hero {
+        margin-bottom: 24px;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--accent);
+        background: var(--accent-soft);
+        padding: 5px 12px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+
+      .hero h1 {
+        font-size: 1.65rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        margin-bottom: 6px;
+      }
+
+      .hero p {
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+      }
+
+      /* Subject Grid: 1 column on mobile */
+      .subject-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .subject-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 20px;
+        text-decoration: none;
+        color: inherit;
+        box-shadow: var(--shadow-sm);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .subject-card.active:hover {
+        transform: translateY(-3px);
+        border-color: var(--accent);
+        box-shadow: var(--shadow-md);
+      }
+
+      .subject-card.active:active {
+        transform: scale(0.99);
+      }
+
+      .subject-card.upcoming {
+        opacity: 0.65;
+        border-style: dashed;
+        cursor: default;
+        box-shadow: none;
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+
+      .subject-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+      }
+
+      .subject-card.upcoming .subject-icon {
+        background: var(--surface-muted);
+        color: var(--text-secondary);
+      }
+
+      .status-pill {
+        font-size: 0.74rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+
+      .status-ready {
+        background: var(--success-bg);
+        color: var(--success-text);
+      }
+
+      .status-soon {
+        background: var(--surface-muted);
+        color: var(--text-secondary);
+      }
+
+      .card-body h3 {
+        font-size: 1.12rem;
+        font-weight: 700;
+        margin-bottom: 6px;
+        letter-spacing: -0.01em;
+      }
+
+      .card-body p {
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+        margin-bottom: 18px;
+      }
+
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--accent);
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+
+      .subject-card.upcoming .card-footer {
+        color: var(--text-secondary);
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 40px;
+        font-size: 0.82rem;
+        color: var(--text-secondary);
+      }
+
+      /* =========================================
+       5. TABLET & LAPTOP RESPONSIVE BREAKPOINTS
+       ========================================= */
+      @media (min-width: 640px) {
+        .app-container {
+          padding: 32px 28px 60px;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .subject-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 20px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .subject-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= PASSWORD GATE ================= -->
+    <main id="lockScreen" class="lock-screen">
+      <section class="lock-card" id="lockCard">
+        <div class="lock-icon" aria-hidden="true">🔒</div>
+        <h1>Study Vault</h1>
+        <p>Enter your personal access password to open your study materials.</p>
+
+        <form id="loginForm" autocomplete="off">
+          <div class="input-group">
+            <input
+              type="password"
+              id="passwordInput"
+              placeholder="Enter password"
+              required
+              autofocus
+            />
+            <button type="button" id="togglePw" class="toggle-pw">Show</button>
+          </div>
+          <button type="submit" class="btn-primary">Unlock Vault</button>
+          <div id="errorMsg" class="error-msg" role="alert"></div>
+        </form>
+      </section>
+    </main>
+
+    <!-- ================= MAIN STUDY HUB ================= -->
+    <div id="appContent" class="app-container hidden">
+      <header class="topbar">
+        <div class="brand">
+          <h2>Study Vault</h2>
+          <span>Personal Archive</span>
+        </div>
+        <div class="topbar-actions">
+          <button
+            type="button"
+            id="themeToggle"
+            class="icon-btn"
+            title="Switch Theme"
+          >
+            🌙 Dark
+          </button>
+          <button
+            type="button"
+            id="lockBtn"
+            class="icon-btn"
+            title="Lock Vault"
+          >
+            🔒 Lock
+          </button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <span id="readyCounter" class="hero-badge">0 of 6 Subjects Ready</span>
+        <h1>My Study Materials</h1>
+        <p>Select a subject below to open your notes and guides.</p>
+      </section>
+
+      <main
+        id="subjectGrid"
+        class="subject-grid"
+        aria-label="Subjects List"
+      ></main>
+
+      <footer>Personal Study Hub • Accessible anywhere</footer>
+    </div>
+
+    <script>
+      /* =====================================================================
+       DEVELOPER CONFIGURATION (EDIT ONLY THIS SECTION)
+       ===================================================================== */
+
+      // 1. CHANGE YOUR PASSWORD HERE (Only editable inside this file)
+      const DEVELOPER_PASSWORD = "Sha2773";
+
+      // 2. MANAGE YOUR 6 SUBJECTS HERE
+      // - To connect a subject, put its HTML file name inside `file` (e.g., "python.html")
+      // - Leave `file: ""` for subjects you will add later
+      const SUBJECTS = [
+        {
+          title: "DBMS",
+          description: "Lecture notes, key concepts, and worked examples.",
+          icon: "📘",
+          file: "DBMS_GUIDE.html", // <-- Replace with your 1st HTML file name
+        },
+        {
+          title: "AI",
+          description: "Study guide, important questions, and quick revision.",
+          icon: "💻",
+          file: "AI_GUIDE.html", // <-- Replace with your 2nd HTML file name
+        },
+        {
+          title: "Subject 3",
+          description: "Materials will be uploaded soon.",
+          icon: "📊",
+          file: "", // <-- Add "subject3.html" when ready
+        },
+        {
+          title: "Subject 4",
+          description: "Materials will be uploaded soon.",
+          icon: "🧠",
+          file: "", // <-- Add "subject4.html" when ready
+        },
+        {
+          title: "Subject 5",
+          description: "Materials will be uploaded soon.",
+          icon: "🗄️",
+          file: "", // <-- Add "subject5.html" when ready
+        },
+        {
+          title: "Subject 6",
+          description: "Materials will be uploaded soon.",
+          icon: "📝",
+          file: "", // <-- Add "subject6.html" when ready
+        },
+      ];
+
+      /* =====================================================================
+       CORE APPLICATION LOGIC (NO NEED TO EDIT BELOW)
+       ===================================================================== */
+
+      const SESSION_KEY = "study_vault_unlocked";
+      const THEME_KEY = "study_vault_theme";
+
+      const lockScreen = document.getElementById("lockScreen");
+      const lockCard = document.getElementById("lockCard");
+      const appContent = document.getElementById("appContent");
+      const loginForm = document.getElementById("loginForm");
+      const passwordInput = document.getElementById("passwordInput");
+      const togglePw = document.getElementById("togglePw");
+      const errorMsg = document.getElementById("errorMsg");
+      const lockBtn = document.getElementById("lockBtn");
+      const themeToggle = document.getElementById("themeToggle");
+      const subjectGrid = document.getElementById("subjectGrid");
+      const readyCounter = document.getElementById("readyCounter");
+
+      // Render all 6 subject cards
+      function renderSubjects() {
+        subjectGrid.innerHTML = "";
+        let readyCount = 0;
+
+        SUBJECTS.forEach((subject, index) => {
+          const isReady = Boolean(subject.file && subject.file.trim() !== "");
+          if (isReady) readyCount++;
+
+          const card = document.createElement(isReady ? "a" : "div");
+          card.className = `subject-card ${isReady ? "active" : "upcoming"}`;
+
+          if (isReady) {
+            card.href = subject.file;
+          }
+
+          card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <div class="subject-icon" aria-hidden="true">${subject.icon}</div>
+              <span class="status-pill ${isReady ? "status-ready" : "status-soon"}">
+                ${isReady ? "Available" : "Slot " + (index + 1)}
+              </span>
+            </div>
+            <div class="card-body">
+              <h3>${subject.title}</h3>
+              <p>${subject.description}</p>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span>${isReady ? "Open Material" : "Coming Soon"}</span>
+            <span>${isReady ? "→" : "•"}</span>
+          </div>
+        `;
+
+          subjectGrid.appendChild(card);
+        });
+
+        readyCounter.textContent = `${readyCount} of ${SUBJECTS.length} Subjects Ready`;
+      }
+
+      // Unlock / Lock functions
+      function showApp() {
+        lockScreen.classList.add("hidden");
+        appContent.classList.remove("hidden");
+        renderSubjects();
+      }
+
+      function lockApp() {
+        sessionStorage.removeItem(SESSION_KEY);
+        passwordInput.value = "";
+        errorMsg.textContent = "";
+        appContent.classList.add("hidden");
+        lockScreen.classList.remove("hidden");
+        passwordInput.focus();
+      }
+
+      // Check if already unlocked in this browser tab session
+      if (sessionStorage.getItem(SESSION_KEY) === "true") {
+        showApp();
+      }
+
+      // Handle password submission
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (passwordInput.value === DEVELOPER_PASSWORD) {
+          sessionStorage.setItem(SESSION_KEY, "true");
+          errorMsg.textContent = "";
+          showApp();
+        } else {
+          errorMsg.textContent = "Incorrect password. Please try again.";
+          lockCard.classList.remove("shake");
+          void lockCard.offsetWidth; // Restart animation
+          lockCard.classList.add("shake");
+          passwordInput.select();
+        }
+      });
+
+      // Show / Hide password toggle
+      togglePw.addEventListener("click", () => {
+        const isHidden = passwordInput.type === "password";
+        passwordInput.type = isHidden ? "text" : "password";
+        togglePw.textContent = isHidden ? "Hide" : "Show";
+      });
+
+      // Lock button
+      lockBtn.addEventListener("click", lockApp);
+
+      // Light / Dark theme toggle
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem(THEME_KEY, theme);
+        themeToggle.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+      }
+
+      const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+      applyTheme(savedTheme);
+
+      themeToggle.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+    </script>
+  </body>
+</html>

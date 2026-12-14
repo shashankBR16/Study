@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24BCA 33: Artificial Intelligence — Complete Exam Hub (Bangalore University SEP)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-soft: #64748b;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-soft: #eef2ff;
+    --primary-border: #c7d2fe;
+    --emerald: #059669;
+    --emerald-soft: #ecfdf5;
+    --emerald-border: #a7f3d0;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --amber-border: #fde68a;
+    --rose: #e11d48;
+    --rose-soft: #fff1f2;
+    --rose-border: #fecdd3;
+    --code-bg: #1e293b;
+    --code-text: #f8fafc;
+    --shadow-sm: 0 1px 2px rgba(15,23,42,0.05);
+    --shadow-md: 0 4px 12px rgba(15,23,42,0.07);
+    --radius: 14px;
+    --radius-sm: 10px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-alt: #1e293b;
+    --border: #1f2937;
+    --border-strong: #334155;
+    --text: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --text-soft: #94a3b8;
+    --primary: #818cf8;
+    --primary-hover: #6366f1;
+    --primary-soft: rgba(99,102,241,0.16);
+    --primary-border: rgba(129,140,248,0.35);
+    --emerald: #34d399;
+    --emerald-soft: rgba(16,185,129,0.14);
+    --emerald-border: rgba(52,211,153,0.35);
+    --amber: #fbbf24;
+    --amber-soft: rgba(245,158,11,0.14);
+    --amber-border: rgba(251,191,36,0.35);
+    --rose: #fb7185;
+    --rose-soft: rgba(244,63,94,0.14);
+    --rose-border: rgba(251,113,133,0.35);
+    --code-bg: #020617;
+    --code-text: #e2e8f0;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+    --shadow-md: 0 6px 18px rgba(0,0,0,0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  /* Sticky Header */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 16px 10px;
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4f46e5, #059669);
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: -0.02em;
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text-soft);
+    font-weight: 500;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    justify-content: flex-end;
+    min-width: 220px;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    max-width: 340px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 8px 32px 8px 34px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .search-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+  }
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-soft);
+    pointer-events: none;
+  }
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-soft);
+    cursor: pointer;
+    font-size: 15px;
+    padding: 2px 6px;
+    display: none;
+  }
+  .search-clear.visible { display: block; }
+
+  .icon-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-alt);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  /* Mastery Progress Bar */
+  .mastery-bar-wrap {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .mastery-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .mastery-track {
+    flex: 1;
+    height: 7px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .mastery-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--emerald));
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .mastery-pct {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--emerald);
+    min-width: 36px;
+    text-align: right;
+  }
+
+  /* Nav Pills */
+  .nav-tabs {
+    margin-top: 10px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .nav-tab:hover { background: var(--surface-alt); color: var(--text); }
+  .nav-tab.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(79,70,229,0.28);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 16px 64px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Filter Bars */
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-muted);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pill-btn:hover { border-color: var(--primary); color: var(--text); }
+  .pill-btn.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s;
+  }
+  .card.mastered {
+    border-left: 4px solid var(--emerald);
+  }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-title-wrap { flex: 1; min-width: 220px; }
+  .unit-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+  }
+  .tag-u1 { background: var(--primary-soft); color: var(--primary); }
+  .tag-u2 { background: var(--emerald-soft); color: var(--emerald); }
+  .tag-u3 { background: var(--amber-soft); color: var(--amber); }
+  .tag-u4 { background: var(--rose-soft); color: var(--rose); }
+  .tag-lab { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border-strong); }
+
+  .card-title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+
+  /* Mastered Checkbox */
+  .master-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--surface-alt);
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    user-select: none;
+    border: 1px solid var(--border);
+  }
+  .master-toggle input {
+    accent-color: var(--emerald);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+  }
+  .card.mastered .master-toggle {
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    border-color: var(--emerald-border);
+  }
+
+  /* Typography inside cards */
+  .notes-list {
+    padding-left: 18px;
+    margin-bottom: 12px;
+  }
+  .notes-list li {
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .notes-list li strong { color: var(--text); }
+
+  .eg-box {
+    background: var(--emerald-soft);
+    border: 1px solid var(--emerald-border);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .eg-box-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--emerald);
+    margin-bottom: 3px;
+  }
+
+  .formula-box {
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    border-radius: var(--radius-sm);
+    padding: 9px 13px;
+    margin: 10px 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+    overflow-x: auto;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 12px 0;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 9px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  td { color: var(--text-muted); }
+  tr:last-child td { border-bottom: none; }
+
+  /* SVG Diagram Wrapper */
+  .svg-box {
+    margin: 14px 0;
+    padding: 14px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    text-align: center;
+    overflow-x: auto;
+  }
+  .svg-caption {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-soft);
+    margin-top: 8px;
+  }
+
+  /* Accordion (Passing Package & Question Papers & Viva) */
+  .acc-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .acc-btn {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 14px 16px;
+    color: var(--text);
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    line-height: 1.4;
+  }
+  .acc-btn:hover { background: var(--surface-alt); }
+  .acc-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .marks-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    white-space: nowrap;
+  }
+  .acc-chev {
+    font-size: 12px;
+    color: var(--text-soft);
+    transition: transform 0.2s;
+  }
+  .acc-item.open .acc-chev { transform: rotate(180deg); }
+  .acc-body {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .acc-item.open .acc-body { display: block; padding-top: 12px; }
+
+  /* Code Blocks */
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.5;
+    margin: 8px 0;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    background: var(--surface-alt);
+    padding: 1px 5px;
+    border-radius: 5px;
+    color: var(--primary);
+  }
+  pre code { background: none; padding: 0; color: inherit; }
+
+  /* Paper Section Header */
+  .paper-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-heading {
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary);
+    margin: 20px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--primary-border);
+  }
+
+  /* 3D Flashcards */
+  .fc-stage {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .fc-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-soft);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .fc-scene {
+    perspective: 1100px;
+    height: 310px;
+    cursor: pointer;
+    margin-bottom: 16px;
+  }
+  .fc-card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--surface);
+    border: 2px solid var(--border-strong);
+    border-radius: 18px;
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-md);
+  }
+  .fc-back {
+    transform: rotateY(180deg);
+    border-color: var(--primary);
+    background: var(--surface);
+  }
+  .fc-q {
+    font-size: 19px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.4;
+    margin: auto 0;
+  }
+  .fc-a {
+    font-size: 15.5px;
+    text-align: center;
+    line-height: 1.55;
+    color: var(--text-muted);
+    margin: auto 0;
+    overflow-y: auto;
+  }
+  .fc-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-soft);
+  }
+  .fc-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn:hover { border-color: var(--primary); }
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-emerald {
+    background: var(--emerald-soft);
+    border-color: var(--emerald);
+    color: var(--emerald);
+  }
+  .btn-emerald.active {
+    background: var(--emerald);
+    color: #fff;
+  }
+
+  /* MCQ Quiz */
+  .quiz-wrap { max-width: 760px; margin: 0 auto; }
+  .quiz-opt {
+    width: 100%;
+    text-align: left;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-opt.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--text); font-weight: 600; }
+  .quiz-opt.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--text); }
+  .quiz-exp {
+    margin-top: 12px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: var(--surface-alt);
+    border-left: 4px solid var(--primary);
+    font-size: 13.5px;
+    color: var(--text-muted);
+    display: none;
+  }
+  .quiz-exp.show { display: block; }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  .score-tile {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+  .score-tile-val { font-size: 20px; font-weight: 800; color: var(--primary); }
+  .score-tile-lbl { font-size: 12px; color: var(--text-soft); font-weight: 600; }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-soft);
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+  }
+
+  @media (max-width: 640px) {
+    .brand-title { font-size: 14px; }
+    .fc-scene { height: 340px; }
+    .fc-q { font-size: 17px; }
+    .card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-badge">AI</div>
+        <div>
+          <div class="brand-title">24BCA 33: Artificial Intelligence — Complete Exam Hub</div>
+          <div class="brand-sub">Bangalore University (SEP) • 3rd Sem BCA • Offline-Ready</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="search-wrap">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="globalSearch" class="search-input" type="text" placeholder="Search notes, Q&A, viva, papers..." aria-label="Search study hub">
+          <button id="clearSearch" class="search-clear" title="Clear search">&times;</button>
+        </div>
+        <button id="themeBtn" class="icon-btn" title="Toggle Light/Dark mode">
+          <span id="themeIcon">🌙</span>
+          <span id="themeText">Dark</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mastery-bar-wrap">
+      <span class="mastery-label" id="masteryCount">Mastery: 0 / 26 topics</span>
+      <div class="mastery-track"><div class="mastery-fill" id="masteryFill"></div></div>
+      <span class="mastery-pct" id="masteryPct">0%</span>
+    </div>
+
+    <nav class="nav-tabs" id="mainNav" role="tablist">
+      <button class="nav-tab active" data-tab="notes">1. Unit Notes & Diagrams</button>
+      <button class="nav-tab" data-tab="passing">2. Passing Package (2/5/8M)</button>
+      <button class="nav-tab" data-tab="papers">3. Question Papers (2026 + 5 Sets)</button>
+      <button class="nav-tab" data-tab="viva">4. Python & AI Lab Viva</button>
+      <button class="nav-tab" data-tab="flashcards">5. Flashcards (3D Flip)</button>
+      <button class="nav-tab" data-tab="quiz">6. MCQ Exam Simulator</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- TAB 1: UNIT NOTES -->
+  <section id="tab-notes" class="tab-panel active">
+    <div class="filter-row">
+      <div class="pill-group" id="notesUnitFilter">
+        <button class="pill-btn active" data-unit="all">All 4 Units</button>
+        <button class="pill-btn" data-unit="1">Unit 1: Intro & Agents</button>
+        <button class="pill-btn" data-unit="2">Unit 2: Search</button>
+        <button class="pill-btn" data-unit="3">Unit 3: Logic & Planning</button>
+        <button class="pill-btn" data-unit="4">Unit 4: Domains & Ethics</button>
+      </div>
+      <span class="brand-sub" id="notesCount"></span>
+    </div>
+    <div id="notesList"></div>
+  </section>
+
+  <!-- TAB 2: PASSING PACKAGE -->
+  <section id="tab-passing" class="tab-panel">
+    <div class="filter-row">
+      <div class="pill-group" id="ppUnitFilter">
+        <button class="pill-btn active" data-unit="all">All Units</button>
+        <button class="pill-btn" data-unit="1">Unit 1</button>
+        <button class="pill-btn" data-unit="2">Unit 2</button>
+        <button class="pill-btn" data-unit="3">Unit 3</button>
+        <button class="pill-btn" data-unit="4">Unit 4</button>
+      </div>
+      <div class="pill-group" id="ppMarksFilter">
+        <button class="pill-btn active" data-marks="all">All Marks</button>
+        <button class="pill-btn" data-marks="2">2 Marks</button>
+        <button class="pill-btn" data-marks="5">5 Marks</button>
+        <button class="pill-btn" data-marks="8">8 / 10 Marks</button>
+      </div>
+    </div>
+    <div id="ppList"></div>
+  </section>
+
+  <!-- TAB 3: QUESTION PAPERS -->
+  <section id="tab-papers" class="tab-panel">
+    <div class="filter-row">
+      <div class="pill-group" id="paperSelector">
+        <button class="pill-btn active" data-paper="pyq2026">Jan/Feb 2026 PYQ (SE-260)</button>
+        <button class="pill-btn" data-paper="set1">Model Set 1</button>
+        <button class="pill-btn" data-paper="set2">Model Set 2</button>
+        <button class="pill-btn" data-paper="set3">Model Set 3</button>
+        <button class="pill-btn" data-paper="set4">Model Set 4</button>
+        <button class="pill-btn" data-paper="set5">Model Set 5</button>
+      </div>
+      <div class="pill-group">
+        <button class="btn" id="expandPaperBtn" style="padding:6px 12px;font-size:12.5px;">Expand All</button>
+        <button class="btn" id="collapsePaperBtn" style="padding:6px 12px;font-size:12.5px;">Collapse All</button>
+      </div>
+    </div>
+    <div id="paperContent"></div>
+  </section>
+
+  <!-- TAB 4: PYTHON & AI LAB VIVA -->
+  <section id="tab-viva" class="tab-panel">
+    <div class="filter-row">
+      <div class="pill-group" id="vivaSubNav">
+        <button class="pill-btn active" data-sub="python">Python Basics Cheat Sheet</button>
+        <button class="pill-btn" data-sub="programs">11 Lab Programs Viva Q&A</button>
+      </div>
+      <div class="pill-group" id="vivaProgFilter" style="display:none;">
+        <button class="pill-btn active" data-prog="all">All Programs</button>
+        <button class="pill-btn" data-prog="gen">General</button>
+        <button class="pill-btn" data-prog="p1">P1–P4 (Python)</button>
+        <button class="pill-btn" data-prog="p5">P5–P8 (Search/Minimax)</button>
+        <button class="pill-btn" data-prog="p9">P9–P11 (ES/NLP/CNN)</button>
+      </div>
+    </div>
+    <div id="vivaContent"></div>
+  </section>
+
+  <!-- TAB 5: FLASHCARDS -->
+  <section id="tab-flashcards" class="tab-panel">
+    <div class="filter-row">
+      <div class="pill-group" id="fcFilter">
+        <button class="pill-btn active" data-cat="all">All (36)</button>
+        <button class="pill-btn" data-cat="1">Unit 1</button>
+        <button class="pill-btn" data-cat="2">Unit 2</button>
+        <button class="pill-btn" data-cat="3">Unit 3</button>
+        <button class="pill-btn" data-cat="4">Unit 4</button>
+        <button class="pill-btn" data-cat="lab">Lab Viva</button>
+      </div>
+      <span class="brand-sub" id="fcKnownSummary">Known: 0 / 36</span>
+    </div>
+    <div class="fc-stage">
+      <div class="fc-stats">
+        <span id="fcCounter">Card 1 of 36</span>
+        <span id="fcCatBadge" class="unit-tag tag-u1">Unit 1</span>
+      </div>
+      <div class="fc-scene" id="fcScene" tabindex="0" aria-label="Flashcard, click or press Space to flip">
+        <div class="fc-card" id="fcCard">
+          <div class="fc-face fc-front">
+            <div style="font-size:12px;font-weight:700;color:var(--primary);text-transform:uppercase;">Question</div>
+            <div class="fc-q" id="fcQ"></div>
+            <div class="fc-hint">Click card or press Spacebar to reveal answer</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div style="font-size:12px;font-weight:700;color:var(--emerald);text-transform:uppercase;">Exam-Ready Answer</div>
+            <div class="fc-a" id="fcA"></div>
+            <div class="fc-hint">Click card or press Spacebar to flip back</div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn" id="fcPrev">← Previous</button>
+        <button class="btn btn-emerald" id="fcMarkKnown">✓ Mark as Known</button>
+        <button class="btn" id="fcShuffle">🔀 Shuffle</button>
+        <button class="btn btn-primary" id="fcNext">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: MCQ EXAM SIMULATOR -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="quiz-wrap" id="quizContainer"></div>
+  </section>
+</main>
+
+<script>
+/* ============================================================================
+   1. INLINE SVG DIAGRAMS
+   ============================================================================ */
+const SVGS = {
+  agentEnv: `
+    <div class="svg-box">
+      <svg viewBox="0 0 640 210" width="100%" style="max-width:620px;height:auto;">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+          </marker>
+          <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+          </marker>
+        </defs>
+        <!-- Left: Agent-Env -->
+        <rect x="10" y="18" width="110" height="58" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+        <text x="65" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b4b">AGENT</text>
+        <text x="65" y="61" text-anchor="middle" font-size="10" fill="#4338ca">Sensors / Actuators</text>
+
+        <rect x="175" y="18" width="115" height="58" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+        <text x="232" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="#064e3b">ENVIRONMENT</text>
+
+        <path d="M 175 34 L 122 34" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="148" y="28" text-anchor="middle" font-size="10" font-weight="600" fill="#4f46e5">Percepts</text>
+        <path d="M 120 60 L 173 60" stroke="#059669" stroke-width="2" marker-end="url(#arrG)"/>
+        <text x="148" y="75" text-anchor="middle" font-size="10" font-weight="600" fill="#059669">Actions</text>
+
+        <!-- Right: Learning Agent -->
+        <rect x="320" y="10" width="310" height="190" rx="12" fill="none" stroke="#94a3b8" stroke-dasharray="5,4" stroke-width="1.5"/>
+        <text x="475" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">LEARNING AGENT ARCHITECTURE</text>
+
+        <rect x="338" y="42" width="120" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+        <text x="398" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">Critic</text>
+
+        <rect x="492" y="42" width="120" height="44" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+        <text x="552" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e1b4b">Learning Element</text>
+
+        <rect x="338" y="132" width="120" height="44" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+        <text x="398" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#064e3b">Performance Elem.</text>
+
+        <rect x="492" y="132" width="120" height="44" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+        <text x="552" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#881337">Problem Generator</text>
+
+        <path d="M 458 64 L 490 64" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr)"/>
+        <text x="474" y="58" text-anchor="middle" font-size="9" fill="#475569">Feedback</text>
+        <path d="M 552 86 L 552 130" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr)"/>
+        <path d="M 492 154 L 460 154" stroke="#059669" stroke-width="1.8" marker-end="url(#arrG)"/>
+        <path d="M 520 86 L 420 130" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr)"/>
+        <text x="462" y="110" text-anchor="middle" font-size="9" fill="#4f46e5">Changes</text>
+      </svg>
+      <div class="svg-caption">Fig 1: Agent–Environment Loop & 4-Component Learning Agent Architecture</div>
+    </div>`,
+
+  wumpus: `
+    <div class="svg-box">
+      <svg viewBox="0 0 320 260" width="100%" style="max-width:300px;height:auto;">
+        <g stroke="#64748b" stroke-width="1.5">
+          <rect x="40" y="10" width="60" height="55" fill="#fef3c7"/><rect x="100" y="10" width="60" height="55" fill="#f8fafc"/><rect x="160" y="10" width="60" height="55" fill="#fee2e2"/><rect x="220" y="10" width="60" height="55" fill="#f8fafc"/>
+          <rect x="40" y="65" width="60" height="55" fill="#fee2e2"/><rect x="100" y="65" width="60" height="55" fill="#fef9c3"/><rect x="160" y="65" width="60" height="55" fill="#e0f2fe"/><rect x="220" y="65" width="60" height="55" fill="#f8fafc"/>
+          <rect x="40" y="120" width="60" height="55" fill="#fef3c7"/><rect x="100" y="120" width="60" height="55" fill="#ecfdf5"/><rect x="160" y="120" width="60" height="55" fill="#e0f2fe"/><rect x="220" y="120" width="60" height="55" fill="#f8fafc"/>
+          <rect x="40" y="175" width="60" height="55" fill="#eef2ff"/><rect x="100" y="175" width="60" height="55" fill="#e0f2fe"/><rect x="160" y="175" width="60" height="55" fill="#cbd5e1"/><rect x="220" y="175" width="60" height="55" fill="#e0f2fe"/>
+        </g>
+        <g font-size="10" font-weight="700" text-anchor="middle" fill="#0f172a">
+          <text x="70" y="42">Stench</text><text x="190" y="42" fill="#b91c1c">PIT</text>
+          <text x="70" y="92" fill="#b91c1c">WUMPUS</text><text x="130" y="90" fill="#a16207">GOLD</text><text x="130" y="104" font-size="8.5">(Glitter)</text><text x="190" y="96">Breeze</text>
+          <text x="70" y="152">Stench</text><text x="130" y="152" fill="#047857">SAFE [2,2]</text><text x="190" y="152">Breeze</text>
+          <text x="70" y="200" fill="#4338ca">START</text><text x="70" y="214" font-size="8.5">[1,1] OK</text><text x="130" y="206">Breeze</text><text x="190" y="206">PIT [3,1]</text><text x="250" y="206">Breeze</text>
+        </g>
+        <g font-size="10" fill="#64748b" font-weight="600">
+          <text x="22" y="42">4</text><text x="22" y="97">3</text><text x="22" y="152">2</text><text x="22" y="207">1</text>
+          <text x="70" y="248" text-anchor="middle">1</text><text x="130" y="248" text-anchor="middle">2</text><text x="190" y="248" text-anchor="middle">3</text><text x="250" y="248" text-anchor="middle">4</text>
+        </g>
+      </svg>
+      <div class="svg-caption">Fig 2: 4×4 Wumpus World Grid — Agent starts at [1,1], deduces [2,2] is safe, reaches Gold at [2,3]</div>
+    </div>`,
+
+  aoStar: `
+    <div class="svg-box">
+      <svg viewBox="0 0 360 170" width="100%" style="max-width:340px;height:auto;">
+        <line x1="180" y1="36" x2="85" y2="120" stroke="#059669" stroke-width="2.5"/>
+        <line x1="180" y1="36" x2="220" y2="120" stroke="#64748b" stroke-width="2"/>
+        <line x1="180" y1="36" x2="290" y2="120" stroke="#64748b" stroke-width="2"/>
+        <path d="M 205 88 Q 235 98 258 88" fill="none" stroke="#4f46e5" stroke-width="2.2"/>
+        <text x="235" y="107" text-anchor="middle" font-size="10" font-weight="700" fill="#4f46e5">AND</text>
+        <text x="115" y="74" font-size="10" font-weight="700" fill="#059669">OR (Best=6)</text>
+        <circle cx="180" cy="28" r="18" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+        <text x="180" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b4b">A</text>
+        <circle cx="85" cy="132" r="18" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+        <text x="85" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#064e3b">B (5)</text>
+        <circle cx="220" cy="132" r="18" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+        <text x="220" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">C (3)</text>
+        <circle cx="290" cy="132" r="18" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+        <text x="290" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">D (4)</text>
+      </svg>
+      <div class="svg-caption">Fig 3: AO* AND-OR Graph — Cost via B = 5+1 = 6 vs Cost via (C AND D) = (3+1)+(4+1) = 9 → Choose B</div>
+    </div>`,
+
+  minimax: `
+    <div class="svg-box">
+      <svg viewBox="0 0 520 185" width="100%" style="max-width:500px;height:auto;">
+        <g stroke="#94a3b8" stroke-width="1.8">
+          <line x1="260" y1="30" x2="95" y2="88"/><line x1="260" y1="30" x2="260" y2="88"/><line x1="260" y1="30" x2="425" y2="88"/>
+          <line x1="95" y1="104" x2="45" y2="152"/><line x1="95" y1="104" x2="95" y2="152"/><line x1="95" y1="104" x2="145" y2="152"/>
+          <line x1="260" y1="104" x2="210" y2="152"/><line x1="260" y1="104" x2="260" y2="152" stroke-dasharray="4,3"/><line x1="260" y1="104" x2="310" y2="152" stroke-dasharray="4,3"/>
+          <line x1="425" y1="104" x2="375" y2="152"/><line x1="425" y1="104" x2="425" y2="152" stroke-dasharray="4,3"/><line x1="425" y1="104" x2="475" y2="152" stroke-dasharray="4,3"/>
+        </g>
+        <rect x="220" y="10" width="80" height="28" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+        <text x="260" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="#1e1b4b">MAX = 3</text>
+        <rect x="58" y="84" width="74" height="26" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+        <text x="95" y="101" text-anchor="middle" font-size="11.5" font-weight="700" fill="#064e3b">B (MIN=3)</text>
+        <rect x="223" y="84" width="74" height="26" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+        <text x="260" y="101" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">C (MIN≤2)</text>
+        <rect x="388" y="84" width="74" height="26" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+        <text x="425" y="101" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">D (MIN≤1)</text>
+        <g font-size="12" font-weight="700" text-anchor="middle">
+          <text x="45" y="168" fill="#059669">3</text><text x="95" y="168" fill="#475569">12</text><text x="145" y="168" fill="#475569">8</text>
+          <text x="210" y="168" fill="#d97706">2</text><text x="260" y="168" fill="#e11d48">4 ✂</text><text x="310" y="168" fill="#e11d48">6 ✂</text>
+          <text x="375" y="168" fill="#d97706">1</text><text x="425" y="168" fill="#e11d48">14 ✂</text><text x="475" y="168" fill="#e11d48">5 ✂</text>
+        </g>
+      </svg>
+      <div class="svg-caption">Fig 4: Minimax & Alpha-Beta Pruning — Root MAX = max(3, 2, 1) = 3; dashed leaves pruned when α ≥ β</div>
+    </div>`,
+
+  fuzzy: `
+    <div class="svg-box">
+      <svg viewBox="0 0 420 155" width="100%" style="max-width:400px;height:auto;">
+        <line x1="40" y1="125" x2="395" y2="125" stroke="#64748b" stroke-width="1.8"/>
+        <line x1="40" y1="20" x2="40" y2="125" stroke="#64748b" stroke-width="1.8"/>
+        <polyline points="40,35 120,35 200,125" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+        <polyline points="120,125 200,35 280,125" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+        <polyline points="200,125 280,35 380,35" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+        <g font-size="11" font-weight="700">
+          <text x="80" y="28" fill="#3b82f6">Cold</text>
+          <text x="184" y="28" fill="#d97706">Warm</text>
+          <text x="320" y="28" fill="#ef4444">Hot</text>
+        </g>
+        <g font-size="10" fill="#64748b" text-anchor="middle">
+          <text x="24" y="38">1.0</text><text x="24" y="83">0.5</text><text x="24" y="128">0.0</text>
+          <text x="120" y="142">10°C</text><text x="160" y="142">15°C</text><text x="200" y="142">20°C</text><text x="280" y="142">30°C</text><text x="360" y="142">40°C</text>
+        </g>
+        <circle cx="160" cy="80" r="4" fill="#4f46e5"/>
+      </svg>
+      <div class="svg-caption">Fig 5: Fuzzy Membership Functions μ(x) ∈ [0,1] — At 15°C, μ(Cold)=0.5 and μ(Warm)=0.5</div>
+    </div>`,
+
+  cvPipeline: `
+    <div class="svg-box">
+      <svg viewBox="0 0 680 105" width="100%" style="max-width:660px;height:auto;">
+        <defs><marker id="arrCV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/></marker></defs>
+        <g font-family="Inter,sans-serif" text-anchor="middle">
+          <rect x="6" y="18" width="114" height="68" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+          <text x="63" y="42" font-size="11" font-weight="800" fill="#1e1b4b">1. Acquisition</text>
+          <text x="63" y="60" font-size="9.5" fill="#4338ca">Camera/Sensors</text>
+          <text x="63" y="73" font-size="9.5" fill="#4338ca">Raw Pixels</text>
+          <line x1="120" y1="52" x2="140" y2="52" stroke="#4f46e5" stroke-width="2" marker-end="url(#arrCV)"/>
+
+          <rect x="144" y="18" width="114" height="68" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+          <text x="201" y="42" font-size="11" font-weight="800" fill="#1e1b4b">2. Processing</text>
+          <text x="201" y="60" font-size="9.5" fill="#4338ca">Denoise, Contrast</text>
+          <text x="201" y="73" font-size="9.5" fill="#4338ca">Enhance Clarity</text>
+          <line x1="258" y1="52" x2="278" y2="52" stroke="#4f46e5" stroke-width="2" marker-end="url(#arrCV)"/>
+
+          <rect x="282" y="18" width="114" height="68" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+          <text x="339" y="42" font-size="11" font-weight="800" fill="#78350f">3. Extraction</text>
+          <text x="339" y="60" font-size="9.5" fill="#b45309">Edges, Colors</text>
+          <text x="339" y="73" font-size="9.5" fill="#b45309">Octagon Shape</text>
+          <line x1="396" y1="52" x2="416" y2="52" stroke="#4f46e5" stroke-width="2" marker-end="url(#arrCV)"/>
+
+          <rect x="420" y="18" width="118" height="68" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+          <text x="479" y="42" font-size="11" font-weight="800" fill="#881337">4. Detection</text>
+          <text x="479" y="60" font-size="9.5" fill="#be123c">ML Match: 99%</text>
+          <text x="479" y="73" font-size="9.5" fill="#be123c">"STOP SIGN"</text>
+          <line x1="538" y1="52" x2="558" y2="52" stroke="#4f46e5" stroke-width="2" marker-end="url(#arrCV)"/>
+
+          <rect x="562" y="18" width="112" height="68" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="618" y="42" font-size="11" font-weight="800" fill="#064e3b">5. Decision</text>
+          <text x="618" y="60" font-size="9.5" fill="#047857">Command:</text>
+          <text x="618" y="73" font-size="9.5" font-weight="700" fill="#047857">APPLY BRAKES</text>
+        </g>
+      </svg>
+      <div class="svg-caption">Fig 6: 5-Step Computer Vision Pipeline — Translating Raw Pixels into Automated Action</div>
+    </div>`,
+
+  expertSys: `
+    <div class="svg-box">
+      <svg viewBox="0 0 600 175" width="100%" style="max-width:580px;height:auto;">
+        <defs><marker id="arrES" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/></marker></defs>
+        <rect x="10" y="58" width="105" height="54" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+        <text x="62" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">User</text>
+
+        <rect x="150" y="58" width="115" height="54" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+        <text x="207" y="89" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e1b4b">User Interface</text>
+
+        <rect x="305" y="58" width="125" height="54" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+        <text x="367" y="89" text-anchor="middle" font-size="11.5" font-weight="700" fill="#064e3b">Inference Engine</text>
+
+        <rect x="468" y="14" width="122" height="50" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+        <text x="529" y="37" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">Knowledge Base</text>
+        <text x="529" y="52" text-anchor="middle" font-size="9.5" fill="#b45309">(Facts & IF-THEN)</text>
+
+        <rect x="468" y="106" width="122" height="50" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+        <text x="529" y="135" text-anchor="middle" font-size="11" font-weight="700" fill="#881337">Working Memory</text>
+
+        <rect x="150" y="130" width="115" height="34" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="207" y="151" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">Explanation Facility</text>
+
+        <rect x="305" y="10" width="125" height="34" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="367" y="31" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">Knowledge Acquisition</text>
+
+        <line x1="115" y1="85" x2="148" y2="85" stroke="#4f46e5" stroke-width="1.8" marker-start="url(#arrES)" marker-end="url(#arrES)"/>
+        <line x1="265" y1="85" x2="303" y2="85" stroke="#4f46e5" stroke-width="1.8" marker-start="url(#arrES)" marker-end="url(#arrES)"/>
+        <line x1="430" y1="72" x2="466" y2="45" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arrES)"/>
+        <line x1="430" y1="98" x2="466" y2="125" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arrES)"/>
+        <line x1="207" y1="112" x2="207" y2="128" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="430" y1="27" x2="466" y2="34" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrES)"/>
+      </svg>
+      <div class="svg-caption">Fig 7: 6-Component Expert System Architecture (e.g., MYCIN & DENDRAL)</div>
+    </div>`
+};
+
+/* ============================================================================
+   2. UNIT NOTES DATA (26 COMPREHENSIVE TOPICS ACROSS 4 UNITS)
+   ============================================================================ */
+const NOTES_DATA = [
+  // UNIT 1
+  {
+    id: 'u1-1', unit: 1, title: '1.1 Artificial Intelligence, 4 Approaches & Turing Test',
+    body: `
+      <ul class="notes-list">
+        <li><strong>Definition (John McCarthy, 1956):</strong> <em>"The science and engineering of making intelligent machines, especially intelligent computer programs."</em> Enables machines to learn, reason, solve problems, perceive, and understand language.</li>
+        <li><strong>4 Approaches to AI:</strong>
+          (1) <strong>Thinking Humanly</strong> (Cognitive modelling),
+          (2) <strong>Acting Humanly</strong> (Turing Test),
+          (3) <strong>Thinking Rationally</strong> (Laws of thought / Logic),
+          (4) <strong>Acting Rationally</strong> (Rational agent — most widely used today).
+        </li>
+        <li><strong>Turing Test (Alan Turing, 1950):</strong> A human interrogator chats via text with a human and a machine. If the interrogator cannot tell which is the machine, it passes. Requires: <strong>NLP, Knowledge Representation, Automated Reasoning, Machine Learning</strong> (Total Turing Test adds Computer Vision & Robotics).</li>
+      </ul>
+      <div class="eg-box"><div class="eg-box-title">Real-World Example</div>ChatGPT & Google Assistant simulating human conversation; Google Maps acting rationally to pick the fastest traffic-free route.</div>`
+  },
+  {
+    id: 'u1-2', unit: 1, title: '1.2 Intelligence & 3 Types of Reasoning',
+    body: `
+      <ul class="notes-list">
+        <li><strong>Intelligence:</strong> Ability to learn from experience, understand information, think logically, solve problems, make decisions, and adapt.</li>
+        <li><strong>1. Deductive Reasoning (Rule → Fact → Certain Conclusion):</strong> Starts with a general rule and applies it to a specific case. If rule and facts are true, conclusion is <strong>100% certain</strong>.</li>
+        <li><strong>2. Inductive Reasoning (Many Observations → Likely Conclusion):</strong> Studies patterns across many observations to predict what is <em>likely</em> (probable, not guaranteed).</li>
+        <li><strong>3. Analogical Reasoning (Known Problem + Similar New Problem → Apply Similar Solution):</strong> Solves a new problem by comparing it with a similar already-solved problem.</li>
+      </ul>
+      <div class="eg-box"><div class="eg-box-title">Real-World Examples</div>
+        <strong>Deductive:</strong> Loan Approval AI — Rule: Credit Score > 750 & no defaults = Premium Loan. Fact: Ramesh has 780 & no defaults → <em>Certain Approval</em>.<br>
+        <strong>Inductive:</strong> E-commerce recommending a phone cover after buying a smartphone; Weather prediction from dark clouds; Pneumonia detection from X-ray patterns.<br>
+        <strong>Analogical:</strong> Fixing a jammed office printer using steps learned from fixing a jammed home door; AI assistant using office meeting scheduling logic to build a student's study timetable.
+      </div>`
+  },
+  {
+    id: 'u1-3', unit: 1, title: '1.3 Components of Intelligence',
+    body: `
+      <ul class="notes-list">
+        <li><strong>7 Core Components:</strong> Reasoning, Learning, Problem Solving, Perception, Language Understanding, Adaptation, Decision Making.</li>
+        <li><strong>Learning:</strong> AI learns from data/experience and improves accuracy over time.</li>
+        <li><strong>Problem Solving:</strong> Identifying a problem, analyzing options, and selecting the best path to the goal.</li>
+        <li><strong>Perception:</strong> Sensing and understanding the physical environment via cameras, LiDAR, radar, or microphones.</li>
+        <li><strong>Linguistic Intelligence:</strong> Understanding, interpreting, and generating human speech or text.</li>
+      </ul>
+      <div class="eg-box"><div class="eg-box-title">Real-World Examples</div>
+        <strong>Learning:</strong> Translation app improving Hindi translation after user correction.<br>
+        <strong>Problem Solving:</strong> Navigation app rerouting around an accident.<br>
+        <strong>Perception:</strong> Self-driving car detecting pedestrians, cyclists, and traffic lights via Cameras + LiDAR.<br>
+        <strong>Linguistic:</strong> Siri / Google Assistant answering "What is the weather in Bengaluru today?"
+      </div>`
+  },
+  {
+    id: 'u1-4', unit: 1, title: '1.4 Intelligent Agents, Rationality, PEAS & Environment Properties',
+    body: `
+      <ul class="notes-list">
+        <li><strong>Agent:</strong> Perceives environment via <strong>Sensors</strong> and acts via <strong>Actuators</strong>. <strong>Percept</strong> = input at one moment; <strong>Percept Sequence</strong> = complete history of percepts.</li>
+        <li><strong>Agent Function vs Program:</strong> Function is abstract mapping (percepts → action); Program is actual code running on architecture.</li>
+        <li><strong>Rationality (≠ Omniscience):</strong> Choosing the action that maximizes expected performance based on 4 factors: (1) Performance measure, (2) Prior knowledge, (3) Available actions, (4) Percept sequence.</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Agent</th><th>P (Performance)</th><th>E (Environment)</th><th>A (Actuators)</th><th>S (Sensors)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Automated Taxi</strong></td><td>Safe, fast, legal, profit</td><td>Roads, traffic, pedestrians</td><td>Steering, brake, horn</td><td>Camera, GPS, LiDAR, sonar</td></tr>
+          <tr><td><strong>Medical Diagnosis</strong></td><td>Healthy patient, low cost</td><td>Patient, hospital, staff</td><td>Screen: tests, diagnosis</td><td>Keyboard: symptoms, labs</td></tr>
+          <tr><td><strong>Part-Picking Robot</strong></td><td>% parts in correct bins</td><td>Conveyor belt, parts, bins</td><td>Jointed arm & gripper</td><td>Camera, joint angle sensors</td></tr>
+        </tbody>
+      </table></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Task Environment</th><th>Observable</th><th>Agents</th><th>Deterministic</th><th>Episodic</th><th>Static</th><th>Discrete</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Crossword</strong></td><td>Fully</td><td>Single</td><td>Deterministic</td><td>Sequential</td><td>Static</td><td>Discrete</td></tr>
+          <tr><td><strong>Chess (with clock)</strong></td><td>Fully</td><td>Multi</td><td>Deterministic</td><td>Sequential</td><td>Semi-dynamic</td><td>Discrete</td></tr>
+          <tr><td><strong>Taxi Driving</strong></td><td>Partially</td><td>Multi</td><td>Stochastic</td><td>Sequential</td><td>Dynamic</td><td>Continuous</td></tr>
+        </tbody>
+      </table></div>`
+  },
+  {
+    id: 'u1-5', unit: 1, title: '1.5 Structure of Agents (5 Types) & Learning Agent Diagram',
+    body: `
+      <ul class="notes-list">
+        <li><strong>1. Simple Reflex Agent:</strong> Acts only on current percept using <code>IF-THEN</code> rules. No memory; works only in fully observable worlds. <em>Eg: Thermostat, automatic door.</em></li>
+        <li><strong>2. Model-Based Reflex Agent:</strong> Keeps an <strong>internal state</strong> (memory) + world model to handle partial observability. <em>Eg: Car remembering vehicles in blind spots.</em></li>
+        <li><strong>3. Goal-Based Agent:</strong> Uses search/planning to reach a specific target state. <em>Eg: GPS finding any route to destination.</em></li>
+        <li><strong>4. Utility-Based Agent:</strong> Uses a <strong>utility function</strong> (happiness score) to pick the <em>best</em> path among conflicting goals (fastest, safest, cheapest).</li>
+        <li><strong>5. Learning Agent (4 Components):</strong> <strong>Performance Element</strong> (picks actions), <strong>Critic</strong> (evaluates against standard), <strong>Learning Element</strong> (makes improvements), <strong>Problem Generator</strong> (suggests exploratory actions).</li>
+      </ul>
+      ${SVGS.agentEnv}`
+  },
+  {
+    id: 'u1-6', unit: 1, title: '1.6 Knowledge-Based Agents (KBA) & Wumpus World',
+    body: `
+      <ul class="notes-list">
+        <li><strong>KBA Components:</strong> <strong>Knowledge Base (KB)</strong> (domain-specific facts & rules) + <strong>Inference Engine</strong> (domain-independent logical reasoner).</li>
+        <li><strong>Operations:</strong> <code>TELL(KB, sentence)</code> adds new percepts/facts; <code>ASK(KB, query)</code> queries the best action.</li>
+        <li><strong>Wumpus World PEAS:</strong> <strong>P:</strong> +1000 Gold, −1000 Death, −1/step, −10 Arrow. <strong>E:</strong> 4×4 cave, start [1,1]. <strong>A:</strong> Forward, Turn L/R, Grab, Shoot, Climb. <strong>S (5 Percepts):</strong> <strong>Stench</strong> (Wumpus adjacent), <strong>Breeze</strong> (Pit adjacent), <strong>Glitter</strong> (Gold here), <strong>Bump</strong> (wall), <strong>Scream</strong> (Wumpus killed).</li>
+        <li><strong>Deduction Walkthrough:</strong> [1,1] has nothing → [1,2] & [2,1] safe. Move to [2,1] → Breeze (Pit in [2,2] or [3,1]). Go to [1,2] → Stench, no Breeze → [2,2] has no Pit (so Pit is at [3,1]) & no Wumpus (since [2,1] had no Stench, Wumpus is at [1,3]). Thus <strong>[2,2] is safe</strong>!</li>
+      </ul>
+      ${SVGS.wumpus}`
+  },
+  {
+    id: 'u1-7', unit: 1, title: '1.7 Problem-Solving Agents (8-Puzzle & Romania Map)',
+    body: `
+      <ul class="notes-list">
+        <li><strong>4 Phases:</strong> (1) <strong>Goal Formulation</strong> → (2) <strong>Problem Formulation</strong> → (3) <strong>Search</strong> → (4) <strong>Execution</strong>.</li>
+        <li><strong>5 Components of a Well-Defined Problem:</strong>
+          (1) <strong>Initial State</strong> (e.g., <code>In(Arad)</code> or starting 8-puzzle board),
+          (2) <strong>Actions</strong> (<code>Go(Sibiu)</code> or Move Blank L/R/U/D),
+          (3) <strong>Transition Model</strong> (result state of each action),
+          (4) <strong>Goal Test</strong> (is state <code>In(Bucharest)</code>? or tiles 1–8 in order?),
+          (5) <strong>Path Cost</strong> (sum of km or number of moves).
+        </li>
+      </ul>
+      <div class="eg-box"><div class="eg-box-title">Real-World Example (Romania Route Finding)</div>Optimal path from Arad to Bucharest: <strong>Arad → Sibiu (140) → Rimnicu Vilcea (80) → Pitesti (97) → Bucharest (101) = 418 km</strong>.</div>`
+  },
+
+  // UNIT 2
+  {
+    id: 'u2-1', unit: 2, title: '2.1 Uninformed Search: BFS vs DFS vs Iterative Deepening (IDS)',
+    body: `
+      <ul class="notes-list">
+        <li><strong>Uninformed (Blind) Search:</strong> No domain knowledge/heuristic about goal distance.</li>
+        <li><strong>BFS:</strong> Expands shallowest node first using a <strong>Queue (FIFO)</strong>. High memory usage.</li>
+        <li><strong>DFS:</strong> Expands deepest node first using a <strong>Stack (LIFO)</strong>. Low memory, but can get trapped in infinite loops.</li>
+        <li><strong>IDS:</strong> Runs depth-limited DFS with limits 0, 1, 2, … Combines BFS's completeness/optimality with DFS's low <code>O(bd)</code> memory!</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Criterion</th><th>BFS</th><th>DFS</th><th>IDS</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Data Structure</strong></td><td>Queue (FIFO)</td><td>Stack (LIFO)</td><td>Stack (Depth-Limited)</td></tr>
+          <tr><td><strong>Complete?</strong></td><td>Yes (finite b)</td><td>No (infinite/loops)</td><td>Yes (finite b)</td></tr>
+          <tr><td><strong>Optimal?</strong></td><td>Yes (equal step cost)</td><td>No</td><td>Yes (equal step cost)</td></tr>
+          <tr><td><strong>Time Complexity</strong></td><td>O(b<sup>d</sup>)</td><td>O(b<sup>m</sup>)</td><td>O(b<sup>d</sup>)</td></tr>
+          <tr><td><strong>Space Complexity</strong></td><td>O(b<sup>d</sup>) (High)</td><td>O(bm) (Low)</td><td>O(bd) (Low)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="eg-box"><div class="eg-box-title">Real-World Example</div>BFS: Shortest connection path on LinkedIn / Water Jug minimum moves. DFS: Maze exploration & topological sorting.</div>`
+  },
+  {
+    id: 'u2-2', unit: 2, title: '2.2 Informed Search: Best-First, A* Search & AO* Search',
+    body: `
+      <ul class="notes-list">
+        <li><strong>Heuristic h(n):</strong> Estimated cheapest cost from node <em>n</em> to goal (e.g., straight-line distance). <strong>Admissible Heuristic:</strong> Never overestimates real cost: <code>h(n) ≤ h*(n)</code>.</li>
+        <li><strong>Greedy Best-First Search:</strong> Uses <code>f(n) = h(n)</code>. Fast, but NOT optimal (e.g., Arad → Sibiu → Fagaras → Bucharest = 450 km).</li>
+        <li><strong>A* Search:</strong> Uses <code>f(n) = g(n) + h(n)</code> (actual cost so far + heuristic). <strong>Complete & Optimal</strong> if <code>h(n)</code> is admissible. <em>Proof:</em> Any suboptimal goal G2 has <code>f(G2) = g(G2) > C*</code>, while optimal path node <em>n</em> has <code>f(n) ≤ C*</code>, so A* always expands <em>n</em> before G2.</li>
+        <li><strong>AO* Search:</strong> Informed search for <strong>AND-OR graphs</strong> (problem decomposition). Revises and back-propagates ancestor costs up to root.</li>
+      </ul>
+      <div class="formula-box">A* Evaluation: f(n) = g(n) + h(n)  |  Arad → Sibiu (393) → Rimnicu Vilcea (413) → Pitesti (417) → Bucharest (418 km)</div>
+      ${SVGS.aoStar}`
+  },
+  {
+    id: 'u2-3', unit: 2, title: '2.3 Adversarial Search: Minimax & Alpha-Beta Pruning',
+    body: `
+      <ul class="notes-list">
+        <li><strong>Two-Player Zero-Sum Games:</strong> One player's gain = other's loss (Chess, Tic-Tac-Toe). Players: <strong>MAX</strong> (maximizes utility) & <strong>MIN</strong> (minimizes utility).</li>
+        <li><strong>Minimax Algorithm:</strong> Recursive DFS to leaves, then backs up values: MIN picks minimum child, MAX picks maximum child. Time: <code>O(b<sup>m</sup>)</code>, Space: <code>O(bm)</code>.</li>
+        <li><strong>Alpha-Beta Pruning:</strong> Cuts off branches that cannot affect the final decision. <strong>α</strong> = best value for MAX so far (init −∞); <strong>β</strong> = best value for MIN so far (init +∞). <strong>Cutoff rule: prune when <code>α ≥ β</code></strong>.</li>
+        <li><strong>Effect:</strong> Returns the exact same move as Minimax, reducing time to <code>O(b<sup>m/2</sup>)</code> with optimal move ordering (searches twice as deep!).</li>
+      </ul>
+      ${SVGS.minimax}`
+  },
+  {
+    id: 'u2-4', unit: 2, title: '2.4 Constraint Satisfaction Problems (CSP) & Backtracking',
+    body: `
+      <ul class="notes-list">
+        <li><strong>CSP Definition:</strong> <strong>Variables (X)</strong>, <strong>Domains (D)</strong> (allowed values), and <strong>Constraints (C)</strong> (Unary, Binary, Global like <code>Alldiff</code>).</li>
+        <li><strong>Backtracking Search:</strong> DFS that assigns one variable at a time and checks constraints immediately; backtracks if no legal value remains.</li>
+        <li><strong>Key Heuristics:</strong> <strong>MRV</strong> (Minimum Remaining Values — pick variable with fewest legal values), <strong>Degree Heuristic</strong> (most constraints), <strong>Least Constraining Value</strong>, and <strong>Forward Checking</strong> (remove inconsistent values from neighbours).</li>
+      </ul>
+      <div class="eg-box"><div class="eg-box-title">Real-World Example</div><strong>Australia Map Colouring:</strong> X = {WA, NT, SA, Q, NSW, V, T}, D = {Red, Green, Blue}, C = neighbouring regions must differ. Also used in Sudoku, N-Queens, and Exam Timetabling.</div>`
+  },
+  {
+    id: 'u2-5', unit: 2, title: '2.5 Evolutionary Search & Genetic Algorithms (GA)',
+    body: `
+      <ul class="notes-list">
+        <li><strong>Genetic Algorithm:</strong> Population-based optimization inspired by Darwin's natural selection ("survival of the fittest"). Candidate solutions are binary strings called <strong>chromosomes</strong>.</li>
+        <li><strong>Flow:</strong> Initialize Population → Evaluate <strong>Fitness Function</strong> → <strong>Selection</strong> (Roulette wheel, Tournament, Rank) → <strong>Crossover</strong> (Single-point, Two-point, Uniform) → <strong>Mutation</strong> (flip random bit at low rate ~0.01 for diversity) → <strong>Elitism</strong> (keep best) → Repeat.</li>
+      </ul>
+      <div class="formula-box">Single-Point Crossover: P1 = 1100|1010, P2 = 0011|0111  →  C1 = 1100|0111, C2 = 0011|1010</div>
+      <div class="eg-box"><div class="eg-box-title">Real-World Applications</div>TSP route optimization, NASA antenna design, timetable scheduling, neuroevolution (tuning neural network weights), and portfolio optimization.</div>`
+  },
+
+  // UNIT 3
+  {
+    id: 'u3-1', unit: 3, title: '3.1 Propositional Logic vs First-Order Predicate Logic (FOL)',
+    body: `
+      <ul class="notes-list">
+        <li><strong>Propositional Logic:</strong> Statements (True/False) joined by 5 connectives: <code>¬</code> (NOT), <code>∧</code> (AND), <code>∨</code> (OR), <code>→</code> (Implication), <code>↔</code> (Biconditional). Rules: <strong>Modus Ponens</strong> (<code>P→Q, P ⊢ Q</code>), <strong>Modus Tollens</strong> (<code>P→Q, ¬Q ⊢ ¬P</code>).</li>
+        <li><strong>First-Order Logic (FOL):</strong> Represents <strong>Constants</strong> (John), <strong>Variables</strong> (x), <strong>Predicates</strong> (<code>Man(x)</code>), <strong>Functions</strong> (<code>Mother(x)</code>), and <strong>Quantifiers</strong>: Universal <code>∀</code> ("For all", used with <code>→</code>) & Existential <code>∃</code> ("There exists", used with <code>∧</code>).</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Feature</th><th>Propositional Logic</th><th>First-Order Logic (FOL)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Basic Unit</strong></td><td>Whole True/False statements</td><td>Objects, predicates, relations, functions</td></tr>
+          <tr><td><strong>Quantifiers</strong></td><td>Not supported</td><td>Supports ∀ (All) and ∃ (Some)</td></tr>
+          <tr><td><strong>Inference</strong></td><td>Decidable (truth tables)</td><td>Semi-decidable</td></tr>
+          <tr><td><strong>Example</strong></td><td><code>P → Q</code></td><td><code>∀x Man(x) → Mortal(x)</code></td></tr>
+        </tbody>
+      </table></div>`
+  },
+  {
+    id: 'u3-2', unit: 3, title: '3.2 Propositional vs FOL Inference, Unification & Lifting',
+    body: `
+      <ul class="notes-list">
+        <li><strong>Propositionalization:</strong> Converting FOL to propositional logic via Universal Instantiation (UI) & Existential Instantiation (EI / Skolem constant). Slow and infinite if functions exist.</li>
+        <li><strong>Unification:</strong> Finding the <strong>Most General Unifier (MGU)</strong> substitution <code>θ</code> that makes two expressions identical. <em>Eg:</em> <code>UNIFY(Knows(John,x), Knows(John,Jane)) = {x/Jane}</code>. <strong>Occur Check</strong> prevents infinite loops like <code>P(x,x)</code> vs <code>P(f(y),y)</code>.</li>
+        <li><strong>Lifting:</strong> Upgrading propositional inference rules to work directly on FOL variables (e.g., <strong>Generalized Modus Ponens</strong>) without generating all ground instances.</li>
+      </ul>`
+  },
+  {
+    id: 'u3-3', unit: 3, title: '3.3 Forward Chaining vs Backward Chaining',
+    body: `
+      <ul class="notes-list">
+        <li>Both operate on <strong>Horn Clauses</strong> (<code>P1 ∧ P2 ... → Q</code>).</li>
+        <li><strong>Worked Example:</strong> Rules: <code>A∧B→L</code>, <code>B∧L→M</code>, <code>L∧M→P</code>, <code>P→Q</code>. Facts: <code>A, B</code>. Query: <code>Q</code>.
+          <strong>Forward:</strong> {A,B} → L → M → P → Q.
+          <strong>Backward:</strong> Goal Q → needs P → needs L & M → L needs A,B (true) → M needs B,L (true) → Q proved.
+        </li>
+      </ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Feature</th><th>Forward Chaining</th><th>Backward Chaining</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Direction</strong></td><td>Data-driven (Bottom-up: Facts → Goal)</td><td>Goal-driven (Top-down: Goal → Facts)</td></tr>
+          <tr><td><strong>Efficiency</strong></td><td>May derive irrelevant facts</td><td>Focuses only on relevant rules</td></tr>
+          <tr><td><strong>Best Used In</strong></td><td>Monitoring, planning, control (OPS5)</td><td>Diagnosis, theorem proving (Prolog, MYCIN)</td></tr>
+        </tbody>
+      </table></div>`
+  },
+  {
+    id: 'u3-4', unit: 3, title: '3.4 Resolution Refutation & CNF Conversion',
+    body: `
+      <ul class="notes-list">
+        <li><strong>Resolution Rule:</strong> From <code>(A ∨ B)</code> and <code>(¬B ∨ C)</code> infer <code>(A ∨ C)</code>. Sound and refutation-complete for FOL.</li>
+        <li><strong>CNF Conversion Steps:</strong> (1) Eliminate <code>↔</code> & <code>→</code>, (2) Move <code>¬</code> inwards, (3) Standardize variables apart, (4) <strong>Skolemize</strong> (remove <code>∃</code>), (5) Drop <code>∀</code>, (6) Distribute <code>∨</code> over <code>∧</code>.</li>
+        <li><strong>Proof by Contradiction:</strong> Add <strong>negated goal</strong> to KB and resolve until the <strong>empty clause (□)</strong> is derived.</li>
+      </ul>
+      <div class="formula-box">Socrates Proof: (1) ¬Man(x) ∨ Mortal(x)  (2) Man(Socrates)  (3) ¬Mortal(Socrates) → Resolve(1,3) with {x/Socrates} → ¬Man(Socrates) → Resolve with (2) → □ (Proved!)</div>`
+  },
+  {
+    id: 'u3-5', unit: 3, title: '3.5 Non-Monotonic Reasoning & Truth Maintenance Systems (TMS)',
+    body: `
+      <ul class="notes-list">
+        <li><strong>Non-Monotonic Reasoning:</strong> Unlike classical logic, adding new facts can <strong>retract</strong> previous conclusions (handles incomplete info via Default Logic, Circumscription, Negation as Failure).</li>
+        <li><strong>TMS (Jon Doyle, 1979):</strong> Maintains KB consistency by storing each belief with a justification (<strong>IN-list</strong> and <strong>OUT-list</strong>). Performs belief revision via dependency-directed backtracking.</li>
+        <li><strong>Types:</strong> <strong>JTMS</strong> (Justification-based, one context) vs <strong>ATMS</strong> (Assumption-based, multiple contexts simultaneously).</li>
+      </ul>
+      <div class="eg-box"><div class="eg-box-title">Classic Example (Tweety the Penguin)</div>"Tweety flies" is <strong>IN</strong> because Bird(Tweety)=IN and Penguin(Tweety)=OUT. When we learn Tweety is a penguin (becomes IN), TMS automatically flips "Tweety flies" to <strong>OUT</strong>.</div>`
+  },
+  {
+    id: 'u3-6', unit: 3, title: '3.6 Planning: Blocks World & STRIPS Operators',
+    body: `
+      <ul class="notes-list">
+        <li><strong>STRIPS:</strong> Represents actions with <strong>Preconditions</strong> (must be true before), <strong>Add List</strong> (becomes true), and <strong>Delete List</strong> (becomes false — solves the frame problem).</li>
+        <li><strong>6-Step Plan</strong> (Initial: C on A; A, B on table → Goal: A on B on C): <code>Unstack(C,A) → Putdown(C) → Pickup(B) → Stack(B,C) → Pickup(A) → Stack(A,B)</code>.</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Operator</th><th>Precondition</th><th>Add List</th><th>Delete List</th></tr></thead>
+        <tbody>
+          <tr><td><code>Pickup(x)</code></td><td>OnTable(x), Clear(x), HandEmpty</td><td>Holding(x)</td><td>OnTable(x), Clear(x), HandEmpty</td></tr>
+          <tr><td><code>Putdown(x)</code></td><td>Holding(x)</td><td>OnTable(x), Clear(x), HandEmpty</td><td>Holding(x)</td></tr>
+          <tr><td><code>Stack(x,y)</code></td><td>Holding(x), Clear(y)</td><td>On(x,y), Clear(x), HandEmpty</td><td>Holding(x), Clear(y)</td></tr>
+          <tr><td><code>Unstack(x,y)</code></td><td>On(x,y), Clear(x), HandEmpty</td><td>Holding(x), Clear(y)</td><td>On(x,y), Clear(x), HandEmpty</td></tr>
+        </tbody>
+      </table></div>`
+  },
+  {
+    id: 'u3-7', unit: 3, title: '3.7 Uncertainty: Bayes\' Theorem, Bayesian Networks & Fuzzy Logic',
+    body: `
+      <ul class="notes-list">
+        <li><strong>Bayes' Theorem:</strong> <code>P(H|E) = [P(E|H) · P(H)] / P(E)</code>. <em>Disease Example:</em> 1% prevalence, 90% sensitivity, 9% false positive → <code>P(D|+) = (0.9×0.01) / (0.9×0.01 + 0.09×0.99) ≈ 9.2%</code>.</li>
+        <li><strong>Bayesian Network:</strong> Directed Acyclic Graph (DAG) where nodes = random variables, edges = direct influence, each node has a Conditional Probability Table (CPT). <em>Eg: Burglary & Earthquake → Alarm → JohnCalls & MaryCalls.</em></li>
+        <li><strong>Fuzzy Set Theory (Lotfi Zadeh, 1965):</strong> Elements have partial membership <code>μ(x) ∈ [0,1]</code>. Operations: <strong>Union = max</strong>, <strong>Intersection = min</strong>, <strong>Complement = 1 − μ(x)</strong>.</li>
+        <li><strong>4-Part Fuzzy Logic System:</strong> Fuzzification → Rule Base (IF-THEN) → Inference Engine → Defuzzification. <em>Eg: Smart AC, Washing Machines, ABS brakes.</em></li>
+      </ul>
+      ${SVGS.fuzzy}`
+  },
+
+  // UNIT 4
+  {
+    id: 'u4-1', unit: 4, title: '4.1 Machine Learning: 3 Types & 6 Model-Building Steps',
+    body: `
+      <ul class="notes-list">
+        <li><strong>Definition (Tom Mitchell):</strong> Computers learn from experience E on task T if performance P improves with E—without explicit programming.</li>
+        <li><strong>6 Steps to Build an ML Model:</strong> (1) Collect Data → (2) Clean & Prepare → (3) Split Train/Test → (4) Choose Algorithm & Train → (5) Evaluate (Accuracy/Precision/Recall) → (6) Tune & Deploy.</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Feature</th><th>Supervised</th><th>Unsupervised</th><th>Reinforcement</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Data</strong></td><td>Labelled (Input + Answer)</td><td>Unlabelled</td><td>Environment feedback</td></tr>
+          <tr><td><strong>Tasks</strong></td><td>Classification, Regression</td><td>Clustering, Association</td><td>Control, Decision making</td></tr>
+          <tr><td><strong>Algorithms</strong></td><td>Decision Tree, SVM, Linear Reg.</td><td>K-Means, PCA</td><td>Q-Learning</td></tr>
+          <tr><td><strong>Example</strong></td><td>Spam filter, House price</td><td>Customer segmentation</td><td>AlphaGo, Robot walking</td></tr>
+        </tbody>
+      </table></div>`
+  },
+  {
+    id: 'u4-2', unit: 4, title: '4.2 Computer Vision Decoded: 5-Step Pipeline, Levels & Toolkit',
+    body: `
+      <ul class="notes-list">
+        <li><strong>Biological vs Computer Vision:</strong> Eyes capture light + Brain interprets vs Cameras capture raw pixels + AI transforms visuals into automated action.</li>
+        <li><strong>Digital Image Representation:</strong> <strong>Grayscale</strong> = 1D grid of <code>0 (black)</code> to <code>255 (white)</code>. <strong>RGB Color</strong> = 3-layer mathematical sandwich (Red, Green, Blue grids).</li>
+        <li><strong>Levels of Sight:</strong>
+          <strong>Classification</strong> ("What is in the image?"),
+          <strong>Object Detection</strong> ("Where are they?" — bounding boxes),
+          <strong>Semantic Segmentation</strong> (pixels grouped by class),
+          <strong>Instance Segmentation</strong> (separates distinct objects of same class, e.g., Dog #1 vs Dog #2),
+          <strong>Panoptic Segmentation</strong> (fuses background "stuff" + countable "things").
+        </li>
+        <li><strong>Extended Visual Toolkit:</strong> <strong>OCR</strong> (extracts text from invoices), <strong>Keypoint Detection</strong> (pose/facial landmarks), <strong>Depth Perception (LiDAR)</strong>, <strong>3D Object Reconstruction</strong>.</li>
+      </ul>
+      ${SVGS.cvPipeline}
+      <div class="eg-box"><div class="eg-box-title">Global Applications</div>Healthcare (tumor detection in MRI/CT), Retail (footfall tracking, automated checkout), Agriculture (crop/livestock monitoring), Security (CCTV & number plate recognition).</div>`
+  },
+  {
+    id: 'u4-3', unit: 4, title: '4.3 Robotics: Components, Types & Applications',
+    body: `
+      <ul class="notes-list">
+        <li><strong>6 Core Components:</strong> <strong>Sensors</strong> (camera, LiDAR, sonar, touch), <strong>Controller/CPU</strong> (brain), <strong>Actuators</strong> (motors/cylinders), <strong>Manipulator & End Effector</strong> (arm/gripper), <strong>Power Supply</strong> (battery), <strong>Locomotion</strong> (wheels/legs/tracks).</li>
+        <li><strong>Types of Robots:</strong> Industrial (manipulator), Mobile, Humanoid, Service, Medical (da Vinci), Drones.</li>
+      </ul>
+      <div class="eg-box"><div class="eg-box-title">Real-World Applications</div>Car assembly/welding, robotic surgery, Mars rovers (Curiosity/Perseverance), bomb disposal, Amazon warehouse sorting, domestic vacuum bots.</div>`
+  },
+  {
+    id: 'u4-4', unit: 4, title: '4.4 Natural Language Processing (NLP): 5 Phases & Ambiguity',
+    body: `
+      <ul class="notes-list">
+        <li><strong>Two Parts:</strong> <strong>NLU</strong> (Understanding input language) & <strong>NLG</strong> (Generating human language).</li>
+        <li><strong>5 Phases of NLP:</strong>
+          (1) <strong>Lexical/Morphological</strong> (tokenization, root/prefix/suffix),
+          (2) <strong>Syntactic/Parsing</strong> (grammar check & parse tree),
+          (3) <strong>Semantic</strong> (exact meaning — rejects "hot ice-cream"),
+          (4) <strong>Discourse Integration</strong> (resolving pronouns like "he/it" from previous sentences),
+          (5) <strong>Pragmatic</strong> (intended real-world meaning — "Can you pass the salt?" = request).
+        </li>
+        <li><strong>Types of Ambiguity:</strong> <strong>Lexical</strong> (word with 2 meanings: "bank"), <strong>Syntactic</strong> ("I saw the man with a telescope"), <strong>Semantic</strong> (unclear context).</li>
+      </ul>`
+  },
+  {
+    id: 'u4-5', unit: 4, title: '4.5 Deep Neural Networks (DNN) & Deep Learning',
+    body: `
+      <ul class="notes-list">
+        <li><strong>Architecture:</strong> <strong>Input Layer</strong> → Multiple <strong>Hidden Layers</strong> (early layers learn edges, deeper layers learn faces) → <strong>Output Layer</strong>.</li>
+        <li><strong>Working:</strong> Forward propagation <code>y = f(Σ wᵢxᵢ + b)</code> → Loss function measures error → <strong>Backpropagation</strong> computes gradients → <strong>Gradient Descent</strong> updates weights over epochs.</li>
+        <li><strong>Activation Functions:</strong> ReLU, Sigmoid, Tanh, Softmax (probabilities summing to 1).</li>
+        <li><strong>Types:</strong> <strong>CNN</strong> (images), <strong>RNN/LSTM</strong> (text/speech sequences), <strong>Transformers</strong> (ChatGPT, BERT), <strong>GAN</strong> (image generation), <strong>Autoencoders</strong> (compression).</li>
+      </ul>`
+  },
+  {
+    id: 'u4-6', unit: 4, title: '4.6 Expert Systems: Architecture, Role & Case Studies',
+    body: `
+      <ul class="notes-list">
+        <li><strong>Definition:</strong> AI software emulating a human domain specialist using facts and IF-THEN heuristic rules.</li>
+        <li><strong>6 Components:</strong> Knowledge Base, Inference Engine, Working Memory, User Interface, Explanation Facility, Knowledge Acquisition Facility.</li>
+        <li><strong>Case Study 1 — MYCIN (Stanford, 1970s):</strong> Diagnosed bacterial blood infections (~600 rules, backward chaining, certainty factors). Led to EMYCIN shell.</li>
+        <li><strong>Case Study 2 — DENDRAL (Stanford, 1965):</strong> Identified unknown organic molecular structures from mass spectrometer data using "plan-generate-test".</li>
+        <li><strong>Pros & Cons:</strong> 24/7, consistent, preserves expertise; <em>but</em> no common sense, costly to update, cannot learn on its own.</li>
+      </ul>
+      ${SVGS.expertSys}`
+  },
+  {
+    id: 'u4-7', unit: 4, title: '4.7 Legal & Ethical Issues in AI',
+    body: `
+      <ul class="notes-list">
+        <li><strong>Ethical Concerns:</strong> <strong>Algorithmic Bias</strong> (unfair hiring/loans from biased data), <strong>Privacy & Surveillance</strong> (facial recognition), <strong>Black-Box Explainability</strong>, <strong>Job Displacement</strong>, <strong>Deepfakes & Misinformation</strong>, <strong>Autonomous Weapons/Safety</strong>.</li>
+        <li><strong>Legal Concerns:</strong> <strong>Accountability & Liability</strong> (self-driving car crashes), <strong>Data Protection Laws</strong> (India's <strong>DPDP Act 2023</strong>, Europe's <strong>GDPR</strong>), <strong>Intellectual Property</strong> (AI copyright), and Risk Regulation (<strong>EU AI Act</strong>).</li>
+      </ul>`
+  }
+];
+
+/* ============================================================================
+   3. PASSING PACKAGE (40 CURATED 2 / 5 / 8 MARKS Q&As)
+   ============================================================================ */
+const PASSING_PACKAGE = [
+  // UNIT 1
+  { unit: 1, marks: 2, q: 'Define Artificial Intelligence.', a: 'AI is the branch of computer science that makes machines think and act like humans (learning, reasoning, problem solving, perception, NLP). Coined by John McCarthy in 1956.' },
+  { unit: 1, marks: 2, q: 'What is the Turing Test?', a: 'Proposed by Alan Turing (1950): a human interrogator asks written questions to a human and a machine. If the interrogator cannot identify the machine, it passes.' },
+  { unit: 1, marks: 2, q: 'What is a Rational Agent?', a: 'An agent that, for every percept sequence, selects the action expected to maximize its performance measure based on its percepts and built-in knowledge.' },
+  { unit: 1, marks: 2, q: 'What is PEAS description?', a: 'Performance measure, Environment, Actuators, Sensors—used to specify an agent’s task environment. Eg (Taxi): Safe trip (P), Roads (E), Steering/Brakes (A), GPS/Camera (S).' },
+  { unit: 1, marks: 2, q: 'Write the 5 percepts in Wumpus World.', a: 'Stench (Wumpus adjacent), Breeze (Pit adjacent), Glitter (Gold in square), Bump (hit wall), Scream (Wumpus killed).' },
+  { unit: 1, marks: 2, q: 'Differentiate between Agent Function and Agent Program.', a: 'Agent function is an abstract mapping from percept sequences to actions. Agent program is the actual executable code running on the physical architecture.' },
+  { unit: 1, marks: 5, q: 'Explain the concept of Rationality.', a: 'Rationality means doing the right thing to maximize expected performance. Depends on 4 factors: (1) Performance measure, (2) Prior knowledge, (3) Available actions, (4) Percept sequence. Note: Rationality ≠ Omniscience (perfection). Eg: Vacuum agent sucking only dirty squares.' },
+  { unit: 1, marks: 5, q: 'Differentiate between Goal-Based and Utility-Based Agents.', a: 'Goal-based agents only check if a goal is achieved (binary yes/no) and cannot compare two goal paths. Utility-based agents use a numeric utility (happiness) function to choose the best path (faster, safer, cheaper) and handle conflicting goals.' },
+  { unit: 1, marks: 5, q: 'Explain the structure of a Knowledge-Based Agent (KBA).', a: 'Consists of (1) Knowledge Base (domain-specific facts/rules) and (2) Inference Engine (domain-independent reasoner). Uses TELL(KB, percept) to add facts and ASK(KB, query) to choose the best action.' },
+  { unit: 1, marks: 8, q: 'Explain the 4 Approaches to AI and the 4 Basic Types of Agents.', a: '<strong>4 Approaches:</strong> Thinking Humanly (Cognitive), Acting Humanly (Turing Test), Thinking Rationally (Logic), Acting Rationally (Rational Agent).<br><strong>4 Agent Types:</strong> (1) Simple Reflex (if-then rules, current percept), (2) Model-Based Reflex (internal state + world model), (3) Goal-Based (search/planning to goal), (4) Utility-Based (maximizes expected utility). Add Learning Agent (Critic, Learning Element, Performance Element, Problem Generator).' },
+  { unit: 1, marks: 8, q: 'Explain Wumpus World with PEAS, properties, and logical reasoning.', a: '4×4 cave with Wumpus, Pits, Gold. PEAS: +1000 Gold, -1000 Death, -1/move, -10 Arrow; Actuators: Forward, Turn, Grab, Shoot, Climb; Sensors: Stench, Breeze, Glitter, Bump, Scream. Properties: Discrete, Static, Single-agent, Partially Observable, Sequential, Deterministic. Agent starts at [1,1], uses Breeze at [2,1] and Stench at [1,2] to deduce [2,2] is safe and reach Gold.' },
+
+  // UNIT 2
+  { unit: 2, marks: 2, q: 'Differentiate between Uninformed and Informed Search.', a: 'Uninformed (blind) search uses no extra goal knowledge (BFS, DFS). Informed search uses a heuristic h(n) to guide search faster toward the goal (A*, Best-First).' },
+  { unit: 2, marks: 2, q: 'Write the Time and Space Complexity of BFS.', a: 'Both Time and Space complexity of BFS are O(b^d), where b is branching factor and d is depth of shallowest goal.' },
+  { unit: 2, marks: 2, q: 'Define an Admissible Heuristic.', a: 'A heuristic h(n) that never overestimates the true cost to the goal: h(n) ≤ h*(n). Straight-line distance is admissible; guarantees A* optimality.' },
+  { unit: 2, marks: 2, q: 'What is Alpha-Beta Pruning?', a: 'An optimization of Minimax that prunes branches whenever α ≥ β because they cannot affect the final decision. Gives the exact same result much faster.' },
+  { unit: 2, marks: 2, q: 'What is a Constraint Satisfaction Problem (CSP)?', a: 'Defined by Variables (X), Domains (D), and Constraints (C). A solution is a complete, consistent assignment satisfying all constraints (e.g., Map Colouring, Sudoku).' },
+  { unit: 2, marks: 5, q: 'Differentiate between BFS and DFS.', a: 'BFS expands shallowest node (Queue/FIFO), Complete, Optimal (equal costs), Time/Space O(b^d) (high RAM). DFS expands deepest node (Stack/LIFO), Not complete (loops), Not optimal, Time O(b^m), Space O(bm) (low RAM).' },
+  { unit: 2, marks: 5, q: 'Explain Iterative Deepening Search (IDS).', a: 'Runs depth-limited DFS repeatedly with limits 0, 1, 2, … until goal is found. Combines BFS completeness & optimality with DFS low linear space O(bd). Preferred when search depth is unknown.' },
+  { unit: 2, marks: 5, q: 'Explain Backtracking Search for CSP and its improvements.', a: 'DFS assigning one variable at a time and checking constraints immediately; backtracks on conflict. Improvements: MRV (fewest legal values), Degree Heuristic, Least Constraining Value, Forward Checking.' },
+  { unit: 2, marks: 8, q: 'Explain A* Search with Arad-to-Bucharest example and Optimality proof.', a: 'Uses f(n) = g(n) + h(n) with priority queue (OPEN/CLOSED lists). Arad → Sibiu(393) → Rimnicu Vilcea(413) → Pitesti(417) → Bucharest(418 km). Optimality: If h is admissible, any suboptimal goal G2 has f(G2) > C* while optimal path node n has f(n) ≤ C*, so n is always expanded before G2.' },
+  { unit: 2, marks: 8, q: 'Explain Genetic Algorithms with operators (Selection, Crossover, Mutation).', a: 'Darwinian population-based optimization on binary chromosomes. Steps: Initialize → Fitness Evaluation → Selection (Roulette/Tournament) → Crossover (Single/Two-point swaps tails) → Mutation (flips bit at low rate for diversity) → Elitism → Terminate. Used in TSP, scheduling, NASA antenna design.' },
+
+  // UNIT 3
+  { unit: 3, marks: 2, q: 'What are the two quantifiers in First-Order Logic (FOL)?', a: 'Universal Quantifier ∀ ("for all", used with →) and Existential Quantifier ∃ ("there exists", used with ∧).' },
+  { unit: 3, marks: 2, q: 'What is Unification?', a: 'Finding a substitution θ (MGU) that makes two logical expressions identical. Eg: Knows(John,x) & Knows(John,Jane) unify with {x/Jane}.' },
+  { unit: 3, marks: 2, q: 'State Modus Ponens and Horn Clause.', a: 'Modus Ponens: P → Q, P ⊢ Q. Horn Clause: Disjunction of literals with at most one positive literal, written as (P1 ∧ ... ∧ Pn) → Q.' },
+  { unit: 3, marks: 2, q: 'What is a Truth Maintenance System (TMS)?', a: 'Tracks beliefs and their justifications (IN/OUT lists) so that when a fact changes, dependent conclusions are automatically revised to keep KB consistent.' },
+  { unit: 3, marks: 2, q: 'What is a Fuzzy Set?', a: 'Introduced by Lotfi Zadeh (1965): a set where each element has a continuous degree of membership μ(x) ∈ [0,1] instead of crisp 0 or 1.' },
+  { unit: 3, marks: 5, q: 'Differentiate between Propositional Logic and First-Order Logic.', a: 'Propositional deals with whole True/False statements, no variables/quantifiers, low expressiveness, decidable. FOL deals with objects, predicates, relations, functions, ∀/∃ quantifiers, high expressiveness, semi-decidable.' },
+  { unit: 3, marks: 5, q: 'Differentiate between Forward Chaining and Backward Chaining.', a: 'Forward: Data-driven (bottom-up), starts from facts, may generate irrelevant facts, used in monitoring/OPS5. Backward: Goal-driven (top-down), starts from query, focuses on relevant rules, used in diagnosis/Prolog/MYCIN.' },
+  { unit: 3, marks: 5, q: 'Explain Non-Monotonic Reasoning with an example.', a: 'In non-monotonic reasoning, new information can retract earlier conclusions (unlike classical monotonic logic). Eg: "Birds fly" + "Tweety is a bird" → "Tweety flies". New fact: "Tweety is a penguin" → Retract conclusion.' },
+  { unit: 3, marks: 8, q: 'Explain Resolution Refutation with CNF steps and Socrates example.', a: 'Convert KB to CNF (eliminate ↔/→, move ¬ in, standardize apart, Skolemize ∃, drop ∀, distribute ∨ over ∧). Add negated goal. Resolve complementary literals until empty clause □. Socrates: ¬Man(x)∨Mortal(x), Man(Socrates), ¬Mortal(Socrates) → {x/Socrates} → ¬Man(Socrates) → □.' },
+  { unit: 3, marks: 8, q: 'Explain Blocks World & STRIPS Representation with a 6-step plan.', a: 'STRIPS defines actions by Preconditions, Add List, Delete List. 4 Operators: Pickup(x), Putdown(x), Stack(x,y), Unstack(x,y). Plan (C on A → A on B on C): Unstack(C,A), Putdown(C), Pickup(B), Stack(B,C), Pickup(A), Stack(A,B).' },
+
+  // UNIT 4
+  { unit: 4, marks: 2, q: 'What is Machine Learning? Name its 3 types.', a: 'ML enables computers to learn from data and improve with experience without explicit programming. 3 types: Supervised, Unsupervised, Reinforcement Learning.' },
+  { unit: 4, marks: 2, q: 'What is Computer Vision? Give 2 applications.', a: 'AI field enabling computers to see and interpret images/videos. Applications: Face ID, medical tumor detection (MRI/X-ray), self-driving cars, OCR.' },
+  { unit: 4, marks: 2, q: 'What is an Expert System? Name two examples.', a: 'AI program mimicking a human expert using a Knowledge Base and Inference Engine. Examples: MYCIN (blood infections) and DENDRAL (organic molecules).' },
+  { unit: 4, marks: 2, q: 'What is Bias in AI?', a: 'Unfair outcomes for certain groups caused by biased/incomplete training data or flawed algorithms (e.g., biased hiring or loan systems).' },
+  { unit: 4, marks: 5, q: 'Differentiate between Supervised, Unsupervised, and Reinforcement Learning.', a: 'Supervised: Labelled data, classification/regression (SVM, Decision Trees, Spam filter). Unsupervised: Unlabelled data, clustering/association (K-Means, Customer segments). Reinforcement: Environment rewards/penalties, maximizes cumulative reward (Q-Learning, AlphaGo).' },
+  { unit: 4, marks: 5, q: 'Explain the 5 Phases of NLP.', a: '(1) Lexical/Morphological (tokenization, word structure), (2) Syntactic/Parsing (grammar & parse tree), (3) Semantic (meaning), (4) Discourse Integration (context across sentences), (5) Pragmatic (real-world intent).' },
+  { unit: 4, marks: 5, q: 'Explain Advantages and Limitations of Expert Systems.', a: 'Pros: 24/7 availability, preserves rare expertise, consistent, explanation facility. Cons: No common sense, costly knowledge acquisition, cannot learn automatically, fails outside defined rules.' },
+  { unit: 4, marks: 8, q: 'Explain Expert System Architecture and 2 Case Studies (MYCIN, DENDRAL).', a: '6 Components: Knowledge Base (IF-THEN rules), Inference Engine (forward/backward chaining), Working Memory, User Interface, Explanation Facility, Knowledge Acquisition. MYCIN (Stanford, 1970s): ~600 rules, backward chaining, certainty factors for bacterial blood infections. DENDRAL (1965): plan-generate-test for organic molecular structures.' },
+  { unit: 4, marks: 8, q: 'Explain Legal and Ethical Issues related to AI.', a: 'Ethical: Bias & discrimination, Privacy & mass surveillance, Black-box transparency, Job loss, Deepfakes & safety. Legal: Accountability/liability (self-driving accidents), Data laws (India DPDP Act 2023, GDPR), Intellectual Property, EU AI Act. Mitigation: Fair datasets, Explainable AI, Human-in-the-loop.' }
+];
+
+/* ============================================================================
+   4. QUESTION PAPERS (REAL JAN/FEB 2026 PYQ + MODEL SETS 1-5)
+   ============================================================================ */
+const PAPERS = {
+  pyq2026: {
+    title: 'Jan/Feb 2026 University PYQ — SE-260 (24BCA 33: Artificial Intelligence)',
+    meta: 'Time: 3 Hours | Max. Marks: 80 | Section A (8×2=16), Section B (4×6=24), Section C (5×8=40)',
+    sections: [
+      {
+        name: 'Section A — Answer any EIGHT questions (8 × 2 = 16 Marks)',
+        qs: [
+          { q: '1. Define Artificial Intelligence.', a: 'AI is the science and engineering of making intelligent machines (John McCarthy, 1956) that can learn, reason, solve problems, perceive, and understand language.' },
+          { q: '2. What is Machine Learning?', a: 'A subset of AI where computers learn patterns from data and improve performance with experience without being explicitly programmed.' },
+          { q: '3. What is Knowledge in AI?', a: 'Structured facts, rules, and relationships about a domain stored in a Knowledge Base so an agent can reason and make intelligent decisions.' },
+          { q: '4. Define TMS.', a: 'Truth Maintenance System: tracks beliefs and their justifications (IN/OUT lists) and automatically revises dependent beliefs when facts change.' },
+          { q: '5. Write any two applications of Computer Vision.', a: '1. Face recognition (phone unlock / airport security). 2. Medical imaging (detecting tumors in X-ray/MRI scans).' },
+          { q: '6. What is an Expert System?', a: 'An AI program that emulates a human expert’s decision-making in a narrow domain using a Knowledge Base and Inference Engine (e.g., MYCIN).' },
+          { q: '7. List the types of Robots.', a: 'Industrial (manipulator) robots, Mobile robots, Humanoid robots, Service robots, Medical robots, and Drones.' },
+          { q: '8. Expand LMD and RMD.', a: 'LMD = Leftmost Derivation; RMD = Rightmost Derivation (used in parsing/grammars to derive strings by expanding the leftmost or rightmost non-terminal first).' },
+          { q: '9. What is the Min Max (Minimax) algorithm?', a: 'A decision algorithm for two-player zero-sum games where MAX maximizes the score and MIN minimizes it, assuming both players play optimally.' },
+          { q: '10. Define Goal-based agent.', a: 'An intelligent agent that keeps a goal describing a desirable state and uses search/planning to choose actions that reach that goal.' }
+        ]
+      },
+      {
+        name: 'Section B — Answer any FOUR questions (4 × 6 = 24 Marks)',
+        qs: [
+          { q: '11. Write an algorithm for BFS.', a: '1. Put start node in Queue (FIFO) and mark visited. 2. While Queue not empty: dequeue front node n. 3. If n is goal, return path. 4. Enqueue all unvisited neighbours of n and mark them visited. Time & Space: O(b^d). Complete & Optimal for equal step costs.' },
+          { q: '12. Write a neat diagram to define the Wumpus World AI problem.', a: 'Draw the 4×4 grid (Start [1,1], Wumpus [1,3], Pits [3,1]/[3,3], Gold [2,3]). State PEAS: +1000 Gold, -1000 Death, -1/step, -10 Arrow. Sensors: Stench, Breeze, Glitter, Bump, Scream. Explain how agent deduces [2,2] is safe.' },
+          { q: '13. Explain Blocks World problem with a neat diagram and action words.', a: 'Robotic arm stacks/unstacks blocks A, B, C on a table. STRIPS Action Words: Pickup(x), Putdown(x), Stack(x,y), Unstack(x,y) with Precondition, Add List, Delete List. Show 6-step plan from C-on-A to A-on-B-on-C.' },
+          { q: '14. What is NLP? Explain different types of ambiguity in NLP.', a: 'NLP enables computers to understand (NLU) and generate (NLG) human language. 3 Ambiguities: (1) Lexical (one word, multiple meanings — "bank"), (2) Syntactic (multiple parse trees — "I saw the man with a telescope"), (3) Semantic (unclear meaning in context).' },
+          { q: '15. Explain different types of ML.', a: '1. Supervised Learning (labelled data — classification & regression, e.g., spam filter). 2. Unsupervised Learning (unlabelled data — clustering & association, e.g., customer segmentation). 3. Reinforcement Learning (rewards & penalties, e.g., AlphaGo). (Optional: Semi-supervised).' },
+          { q: '16. Write a note on ANN (Artificial Neural Network).', a: 'Inspired by biological neurons. Has Input Layer, Hidden Layer(s), Output Layer. Each connection has weight w and bias b: y = f(Σ wᵢxᵢ + b) using activation functions (ReLU/Sigmoid/Softmax). Trained via Forward Propagation, Loss, Backpropagation, and Gradient Descent.' }
+        ]
+      },
+      {
+        name: 'Section C — Answer any FIVE questions (5 × 8 = 40 Marks)',
+        qs: [
+          { q: '17. List and explain any 8 applications of AI.', a: '1. Healthcare (MRI tumor detection, drug discovery). 2. Finance (fraud detection, credit scoring). 3. Transport (self-driving cars, Google Maps). 4. Education (personalized tutoring). 5. Agriculture (drone crop monitoring). 6. Retail (Amazon recommendations, checkout-free stores). 7. Security (face recognition, cyber defense). 8. Daily Life (Siri, ChatGPT, Google Translate).' },
+          { q: '18. Using A* algorithm find the optimal path from A (start) to G (goal). [Graph: h(A)=11, h(B)=6, h(C)=99, h(E)=7, h(D)=1, h(G)=0; Edges: A-B=2, A-E=3, B-C=1, B-G=9, E-D=6, D-G=1]', a: '<strong>Formula:</strong> f(n) = g(n) + h(n).<br><strong>Step 1 (Expand A):</strong> B: f=2+6=8; E: f=3+7=10. OPEN={B(8), E(10)}.<br><strong>Step 2 (Expand B, lowest f=8):</strong> C: f=(2+1)+99=102; G: f=(2+9)+0=11. OPEN={E(10), G(11), C(102)}.<br><strong>Step 3 (Expand E, lowest f=10):</strong> D: f=(3+6)+1=10. OPEN={D(10), G(11), C(102)}.<br><strong>Step 4 (Expand D, lowest f=10):</strong> G: f=(3+6+1)+0=10 (better than 11!). OPEN={G(10), C(102)}.<br><strong>Step 5 (Expand G, f=10):</strong> Goal reached!<br><strong>Optimal Path: A → E → D → G (Total Cost = 3 + 6 + 1 = 10).</strong>' },
+          { q: '19. Write a note on Predictive (Propositional) Logic and First-Order Logic.', a: 'Explain Propositional Logic (True/False propositions, connectives ¬,∧,∨,→,↔, truth tables, limitations) and First-Order Predicate Logic (Constants, Variables, Predicates, Functions, Quantifiers ∀ & ∃, English-to-FOL examples, and comparison table).' },
+          { q: '20. Explain the architecture of an Expert System.', a: 'Draw 6-component diagram: Knowledge Base (facts & IF-THEN rules), Inference Engine (forward/backward chaining), Working Memory, User Interface, Explanation Facility, Knowledge Acquisition Facility. Mention MYCIN & DENDRAL.' },
+          { q: '21. Briefly explain five phases of NLP.', a: '1. Lexical/Morphological Analysis (tokens, stems). 2. Syntactic Analysis/Parsing (grammar & parse tree). 3. Semantic Analysis (meaning check). 4. Discourse Integration (pronoun/context resolution). 5. Pragmatic Analysis (real-world intent).' },
+          { q: '22. Write a note on Fuzzy Logic.', a: 'Lotfi Zadeh (1965): partial truth μ(x) ∈ [0,1] vs crisp 0/1. Draw Cold/Warm/Hot membership graph. Operations: Union=max, Intersection=min, Complement=1-μ. 4-part system: Fuzzifier, Rule Base, Inference Engine, Defuzzifier. Apps: Washing machines, AC, ABS.' },
+          { q: '23. Discuss Robotics and Computer Vision as major domains of AI.', a: 'Robotics: physical agents (Sensors, Controller, Actuators, End Effector, Power, Locomotion) used in factories, surgery, space. Computer Vision: 5-step pipeline (Acquisition → Processing → Extraction → Detection → Decision) used in Face ID, medical imaging, self-driving cars.' }
+        ]
+      }
+    ]
+  },
+  set1: {
+    title: 'Model Question Paper — Set 1 (80 Marks)',
+    meta: 'Part A: 10×2=20 | Part B: Any 4 of 6 (4×5=20) | Part C: Any 5 of 7 (5×8=40)',
+    sections: [
+      { name: 'Part A (10 × 2 = 20 Marks)', qs: [
+        { q: 'Q1. Define Artificial Intelligence.', a: 'Science and engineering of making intelligent machines (John McCarthy, 1956) capable of learning, reasoning, problem solving, NLP, and perception.' },
+        { q: 'Q2. Fully observable vs partially observable environments?', a: 'Fully observable: sensors give complete state (Chess). Partially observable: hidden state or noisy sensors (Taxi driving, Poker).' },
+        { q: 'Q3. What is an intelligent agent?', a: 'Perceives environment via sensors and acts via actuators to achieve goals in the best way.' },
+        { q: 'Q4. Uninformed vs informed search?', a: 'Uninformed uses no heuristic (BFS, DFS). Informed uses heuristic h(n) to guide search (A*, Best-First).' },
+        { q: 'Q5. What is a game tree?', a: 'Tree where nodes are game states, edges are moves, levels alternate MAX/MIN, and leaves hold utility values.' },
+        { q: 'Q6. What is Iterative Deepening Search?', a: 'Repeats depth-limited DFS with limits 0, 1, 2… Combines O(bd) space of DFS with completeness & optimality of BFS.' },
+        { q: 'Q7. What is propositional logic?', a: 'Logic of True/False statements joined by ¬, ∧, ∨, →, ↔.' },
+        { q: 'Q8. What is unification?', a: 'Finding substitution θ (MGU) to make two logical expressions identical.' },
+        { q: 'Q9. What is Machine Learning?', a: 'Branch of AI where computers learn from data and improve with experience without explicit programming.' },
+        { q: 'Q10. What is Computer Vision?', a: 'AI field enabling computers to see, understand, and interpret images/videos.' }
+      ]},
+      { name: 'Part B — Any 4 (4 × 5 = 20 Marks)', qs: [
+        { q: 'Q11. Explain the concept of rationality.', a: 'Maximizing expected performance given 4 factors: performance measure, prior knowledge, actions, percept sequence. Rationality ≠ Omniscience.' },
+        { q: 'Q12. Explain the Turing test and its limitations.', a: 'Imitation game (1950) needing NLP, KR, reasoning, ML. Limitations: tests imitation not understanding, depends on interrogator, only measures human-like intelligence.' },
+        { q: 'Q13. Explain Depth First Search with an example.', a: 'Uses Stack (LIFO), expands deepest node first. Time O(b^m), Space O(bm). Not complete/optimal, low memory.' },
+        { q: 'Q14. Differentiate between propositional logic and FOL.', a: 'Propositional: whole T/F statements, no quantifiers, decidable. FOL: objects, predicates, ∀/∃ quantifiers, semi-decidable.' },
+        { q: 'Q15. Explain the unification algorithm with examples.', a: 'Finds MGU θ. Eg: Knows(John,x) & Knows(John,Jane) → {x/Jane}; fails on occur check P(x,x) vs P(f(y),y).' },
+        { q: 'Q16. Explain the major domains of AI.', a: 'ML, Computer Vision, Robotics, NLP, Deep Neural Networks, Expert Systems.' }
+      ]},
+      { name: 'Part C — Any 5 (5 × 8 = 40 Marks)', qs: [
+        { q: 'Q17. What is AI? Explain the 4 approaches to AI.', a: 'Thinking/Acting Humanly (Cognitive / Turing Test) and Thinking/Acting Rationally (Laws of Thought / Rational Agent).' },
+        { q: 'Q18. Explain knowledge-based agents & generic KBA program.', a: 'KB + Inference Engine. Program: TELL(percept) → ASK(action) → TELL(action) → return action. Knowledge vs Implementation levels.' },
+        { q: 'Q19. Explain A* search with Arad-to-Bucharest & optimality proof.', a: 'f(n)=g(n)+h(n). Optimal path 418 km. Proof using admissible h(n) ≤ h*(n).' },
+        { q: 'Q20. Explain AO* search algorithm with AND-OR graph.', a: 'Handles problem decomposition (OR vs AND arcs), computes costs, revises and back-propagates to root.' },
+        { q: 'Q21. Explain forward chaining and backward chaining with example.', a: 'Horn clauses A,B → L → M → P → Q. Data-driven vs Goal-driven comparison.' },
+        { q: 'Q22. Explain propositional logic: syntax, semantics, inference rules.', a: 'Atomic/complex sentences, 5 connectives truth table, Modus Ponens, Modus Tollens, Resolution, limitations.' },
+        { q: 'Q23. What is ML? Explain types, 6 steps & applications.', a: 'Supervised, Unsupervised, Reinforcement; 6 steps from data collection to deployment; real-world apps.' }
+      ]}
+    ]
+  },
+  set2: {
+    title: 'Model Question Paper — Set 2 (80 Marks)',
+    meta: 'Part A: 10×2=20 | Part B: Any 4 of 6 (4×5=20) | Part C: Any 5 of 7 (5×8=40)',
+    sections: [
+      { name: 'Part A (10 × 2 = 20 Marks)', qs: [
+        { q: 'Q1. What is the Turing test?', a: '1950 test by Alan Turing to check machine intelligence via written interrogation.' },
+        { q: 'Q2. What is a rational agent?', a: 'Selects action maximizing expected performance measure.' },
+        { q: 'Q3. Write time and space complexity of BFS.', a: 'Time: O(b^d), Space: O(b^d).' },
+        { q: 'Q4. Write evaluation function of A* search.', a: 'f(n) = g(n) + h(n).' },
+        { q: 'Q5. What is alpha-beta pruning?', a: 'Prunes Minimax branches when α ≥ β without changing the final decision.' },
+        { q: 'Q6. What is first-order logic?', a: 'Predicate logic representing objects, relations, functions, and quantifiers ∀, ∃.' },
+        { q: 'Q7. What is a Horn clause?', a: 'Disjunction with at most one positive literal: (P1 ∧ ... ∧ Pn) → Q.' },
+        { q: 'Q8. What is CNF?', a: 'Conjunctive Normal Form: AND of clauses, each clause is OR of literals.' },
+        { q: 'Q9. Write the types of machine learning.', a: 'Supervised, Unsupervised, Reinforcement Learning.' },
+        { q: 'Q10. Define a robot and Robotics.', a: 'Robot: programmable machine sensing and acting physically. Robotics: design and use of robots.' }
+      ]},
+      { name: 'Part B — Any 4 (4 × 5 = 20 Marks)', qs: [
+        { q: 'Q11. Explain PEAS with suitable examples.', a: 'Automated taxi, Medical diagnosis, Part-picking robot PEAS table.' },
+        { q: 'Q12. Differentiate between BFS and DFS.', a: 'Queue vs Stack, Complete/Optimal vs Not, O(b^d) vs O(bm) space.' },
+        { q: 'Q13. Explain crossover and mutation in GA.', a: 'Crossover swaps parent tails (single/two-point/uniform); Mutation flips a bit at low rate for diversity.' },
+        { q: 'Q14. Differentiate forward and backward chaining.', a: 'Data-driven (facts→goal) vs Goal-driven (goal→facts).' },
+        { q: 'Q15. Differentiate supervised, unsupervised & RL.', a: 'Labelled vs Unlabelled vs Rewards/Penalties.' },
+        { q: 'Q16. Explain applications of Computer Vision.', a: 'Face ID, MRI/X-ray, self-driving cars, surveillance, agriculture, retail, OCR.' }
+      ]},
+      { name: 'Part C — Any 5 (5 × 8 = 40 Marks)', qs: [
+        { q: 'Q17. Explain structure of agents (4 basic types).', a: 'Simple reflex, Model-based, Goal-based, Utility-based with diagrams.' },
+        { q: 'Q18. Explain Wumpus World with PEAS & properties.', a: '4×4 cave, 5 percepts, PEAS, safe deduction of [2,2].' },
+        { q: 'Q19. Explain Minimax algorithm with example.', a: 'Leaves (3,12,8 | 2,4,6 | 1,14,5) → MIN(3,2,1) → Root MAX=3.' },
+        { q: 'Q20. Explain BFS and DFS algorithms with examples.', a: 'Algorithms, traversal orders (A B C D E F G vs A B D E C F G), complexities.' },
+        { q: 'Q21. Explain non-monotonic reasoning & TMS.', a: 'Tweety penguin example, IN/OUT justification lists, JTMS vs ATMS.' },
+        { q: 'Q22. Explain NLP and its 5 phases.', a: 'NLU/NLG, Lexical, Syntactic, Semantic, Discourse, Pragmatic + Ambiguities.' },
+        { q: 'Q23. Explain legal and ethical issues in AI.', a: 'Bias, Privacy, Black-box, Job loss, Deepfakes, Accountability, DPDP Act 2023, GDPR, EU AI Act.' }
+      ]}
+    ]
+  },
+  set3: {
+    title: 'Model Question Paper — Set 3 (80 Marks)',
+    meta: 'Part A: 10×2=20 | Part B: Any 4 of 6 (4×5=20) | Part C: Any 5 of 7 (5×8=40)',
+    sections: [
+      { name: 'Part A (10 × 2 = 20 Marks)', qs: [
+        { q: 'Q1. What is a goal-based agent?', a: 'Uses a goal state and search/planning to choose actions reaching it.' },
+        { q: 'Q2. Define percept and percept sequence.', a: 'Percept = single sensor input; Percept sequence = complete history of percepts.' },
+        { q: 'Q3. What is PEAS description?', a: 'Performance, Environment, Actuators, Sensors.' },
+        { q: 'Q4. Why is DFS not complete?', a: 'Can get stuck forever in infinite paths or cycles.' },
+        { q: 'Q5. What is a heuristic function?', a: 'h(n) estimates cheapest cost from n to goal (e.g., straight-line distance).' },
+        { q: 'Q6. What are the two quantifiers in FOL?', a: 'Universal (∀) and Existential (∃).' },
+        { q: 'Q7. State Modus Ponens rule.', a: 'If P → Q and P are true, then Q is true.' },
+        { q: 'Q8. What is resolution?', a: 'Inference rule deriving (Q∨R) from (P∨Q) and (¬P∨R); proves by deriving empty clause □.' },
+        { q: 'Q9. What is an activation function?', a: 'Decides neuron output and adds non-linearity (ReLU, Sigmoid, Tanh, Softmax).' },
+        { q: 'Q10. What is NLP?', a: 'AI field for understanding, interpreting, and generating human language.' }
+      ]},
+      { name: 'Part B — Any 4 (4 × 5 = 20 Marks)', qs: [
+        { q: 'Q11. Goal-based vs Utility-based agents.', a: 'Binary goal check vs numeric utility score for best path.' },
+        { q: 'Q12. Simple reflex vs Model-based reflex agent.', a: 'No memory (fully observable) vs internal state/world model (partially observable).' },
+        { q: 'Q13. Explain Best First Search.', a: 'Greedy f(n)=h(n) using priority queue; fast but not optimal.' },
+        { q: 'Q14. Explain Truth Maintenance Systems.', a: 'IN/OUT support lists, belief revision, JTMS & ATMS.' },
+        { q: 'Q15. Explain Bayes\' theorem with example.', a: 'P(H|E)=P(E|H)P(H)/P(E); 1% disease test gives ~9.2% posterior.' },
+        { q: 'Q16. Explain applications of NLP.', a: 'Translation, chatbots, speech-to-text, sentiment analysis, summarization, spam filter.' }
+      ]},
+      { name: 'Part C — Any 5 (5 × 8 = 40 Marks)', qs: [
+        { q: 'Q17. Explain problem-solving agents (Romania example).', a: '4 phases, 5 components, Arad to Bucharest = 418 km.' },
+        { q: 'Q18. Explain foundations & history of AI.', a: 'Philosophy, Math, Economics, Neuroscience, Psychology, CS, Control, Linguistics; 1956 Dartmouth to Generative AI.' },
+        { q: 'Q19. Explain alpha-beta pruning with example.', a: 'α ≥ β cutoff on Minimax tree; reduces complexity to O(b^(m/2)).' },
+        { q: 'Q20. Explain resolution refutation with examples.', a: 'CNF steps + Propositional & Socrates FOL proof to empty clause □.' },
+        { q: 'Q21. Explain FOL syntax, quantifiers & representation.', a: 'Constants, variables, predicates, functions, ∀/∃, 6 English-to-FOL sentences.' },
+        { q: 'Q22. Explain Computer Vision & its stages.', a: 'Acquisition → Pre-processing → Feature Extraction → Detection → Classification → Decision.' },
+        { q: 'Q23. Explain Expert System architecture & 2 case studies.', a: '6 components + MYCIN & DENDRAL.' }
+      ]}
+    ]
+  },
+  set4: {
+    title: 'Model Question Paper — Set 4 (80 Marks)',
+    meta: 'Part A: 10×2=20 | Part B: Any 4 of 6 (4×5=20) | Part C: Any 5 of 7 (5×8=40)',
+    sections: [
+      { name: 'Part A (10 × 2 = 20 Marks)', qs: [
+        { q: 'Q1. Agent function vs agent program?', a: 'Abstract mapping vs concrete executable code.' },
+        { q: 'Q2. What is a knowledge-based agent?', a: 'Agent with KB and inference engine using TELL/ASK.' },
+        { q: 'Q3. Define an admissible heuristic.', a: 'Never overestimates true cost to goal: h(n) ≤ h*(n).' },
+        { q: 'Q4. What is a two-player zero-sum game?', a: 'One player’s gain equals other’s loss (Chess, Tic-Tac-Toe).' },
+        { q: 'Q5. What is a constraint graph?', a: 'Nodes = CSP variables; edges = shared constraints.' },
+        { q: 'Q6. What is a TMS?', a: 'Tracks belief justifications and revises dependent beliefs.' },
+        { q: 'Q7. What is Skolemization?', a: 'Removing ∃ by replacing variable with a new Skolem constant/function.' },
+        { q: 'Q8. What is a Deep Neural Network?', a: 'ANN with many hidden layers learning hierarchical features.' },
+        { q: 'Q9. What is an expert system?', a: 'Rule-based AI emulating a human domain specialist.' },
+        { q: 'Q10. What is sentiment analysis?', a: 'NLP task classifying text opinion as positive, negative, or neutral.' }
+      ]},
+      { name: 'Part B — Any 4 (4 × 5 = 20 Marks)', qs: [
+        { q: 'Q11. Explain structure of a KBA.', a: 'KB + Inference Engine + TELL/ASK loop.' },
+        { q: 'Q12. Explain AO* search.', a: 'AND-OR graph search with cost revision & back-propagation.' },
+        { q: 'Q13. Explain non-monotonic reasoning.', a: 'Retractable conclusions with Tweety penguin example.' },
+        { q: 'Q14. Write STRIPS operators for Blocks World.', a: 'Pickup, Putdown, Stack, Unstack with Precondition, Add, Delete lists.' },
+        { q: 'Q15. Explain applications of Robotics.', a: 'Manufacturing, surgery, Mars rovers, rescue, warehouses, agriculture.' },
+        { q: 'Q16. Advantages & limitations of expert systems.', a: '24/7 & consistent vs no common sense & costly maintenance.' }
+      ]},
+      { name: 'Part C — Any 5 (5 × 8 = 40 Marks)', qs: [
+        { q: 'Q17. Explain properties of task environments.', a: 'Observable, Agents, Deterministic, Episodic, Static, Discrete, Known + comparison table.' },
+        { q: 'Q18. Explain genetic algorithms with flowchart.', a: 'Init → Fitness → Selection → Crossover → Mutation → Elitism.' },
+        { q: 'Q19. Explain CSP with Australia Map Colouring.', a: 'X, D, C, constraint graph, Unary/Binary/Global constraints, backtracking.' },
+        { q: 'Q20. Explain Blocks World & STRIPS with 6-step plan.', a: 'Operators + Unstack(C,A) to Stack(A,B).' },
+        { q: 'Q21. Explain fuzzy set theory & operations.', a: 'Membership μ(x)∈[0,1], Union=max, Intersection=min, Complement=1-μ, 4-part system.' },
+        { q: 'Q22. Explain Robotics components & applications.', a: 'Sensors, Controller, Actuators, End Effector, Power, Locomotion.' },
+        { q: 'Q23. Explain Deep Neural Networks.', a: 'Layers, Forward/Backpropagation, CNN/RNN/Transformers/GAN, apps & limits.' }
+      ]}
+    ]
+  },
+  set5: {
+    title: 'Model Question Paper — Set 5 (80 Marks)',
+    meta: 'Part A: 10×2=20 | Part B: Any 4 of 6 (4×5=20) | Part C: Any 5 of 7 (5×8=40)',
+    sections: [
+      { name: 'Part A (10 × 2 = 20 Marks)', qs: [
+        { q: 'Q1. Write the 5 percepts in Wumpus World.', a: 'Stench, Breeze, Glitter, Bump, Scream.' },
+        { q: 'Q2. What is a problem-solving agent?', a: 'Goal-based agent that formulates goal/problem, searches, and executes.' },
+        { q: 'Q3. What is a CSP?', a: 'Variables X, Domains D, Constraints C.' },
+        { q: 'Q4. Crossover and mutation in GA?', a: 'Crossover combines parent genes; Mutation randomly flips a gene for diversity.' },
+        { q: 'Q5. What is STRIPS?', a: 'Planning language using Preconditions, Add List, Delete List.' },
+        { q: 'Q6. What is a fuzzy set?', a: 'Set with partial membership μ(x) ∈ [0,1] (Lotfi Zadeh, 1965).' },
+        { q: 'Q7. What is a membership function?', a: 'Maps element x to degree of membership in [0,1] (triangular/trapezoidal).' },
+        { q: 'Q8. Main components of an expert system?', a: 'KB, Inference Engine, Working Memory, UI, Explanation, Knowledge Acquisition.' },
+        { q: 'Q9. What is bias in AI?', a: 'Unfair decisions for groups due to biased data or algorithms.' },
+        { q: 'Q10. Name two expert systems & uses.', a: 'MYCIN (blood infections), DENDRAL (organic molecule structure).' }
+      ]},
+      { name: 'Part B — Any 4 (4 × 5 = 20 Marks)', qs: [
+        { q: 'Q11. 5 components of a well-defined problem (8-puzzle).', a: 'Initial state, Actions, Transition model, Goal test, Path cost.' },
+        { q: 'Q12. Explain Iterative Deepening Search.', a: 'Depth limits 0, 1, 2… Complete, optimal, O(bd) space.' },
+        { q: 'Q13. Explain backtracking search for CSP.', a: 'Assign one variable at a time, backtrack on violation + MRV/Forward Checking.' },
+        { q: 'Q14. Explain fuzzy set theory & operations.', a: 'Union=max, Intersection=min, Complement=1-μ.' },
+        { q: 'Q15. Explain components of an expert system.', a: 'All 6 components and their roles.' },
+        { q: 'Q16. Explain any 5 ethical issues of AI.', a: 'Bias, Privacy, Black-box transparency, Job loss, Deepfakes/Accountability.' }
+      ]},
+      { name: 'Part C — Any 5 (5 × 8 = 40 Marks)', qs: [
+        { q: 'Q17. Explain agents & environment (Vacuum World).', a: 'Sensors/Actuators, 2-square A/B table, rational rule.' },
+        { q: 'Q18. Explain Learning Agent architecture.', a: 'Performance Element, Critic, Learning Element, Problem Generator.' },
+        { q: 'Q19. Compare BFS, DFS, Depth-Limited & IDS.', a: 'Full comparison table of completeness, optimality, time, space.' },
+        { q: 'Q20. Evolutionary search & applications in AI.', a: 'GA, GP, ES, EP; apps in TSP, neuroevolution, robotics, NASA.' },
+        { q: 'Q21. Propositional vs FOL inference, Unification & Lifting.', a: 'UI/EI, semi-decidability, MGU unification, Generalized Modus Ponens.' },
+        { q: 'Q22. Probabilistic reasoning: Bayes\' theorem & Bayesian networks.', a: 'Formula, disease example, Burglary-Alarm DAG & CPT.' },
+        { q: 'Q23. Applications of AI across 5+ fields.', a: 'Healthcare, Education, Agriculture, Finance, Transport, Retail, Security.' }
+      ]}
+    ]
+  }
+};
+
+/* ============================================================================
+   5. PYTHON BASICS CHEAT SHEET & 11 LAB PROGRAMS VIVA Q&A
+   ============================================================================ */
+const PYTHON_CHEAT = [
+  { title: '1. print(), input() & f-strings', code: `name = input("Enter name: ")\nage = int(input("Enter age: "))\nprint(f"Hello {name}, age {age}")` },
+  { title: '2. Data Types: List, Tuple, Dict, Set', code: `lst = [1, 2, 3]       # Ordered, Mutable\ntup = (1, 2, 3)       # Ordered, Immutable\ndct = {"Name":"Ravi"} # Key-Value pairs\nst  = {10, 20, 30}    # Unordered, Unique (no duplicates)` },
+  { title: '3. Operators (7 Types)', code: `# Arithmetic: + - * / % // **   (/ float, // integer div)\n# Assignment: = += -= *= /=     | Comparison: == != > < >= <=\n# Logical: and or not           | Identity: is, is not\n# Membership: in, not in        | Bitwise: & | ^ ~ << >>` },
+  { title: '4. Control Statements, Loops & Jump', code: `if marks >= 35: print("Pass")\nelse: print("Fail")\n\nfor i in range(1, 6):\n    if i == 3: continue  # skip 3 (break exits, pass does nothing)\n    print(i)` },
+  { title: '5. Functions (4 Types)', code: `def add(a, b):   # With args & return value\n    return a + b\n# 4 Types: (1) No arg, no return (2) Arg, no return\n#          (3) No arg, return    (4) Arg & return` },
+  { title: '6. File Handling (r, w, a, x)', code: `# Modes: 'r' Read, 'w' Write/Overwrite, 'a' Append, 'x' Create new\nf = open("student.txt", "w")\nf.write("Welcome to Python")\nf.close()` },
+  { title: '7. Exception Handling (try / except / finally)', code: `try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print("Cannot divide by zero")\nfinally:\n    print("Always executes")` },
+  { title: '8. OOP & Built-in Modules', code: `class Student:\n    def __init__(self, name): self.name = name  # Constructor & self\n    def show(self): print(self.name)\n# 4 Pillars: Encapsulation, Inheritance, Polymorphism, Abstraction\n# Modules: math (sqrt, pow), random (randint), datetime, os, statistics` }
+];
+
+const VIVA_DATA = [
+  { group: 'gen', prog: 'General Python & AI Viva', qs: [
+    { q: 'List, Tuple, Set and Dictionary?', a: 'List: ordered, mutable []. Tuple: ordered, immutable (). Set: unordered, unique {}. Dictionary: key-value pairs {}.' },
+    { q: 'Mutable vs Immutable?', a: 'Mutable can be changed after creation (list, set, dict). Immutable cannot (int, str, tuple).' },
+    { q: 'What is recursion?', a: 'A function calling itself until a base condition stops it (used in DFS Program 5).' },
+    { q: 'Which data structures do BFS and DFS use?', a: 'BFS uses a Queue (FIFO). DFS uses a Stack or recursion (LIFO).' }
+  ]},
+  { group: 'p1', prog: 'Program 1: Prime Factors', qs: [
+    { q: 'Why does i start from 2?', a: '1 is not prime, and 2 is the smallest prime number.' },
+    { q: 'Difference between / and //?', a: '/ gives float division (7/2 = 3.5); // gives integer division (7//2 = 3).' },
+    { q: 'Why is i not incremented when n % i == 0?', a: 'The same prime factor can repeat (e.g., 84 = 2 × 2 × 3 × 7).' }
+  ]},
+  { group: 'p1', prog: 'Program 2: Password Validation', qs: [
+    { q: 'What 4 rules are checked?', a: 'Length ≥ 8, at least one digit, one uppercase letter, and one special character (not c.isalnum()).' },
+    { q: 'What does any() do?', a: 'Returns True if at least one element in the iterable is True.' },
+    { q: 'Which module can do pattern validation?', a: 'The re (regular expressions) module.' }
+  ]},
+  { group: 'p1', prog: 'Program 3: List Statistics', qs: [
+    { q: 'Define mean, median, and mode.', a: 'Mean = sum/count; Median = middle sorted value; Mode = most frequent value.' },
+    { q: 'sorted() vs list.sort()?', a: 'sorted() returns a new sorted list; list.sort() sorts the list in-place.' },
+    { q: 'How are duplicates removed?', a: 'list(set(numbers)) — set keeps only unique values.' }
+  ]},
+  { group: 'p1', prog: 'Program 4: Student Dictionary', qs: [
+    { q: 'What does dict.items() return?', a: 'Returns (key, value) pairs so a for loop can access both.' },
+    { q: 'Can a list be a dictionary key?', a: 'No, dictionary keys must be immutable (hashable) like strings, numbers, or tuples.' }
+  ]},
+  { group: 'p5', prog: 'Program 5: Depth First Search (DFS)', qs: [
+    { q: 'Why is a visited set needed in DFS?', a: 'To avoid visiting a node twice and looping forever in graphs with cycles.' },
+    { q: 'Time complexity of DFS?', a: 'O(V + E), where V = vertices and E = edges.' },
+    { q: 'Why is visited=set() as default argument risky?', a: 'Mutable defaults are created once and shared across calls; pass a fresh set() instead.' }
+  ]},
+  { group: 'p5', prog: 'Program 6: Water Jug Problem (BFS)', qs: [
+    { q: 'How is a state represented?', a: 'As a tuple (a, b): litres in 4L jug and 3L jug. Start = (0,0), Goal = 2L in 4L jug.' },
+    { q: 'Why use deque and BFS?', a: 'deque.popleft() gives O(1) FIFO queue; BFS guarantees the minimum number of moves (6 moves).' },
+    { q: 'What does min(a, 3 - b) compute?', a: 'The exact water pourable from 4L to 3L: smaller of source water and remaining target space.' }
+  ]},
+  { group: 'p5', prog: 'Program 7: A* Search on a Grid', qs: [
+    { q: 'Why Manhattan distance |x-gx| + |y-gy|?', a: 'Grid moves are only Up/Down/Left/Right (no diagonals), so Manhattan distance is exact without obstacles and admissible.' },
+    { q: 'Which data structure is used?', a: 'Priority queue via heapq (min-heap returning smallest f(n) first).' },
+    { q: 'Greedy Best-First vs true A*?', a: 'Greedy pushes only h(n); true A* pushes g(n) + h(n) where g = len(path) - 1.' }
+  ]},
+  { group: 'p5', prog: 'Program 8: Minimax', qs: [
+    { q: 'What does "optimal value MAX can guarantee" mean?', a: 'The highest score MAX is guaranteed to achieve even if MIN plays perfectly.' },
+    { q: 'Time complexity of Minimax?', a: 'O(b^d), where b = branching factor and d = depth.' }
+  ]},
+  { group: 'p9', prog: 'Program 9: Rule-Based Expert System (Weather)', qs: [
+    { q: 'Why does rule order matter in if-elif?', a: 'The first matching rule fires (e.g., SNOWY checked before RAINY so -2°C with precipitation outputs SNOWY).' },
+    { q: 'Why float(input())?', a: 'input() returns a string; float() converts it to a number for numeric comparisons.' }
+  ]},
+  { group: 'p9', prog: 'Program 10: NLP with NLTK', qs: [
+    { q: 'Stemming vs Lemmatization?', a: 'Stemming chops word endings by rules (may give non-words like michel); Lemmatization returns valid dictionary base words (better → good).' },
+    { q: 'What is POS tagging & NER?', a: 'POS labels parts of speech (NNP, VBD, IN). NER finds Named Entities like PERSON (Obama) and GPE (New York = Geo-Political Entity).' }
+  ]},
+  { group: 'p9', prog: 'Program 11: CNN on MNIST', qs: [
+    { q: 'What is MNIST & why reshape to (28,28,1)?', a: '70,000 handwritten digits (60k train, 10k test), 28×28 grayscale. The 1 is the single grayscale channel required by Conv2D.' },
+    { q: 'Why divide pixels by 255 & use Softmax?', a: 'Dividing by 255 normalizes pixels to 0–1 for faster training. Softmax outputs 10 digit probabilities summing to 1.' },
+    { q: 'What do Conv2D & MaxPooling2D do?', a: 'Conv2D slides 3×3 filters to learn edges/curves; MaxPooling2D halves feature map size keeping max value in each 2×2 window.' }
+  ]}
+];
+
+/* ============================================================================
+   6. FLASHCARDS (36 HIGH-YIELD CARDS)
+   ============================================================================ */
+const FLASHCARDS = [
+  { id:'fc1', cat:'1', q:'Who coined "Artificial Intelligence" and in what year?', a:'John McCarthy in 1956 at the Dartmouth Conference.' },
+  { id:'fc2', cat:'1', q:'Name the 4 approaches to AI.', a:'Thinking Humanly, Acting Humanly (Turing Test), Thinking Rationally (Logic), Acting Rationally (Rational Agent).' },
+  { id:'fc3', cat:'1', q:'Deductive vs Inductive vs Analogical Reasoning?', a:'Deductive: Rule→Certain conclusion. Inductive: Observations→Probable prediction. Analogical: Known problem→Similar new problem.' },
+  { id:'fc4', cat:'1', q:'What does PEAS stand for?', a:'Performance measure, Environment, Actuators, Sensors.' },
+  { id:'fc5', cat:'1', q:'Is Rationality the same as Omniscience?', a:'No! Omniscience knows actual future outcomes; Rationality maximizes expected performance given available percepts.' },
+  { id:'fc6', cat:'1', q:'Name the 4 components of a Learning Agent.', a:'Performance Element, Critic, Learning Element, and Problem Generator.' },
+  { id:'fc7', cat:'1', q:'What are the 5 percepts in Wumpus World?', a:'Stench, Breeze, Glitter, Bump, and Scream.' },
+  { id:'fc8', cat:'1', q:'What are the 4 phases of a Problem-Solving Agent?', a:'Goal Formulation, Problem Formulation, Search, and Execution.' },
+  { id:'fc9', cat:'2', q:'Data structures used by BFS and DFS?', a:'BFS uses a Queue (FIFO); DFS uses a Stack (LIFO).' },
+  { id:'fc10', cat:'2', q:'Time and Space complexity of BFS vs IDS?', a:'BFS: Time O(b^d), Space O(b^d). IDS: Time O(b^d), Space O(bd) (much lower memory!).' },
+  { id:'fc11', cat:'2', q:'What is an Admissible Heuristic?', a:'A heuristic h(n) that never overestimates the true cost to reach the goal: h(n) ≤ h*(n).' },
+  { id:'fc12', cat:'2', q:'Write the A* evaluation function.', a:'f(n) = g(n) + h(n), where g(n) = path cost so far and h(n) = heuristic to goal.' },
+  { id:'fc13', cat:'2', q:'When is AO* Search used instead of A*?', a:'For AND-OR graphs where a problem decomposes into subproblems that must ALL be solved.' },
+  { id:'fc14', cat:'2', q:'What is the Alpha-Beta Pruning cutoff rule?', a:'Prune remaining children whenever α ≥ β. Gives exact same result as Minimax in O(b^(m/2)) with optimal ordering.' },
+  { id:'fc15', cat:'2', q:'What are the 3 components of a CSP?', a:'Variables (X), Domains (D), and Constraints (C).' },
+  { id:'fc16', cat:'2', q:'Name 3 core operators of Genetic Algorithms.', a:'Selection, Crossover (recombination), and Mutation.' },
+  { id:'fc17', cat:'3', q:'State Modus Ponens and Modus Tollens.', a:'Modus Ponens: P→Q, P ⊢ Q. Modus Tollens: P→Q, ¬Q ⊢ ¬P.' },
+  { id:'fc18', cat:'3', q:'What are the 2 quantifiers in First-Order Logic?', a:'Universal ∀ ("for all", with →) and Existential ∃ ("there exists", with ∧).' },
+  { id:'fc19', cat:'3', q:'What is Unification (MGU)?', a:'Finding the Most General Unifier substitution θ that makes two logical expressions identical.' },
+  { id:'fc20', cat:'3', q:'Forward Chaining vs Backward Chaining?', a:'Forward is data-driven (Facts → Goal). Backward is goal-driven (Goal → Facts, used in Prolog/MYCIN).' },
+  { id:'fc21', cat:'3', q:'What is Skolemization?', a:'Removing existential quantifiers (∃) during CNF conversion by introducing a new Skolem constant or function.' },
+  { id:'fc22', cat:'3', q:'How does Resolution Refutation prove a theorem?', a:'Add the negated goal to CNF clauses and resolve complementary literals until deriving the empty clause (□).' },
+  { id:'fc23', cat:'3', q:'What does a Truth Maintenance System (TMS) do?', a:'Tracks belief justifications (IN/OUT lists) and automatically retracts dependent beliefs when facts change.' },
+  { id:'fc24', cat:'3', q:'What are the 3 lists of a STRIPS action?', a:'Preconditions, Add List, and Delete List.' },
+  { id:'fc25', cat:'3', q:'Fuzzy Set operations: Union, Intersection, Complement?', a:'Union = max(μA, μB); Intersection = min(μA, μB); Complement = 1 − μA.' },
+  { id:'fc26', cat:'4', q:'Supervised vs Unsupervised vs Reinforcement Learning?', a:'Supervised: labelled data. Unsupervised: unlabelled data (clustering). RL: rewards & penalties from environment.' },
+  { id:'fc27', cat:'4', q:'List the 5 steps of the Computer Vision pipeline.', a:'1. Acquisition → 2. Processing → 3. Feature Extraction → 4. Object Detection/Classification → 5. Decision Making.' },
+  { id:'fc28', cat:'4', q:'Semantic vs Instance Segmentation?', a:'Semantic groups all pixels of same class together; Instance separates distinct objects of the same class (Dog #1 vs Dog #2).' },
+  { id:'fc29', cat:'4', q:'List the 5 phases of NLP.', a:'Lexical, Syntactic (Parsing), Semantic, Discourse Integration, and Pragmatic Analysis.' },
+  { id:'fc30', cat:'4', q:'What were MYCIN and DENDRAL?', a:'MYCIN diagnosed bacterial blood infections (Stanford, 1970s). DENDRAL identified organic molecular structures (1965).' },
+  { id:'fc31', cat:'4', q:'Name India’s 2023 AI/data privacy law & EU’s AI regulation.', a:'India: Digital Personal Data Protection (DPDP) Act, 2023. Europe: GDPR & EU AI Act.' },
+  { id:'fc32', cat:'lab', q:'Difference between / and // in Python?', a:'/ performs floating-point division (7/2 = 3.5); // performs integer floor division (7//2 = 3).' },
+  { id:'fc33', cat:'lab', q:'Mutable vs Immutable types in Python?', a:'Mutable: list, set, dict. Immutable: int, float, str, tuple.' },
+  { id:'fc34', cat:'lab', q:'Why is Manhattan distance used in Grid A* (Program 7)?', a:'Because moves are only Up/Down/Left/Right (no diagonals), making it admissible and exact without obstacles.' },
+  { id:'fc35', cat:'lab', q:'Stemming vs Lemmatization in NLTK?', a:'Stemming chops endings by rules (faster, may create non-words); Lemmatization returns valid dictionary base words.' },
+  { id:'fc36', cat:'lab', q:'Why divide MNIST pixels by 255 & use Softmax?', a:'Dividing by 255 scales pixels to [0,1] for stable training; Softmax outputs 10 digit probabilities summing to 1.' }
+];
+
+/* ============================================================================
+   7. MCQ EXAM SIMULATOR (25 QUESTIONS)
+   ============================================================================ */
+const QUIZ_DATA = [
+  { unit:'Unit 1', q:'Who coined the term "Artificial Intelligence" in 1956?', opts:['Alan Turing','John McCarthy','Lotfi Zadeh','Edward Shortliffe'], ans:1, exp:'John McCarthy coined "Artificial Intelligence" at the 1956 Dartmouth Conference.' },
+  { unit:'Unit 1', q:'A Loan Approval AI applies "Credit Score > 750 → Approve" to Ramesh (780) and approves him. Which reasoning is this?', opts:['Inductive Reasoning','Analogical Reasoning','Deductive Reasoning','Non-Monotonic Reasoning'], ans:2, exp:'Deductive reasoning applies a general rule to specific facts to reach a certain conclusion.' },
+  { unit:'Unit 1', q:'Recommending a phone cover because thousands of past smartphone buyers bought one is an example of:', opts:['Deductive Reasoning','Inductive Reasoning','Resolution','Propositionalization'], ans:1, exp:'Inductive reasoning generalizes from many observations to a probable prediction.' },
+  { unit:'Unit 1', q:'Which component of a Learning Agent evaluates how well the agent is doing against a performance standard?', opts:['Performance Element','Problem Generator','Critic','Actuator'], ans:2, exp:'The Critic gives feedback to the Learning Element based on a fixed performance standard.' },
+  { unit:'Unit 1', q:'In Wumpus World, which percept indicates that a Pit is in an adjacent square?', opts:['Stench','Breeze','Glitter','Bump'], ans:1, exp:'Breeze = Pit adjacent; Stench = Wumpus adjacent; Glitter = Gold in current square.' },
+  { unit:'Unit 1', q:'Which agent uses a numeric "happiness" function to choose the fastest, safest, and cheapest route?', opts:['Simple Reflex Agent','Model-Based Agent','Goal-Based Agent','Utility-Based Agent'], ans:3, exp:'Utility-based agents maximize expected utility when multiple paths reach the goal.' },
+  { unit:'Unit 2', q:'Which uninformed search combines BFS completeness/optimality with DFS O(bd) space complexity?', opts:['BFS','DFS','Iterative Deepening Search (IDS)','Greedy Best-First'], ans:2, exp:'IDS runs depth-limited DFS with limits 0, 1, 2… achieving O(bd) space with BFS optimality.' },
+  { unit:'Unit 2', q:'A* Search is guaranteed to be optimal in tree search when the heuristic h(n) is:', opts:['Zero','Admissible (h(n) ≤ h*(n))','Greater than g(n)','Random'], ans:1, exp:'An admissible heuristic never overestimates the true cost to the goal.' },
+  { unit:'Unit 2', q:'Which search algorithm is designed specifically for AND-OR graphs?', opts:['BFS','A*','AO*','Minimax'], ans:2, exp:'AO* handles problem decomposition in AND-OR graphs and revises ancestor costs.' },
+  { unit:'Unit 2', q:'In Alpha-Beta Pruning, remaining child nodes are pruned whenever:', opts:['α < β','α ≥ β','α = 0','β = ∞'], ans:1, exp:'When α ≥ β, the branch cannot improve the outcome for MAX or MIN.' },
+  { unit:'Unit 2', q:'Which Genetic Algorithm operator flips a random bit to maintain population diversity?', opts:['Selection','Crossover','Mutation','Elitism'], ans:2, exp:'Mutation introduces random variation at a low rate to prevent getting stuck in local optima.' },
+  { unit:'Unit 2', q:'In CSP Backtracking, which heuristic picks the variable with the fewest legal values left?', opts:['MRV (Minimum Remaining Values)','Least Constraining Value','Breadth-First','Modus Ponens'], ans:0, exp:'MRV chooses the most constrained variable first to fail early and prune the search tree.' },
+  { unit:'Unit 3', q:'Which inference rule states: From (P → Q) and P, infer Q?', opts:['Modus Tollens','Modus Ponens','Skolemization','Unification'], ans:1, exp:'Modus Ponens: P → Q, P ⊢ Q.' },
+  { unit:'Unit 3', q:'Backward Chaining is best described as:', opts:['Data-driven, bottom-up','Goal-driven, top-down','Random walk','Unsupervised clustering'], ans:1, exp:'Backward chaining starts from the query/goal and works backward to supporting facts.' },
+  { unit:'Unit 3', q:'Resolution Refutation proves a statement by adding its negation and deriving:', opts:['A tautology','The empty clause (□)','A Skolem constant','A Horn clause'], ans:1, exp:'Deriving the empty clause (□) proves a contradiction, confirming the original statement.' },
+  { unit:'Unit 3', q:'In STRIPS planning, which three lists define an action?', opts:['Input, Hidden, Output','Preconditions, Add List, Delete List','Variables, Domains, Constraints','Sensors, Actuators, Percepts'], ans:1, exp:'STRIPS uses Preconditions, Add List, and Delete List (solving the frame problem).' },
+  { unit:'Unit 3', q:'In Fuzzy Set Theory, if μA(x) = 0.7 and μB(x) = 0.4, what is μ(A ∪ B)(x)?', opts:['0.4','0.3','0.7','1.0'], ans:2, exp:'Fuzzy Union = max(μA, μB) = max(0.7, 0.4) = 0.7.' },
+  { unit:'Unit 4', q:'Grouping customers into segments from unlabelled purchase data is:', opts:['Supervised Learning','Unsupervised Learning','Reinforcement Learning','Expert System'], ans:1, exp:'Unsupervised learning (clustering like K-Means) finds patterns in unlabelled data.' },
+  { unit:'Unit 4', q:'In the 5-step Computer Vision pipeline, what comes right after Image Processing?', opts:['Decision Making','Image Acquisition','Feature Extraction','Defuzzification'], ans:2, exp:'Pipeline: Acquisition → Processing → Feature Extraction → Detection/Classification → Decision.' },
+  { unit:'Unit 4', q:'Which Computer Vision task separates Dog #1 and Dog #2 at the pixel level?', opts:['Image Classification','Object Detection','Semantic Segmentation','Instance Segmentation'], ans:3, exp:'Instance segmentation classifies pixels AND separates distinct objects of the same class.' },
+  { unit:'Unit 4', q:'Understanding "Can you pass the salt?" as a polite request rather than a yes/no question happens in which NLP phase?', opts:['Lexical','Syntactic','Semantic','Pragmatic'], ans:3, exp:'Pragmatic analysis interprets the intended real-world meaning.' },
+  { unit:'Unit 4', q:'Which classic Expert System diagnosed bacterial blood infections at Stanford?', opts:['DENDRAL','MYCIN','ELIZA','Deep Blue'], ans:1, exp:'MYCIN (1970s) used ~600 rules, backward chaining, and certainty factors for blood infections.' },
+  { unit:'Lab Viva', q:'What is the output of 7 // 2 in Python?', opts:['3.5','3','4','1'], ans:1, exp:'// is integer floor division, returning 3.' },
+  { unit:'Lab Viva', q:'Which Python collection is unordered and automatically removes duplicates?', opts:['List','Tuple','Set','Dictionary'], ans:2, exp:'A Set {} is unordered and stores only unique items.' },
+  { unit:'Lab Viva', q:'Why is Softmax used in the output layer of the MNIST CNN (Program 11)?', opts:['To resize images','To output 10 digit probabilities summing to 1','To remove stop words','To prune game trees'], ans:1, exp:'Softmax converts raw logits into a probability distribution over the 10 classes (0–9).' }
+];
+
+/* ============================================================================
+   8. STATE & PERSISTENCE (localStorage)
+   ============================================================================ */
+const LS_MASTERED = 'bca33_mastered_v1';
+const LS_KNOWN_FC = 'bca33_known_fc_v1';
+const LS_THEME    = 'bca33_theme_v1';
+
+const state = {
+  tab: 'notes',
+  search: '',
+  notesUnit: 'all',
+  ppUnit: 'all',
+  ppMarks: 'all',
+  paper: 'pyq2026',
+  vivaSub: 'python',
+  vivaProg: 'all',
+  fcCat: 'all',
+  fcIdx: 0,
+  fcFlipped: false,
+  fcOrder: FLASHCARDS.map((_, i) => i),
+  mastered: new Set(JSON.parse(localStorage.getItem(LS_MASTERED) || '[]')),
+  knownFc: new Set(JSON.parse(localStorage.getItem(LS_KNOWN_FC) || '[]')),
+  quizIdx: 0,
+  quizScore: 0,
+  quizAnswered: false,
+  quizStats: {}
+};
+
+function saveState() {
+  localStorage.setItem(LS_MASTERED, JSON.stringify([...state.mastered]));
+  localStorage.setItem(LS_KNOWN_FC, JSON.stringify([...state.knownFc]));
+}
+
+function updateMasteryBar() {
+  const total = NOTES_DATA.length;
+  const done = state.mastered.size;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('masteryCount').textContent = `Mastery: ${done} / ${total} topics`;
+  document.getElementById('masteryFill').style.width = pct + '%';
+  document.getElementById('masteryPct').textContent = pct + '%';
+}
+
+/* ============================================================================
+   9. THEME TOGGLE
+   ============================================================================ */
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('themeIcon').textContent = t === 'dark' ? '☀️' : '🌙';
+  document.getElementById('themeText').textContent = t === 'dark' ? 'Light' : 'Dark';
+  localStorage.setItem(LS_THEME, t);
+}
+applyTheme(localStorage.getItem(LS_THEME) || 'light');
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+});
+
+/* ============================================================================
+   10. NAVIGATION & GLOBAL SEARCH
+   ============================================================================ */
+document.getElementById('mainNav').addEventListener('click', (e) => {
+  const btn = e.target.closest('.nav-tab');
+  if (!btn) return;
+  state.tab = btn.dataset.tab;
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + state.tab));
+  renderActiveTab();
+});
+
+const searchEl = document.getElementById('globalSearch');
+const clearBtn = document.getElementById('clearSearch');
+searchEl.addEventListener('input', () => {
+  state.search = searchEl.value.trim().toLowerCase();
+  clearBtn.classList.toggle('visible', state.search.length > 0);
+  renderActiveTab();
+});
+clearBtn.addEventListener('click', () => {
+  searchEl.value = '';
+  state.search = '';
+  clearBtn.classList.remove('visible');
+  renderActiveTab();
+});
+
+function renderActiveTab() {
+  if (state.tab === 'notes') renderNotes();
+  else if (state.tab === 'passing') renderPassing();
+  else if (state.tab === 'papers') renderPaper();
+  else if (state.tab === 'viva') renderViva();
+  else if (state.tab === 'flashcards') renderFlashcard();
+  else if (state.tab === 'quiz') renderQuiz();
+}
+
+/* ============================================================================
+   11. TAB 1: UNIT NOTES RENDERER
+   ============================================================================ */
+document.getElementById('notesUnitFilter').addEventListener('click', (e) => {
+  const btn = e.target.closest('.pill-btn');
+  if (!btn) return;
+  state.notesUnit = btn.dataset.unit;
+  document.querySelectorAll('#notesUnitFilter .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+  renderNotes();
+});
+
+function renderNotes() {
+  const q = state.search;
+  const items = NOTES_DATA.filter(n => {
+    const uOk = state.notesUnit === 'all' || String(n.unit) === state.notesUnit;
+    const sOk = !q || n.title.toLowerCase().includes(q) || n.body.toLowerCase().includes(q);
+    return uOk && sOk;
+  });
+  document.getElementById('notesCount').textContent = `Showing ${items.length} topic${items.length === 1 ? '' : 's'}`;
+  const container = document.getElementById('notesList');
+  if (!items.length) {
+    container.innerHTML = `<div class="empty-state">No notes match "<strong>${q}</strong>". Try another keyword or switch tabs.</div>`;
+    return;
+  }
+  container.innerHTML = items.map(n => {
+    const isM = state.mastered.has(n.id);
+    return `
+      <article class="card ${isM ? 'mastered' : ''}">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="unit-tag tag-u${n.unit}">Unit ${n.unit}</span>
+            <h2 class="card-title">${n.title}</h2>
+          </div>
+          <label class="master-toggle">
+            <input type="checkbox" data-master="${n.id}" ${isM ? 'checked' : ''}>
+            <span>${isM ? 'Mastered' : 'Mark Mastered'}</span>
+          </label>
+        </div>
+        <div>${n.body}</div>
+      </article>`;
+  }).join('');
+}
+
+document.getElementById('notesList').addEventListener('change', (e) => {
+  const cb = e.target.closest('input[data-master]');
+  if (!cb) return;
+  const id = cb.dataset.master;
+  if (cb.checked) state.mastered.add(id);
+  else state.mastered.delete(id);
+  saveState();
+  updateMasteryBar();
+  renderNotes();
+});
+
+/* ============================================================================
+   12. TAB 2: PASSING PACKAGE RENDERER
+   ============================================================================ */
+document.getElementById('ppUnitFilter').addEventListener('click', (e) => {
+  const btn = e.target.closest('.pill-btn');
+  if (!btn) return;
+  state.ppUnit = btn.dataset.unit;
+  document.querySelectorAll('#ppUnitFilter .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+  renderPassing();
+});
+document.getElementById('ppMarksFilter').addEventListener('click', (e) => {
+  const btn = e.target.closest('.pill-btn');
+  if (!btn) return;
+  state.ppMarks = btn.dataset.marks;
+  document.querySelectorAll('#ppMarksFilter .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+  renderPassing();
+});
+
+function renderPassing() {
+  const q = state.search;
+  const items = PASSING_PACKAGE.filter(p => {
+    const uOk = state.ppUnit === 'all' || String(p.unit) === state.ppUnit;
+    const mOk = state.ppMarks === 'all' || String(p.marks) === state.ppMarks;
+    const sOk = !q || p.q.toLowerCase().includes(q) || p.a.toLowerCase().includes(q);
+    return uOk && mOk && sOk;
+  });
+  const el = document.getElementById('ppList');
+  if (!items.length) {
+    el.innerHTML = `<div class="empty-state">No Passing Package questions match your filter.</div>`;
+    return;
+  }
+  el.innerHTML = items.map(p => `
+    <div class="acc-item">
+      <button class="acc-btn" type="button">
+        <span>${p.q}</span>
+        <span class="acc-meta">
+          <span class="unit-tag tag-u${p.unit}" style="margin:0;">U${p.unit}</span>
+          <span class="marks-badge">${p.marks === 8 ? '8/10M' : p.marks + 'M'}</span>
+          <span class="acc-chev">▼</span>
+        </span>
+      </button>
+      <div class="acc-body">${p.a}</div>
+    </div>`).join('');
+}
+
+/* ============================================================================
+   13. TAB 3: QUESTION PAPERS RENDERER
+   ============================================================================ */
+document.getElementById('paperSelector').addEventListener('click', (e) => {
+  const btn = e.target.closest('.pill-btn');
+  if (!btn) return;
+  state.paper = btn.dataset.paper;
+  document.querySelectorAll('#paperSelector .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+  renderPaper();
+});
+
+document.getElementById('expandPaperBtn').addEventListener('click', () => {
+  document.querySelectorAll('#paperContent .acc-item').forEach(i => i.classList.add('open'));
+});
+document.getElementById('collapsePaperBtn').addEventListener('click', () => {
+  document.querySelectorAll('#paperContent .acc-item').forEach(i => i.classList.remove('open'));
+});
+
+function renderPaper() {
+  const paper = PAPERS[state.paper];
+  const q = state.search;
+  let html = `
+    <div class="paper-header">
+      <div>
+        <h2 style="font-size:17px;font-weight:800;">${paper.title}</h2>
+        <div class="brand-sub" style="margin-top:3px;">${paper.meta}</div>
+      </div>
+      <span class="marks-badge" style="font-size:12px;padding:4px 10px;">80 Marks</span>
+    </div>`;
+  paper.sections.forEach(sec => {
+    const filtered = sec.qs.filter(item => !q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q));
+    if (!filtered.length) return;
+    html += `<div class="section-heading">${sec.name}</div>`;
+    html += filtered.map(item => `
+      <div class="acc-item">
+        <button class="acc-btn" type="button">
+          <span>${item.q}</span>
+          <span class="acc-meta"><span class="marks-badge">Reveal Answer</span><span class="acc-chev">▼</span></span>
+        </button>
+        <div class="acc-body">${item.a}</div>
+      </div>`).join('');
+  });
+  document.getElementById('paperContent').innerHTML = html;
+}
+
+/* ============================================================================
+   14. TAB 4: PYTHON & AI LAB VIVA RENDERER
+   ============================================================================ */
+document.getElementById('vivaSubNav').addEventListener('click', (e) => {
+  const btn = e.target.closest('.pill-btn');
+  if (!btn) return;
+  state.vivaSub = btn.dataset.sub;
+  document.querySelectorAll('#vivaSubNav .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+  document.getElementById('vivaProgFilter').style.display = state.vivaSub === 'programs' ? 'flex' : 'none';
+  renderViva();
+});
+document.getElementById('vivaProgFilter').addEventListener('click', (e) => {
+  const btn = e.target.closest('.pill-btn');
+  if (!btn) return;
+  state.vivaProg = btn.dataset.prog;
+  document.querySelectorAll('#vivaProgFilter .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+  renderViva();
+});
+
+function renderViva() {
+  const q = state.search;
+  const el = document.getElementById('vivaContent');
+  if (state.vivaSub === 'python') {
+    const items = PYTHON_CHEAT.filter(c => !q || c.title.toLowerCase().includes(q) || c.code.toLowerCase().includes(q));
+    el.innerHTML = items.length ? items.map(c => `
+      <div class="card">
+        <h3 style="font-size:15.5px;font-weight:700;margin-bottom:8px;">${c.title}</h3>
+        <pre><code>${c.code.replace(/</g,'&lt;')}</code></pre>
+      </div>`).join('') : `<div class="empty-state">No Python cheat sheet sections match "${q}".</div>`;
+  } else {
+    const groups = VIVA_DATA.filter(g => state.vivaProg === 'all' || g.group === state.vivaProg);
+    let html = '';
+    groups.forEach(g => {
+      const qs = g.qs.filter(item => !q || g.prog.toLowerCase().includes(q) || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q));
+      if (!qs.length) return;
+      html += `<div class="section-heading">${g.prog}</div>`;
+      html += qs.map(item => `
+        <div class="acc-item">
+          <button class="acc-btn" type="button">
+            <span>${item.q}</span>
+            <span class="acc-meta"><span class="marks-badge">Tap Answer</span><span class="acc-chev">▼</span></span>
+          </button>
+          <div class="acc-body">${item.a}</div>
+        </div>`).join('');
+    });
+    el.innerHTML = html || `<div class="empty-state">No Lab Viva questions match "${q}".</div>`;
+  }
+}
+
+/* Global Accordion Delegation */
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.acc-btn');
+  if (!btn) return;
+  btn.closest('.acc-item').classList.toggle('open');
+});
+
+/* ============================================================================
+   15. TAB 5: 3D FLASHCARDS
+   ============================================================================ */
+function getFilteredCards() {
+  return state.fcOrder.map(i => FLASHCARDS[i]).filter(c => state.fcCat === 'all' || c.cat === state.fcCat);
+}
+
+document.getElementById('fcFilter').addEventListener('click', (e) => {
+  const btn = e.target.closest('.pill-btn');
+  if (!btn) return;
+  state.fcCat = btn.dataset.cat;
+  state.fcIdx = 0;
+  state.fcFlipped = false;
+  document.querySelectorAll('#fcFilter .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+  renderFlashcard();
+});
+
+function renderFlashcard() {
+  const deck = getFilteredCards();
+  if (state.fcIdx >= deck.length) state.fcIdx = 0;
+  const card = deck[state.fcIdx];
+  document.getElementById('fcCounter').textContent = `Card ${state.fcIdx + 1} of ${deck.length}`;
+  document.getElementById('fcKnownSummary').textContent = `Known: ${state.knownFc.size} / ${FLASHCARDS.length}`;
+  const badge = document.getElementById('fcCatBadge');
+  badge.textContent = card.cat === 'lab' ? 'Lab Viva' : 'Unit ' + card.cat;
+  badge.className = 'unit-tag ' + (card.cat === 'lab' ? 'tag-lab' : 'tag-u' + card.cat);
+  document.getElementById('fcQ').textContent = card.q;
+  document.getElementById('fcA').textContent = card.a;
+  document.getElementById('fcCard').classList.toggle('flipped', state.fcFlipped);
+  const knownBtn = document.getElementById('fcMarkKnown');
+  const isKnown = state.knownFc.has(card.id);
+  knownBtn.classList.toggle('active', isKnown);
+  knownBtn.textContent = isKnown ? '✓ Known' : '✓ Mark as Known';
+}
+
+document.getElementById('fcScene').addEventListener('click', () => {
+  state.fcFlipped = !state.fcFlipped;
+  document.getElementById('fcCard').classList.toggle('flipped', state.fcFlipped);
+});
+document.addEventListener('keydown', (e) => {
+  if (state.tab !== 'flashcards' || document.activeElement === searchEl) return;
+  if (e.code === 'Space') { e.preventDefault(); state.fcFlipped = !state.fcFlipped; document.getElementById('fcCard').classList.toggle('flipped', state.fcFlipped); }
+  else if (e.code === 'ArrowRight') document.getElementById('fcNext').click();
+  else if (e.code === 'ArrowLeft') document.getElementById('fcPrev').click();
+});
+document.getElementById('fcNext').addEventListener('click', () => {
+  const len = getFilteredCards().length;
+  state.fcIdx = (state.fcIdx + 1) % len;
+  state.fcFlipped = false;
+  renderFlashcard();
+});
+document.getElementById('fcPrev').addEventListener('click', () => {
+  const len = getFilteredCards().length;
+  state.fcIdx = (state.fcIdx - 1 + len) % len;
+  state.fcFlipped = false;
+  renderFlashcard();
+});
+document.getElementById('fcShuffle').addEventListener('click', () => {
+  for (let i = state.fcOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [state.fcOrder[i], state.fcOrder[j]] = [state.fcOrder[j], state.fcOrder[i]];
+  }
+  state.fcIdx = 0;
+  state.fcFlipped = false;
+  renderFlashcard();
+});
+document.getElementById('fcMarkKnown').addEventListener('click', () => {
+  const card = getFilteredCards()[state.fcIdx];
+  if (state.knownFc.has(card.id)) state.knownFc.delete(card.id);
+  else state.knownFc.add(card.id);
+  saveState();
+  renderFlashcard();
+});
+
+/* ============================================================================
+   16. TAB 6: MCQ EXAM SIMULATOR (25 QUESTIONS)
+   ============================================================================ */
+function renderQuiz() {
+  const el = document.getElementById('quizContainer');
+  if (state.quizIdx >= QUIZ_DATA.length) {
+    const pct = Math.round((state.quizScore / QUIZ_DATA.length) * 100);
+    const breakdown = Object.entries(state.quizStats).map(([u, s]) => `
+      <div class="score-tile">
+        <div class="score-tile-val">${s.right}/${s.total}</div>
+        <div class="score-tile-lbl">${u}</div>
+      </div>`).join('');
+    el.innerHTML = `
+      <div class="card" style="text-align:center;padding:30px 22px;">
+        <span class="unit-tag tag-u2" style="font-size:12px;">Exam Simulator Complete</span>
+        <h2 style="font-size:26px;font-weight:800;margin:8px 0;">${state.quizScore} / ${QUIZ_DATA.length} (${pct}%)</h2>
+        <p style="color:var(--text-muted);font-size:14px;">${pct >= 80 ? 'Outstanding! You are well-prepared for 24BCA 33.' : pct >= 60 ? 'Good progress! Review the missed units in Unit Notes.' : 'Keep practicing with Flashcards and Passing Package!'}</p>
+        <div class="score-grid">${breakdown}</div>
+        <button class="btn btn-primary" id="retryQuizBtn">↻ Retry 25-Question Exam</button>
+      </div>`;
+    document.getElementById('retryQuizBtn').addEventListener('click', () => {
+      state.quizIdx = 0; state.quizScore = 0; state.quizAnswered = false; state.quizStats = {};
+      renderQuiz();
+    });
+    return;
+  }
+
+  const item = QUIZ_DATA[state.quizIdx];
+  el.innerHTML = `
+    <div class="card">
+      <div class="card-head" style="margin-bottom:14px;">
+        <span class="unit-tag tag-u1">${item.unit}</span>
+        <span style="font-size:13px;font-weight:700;color:var(--text-muted);">Q ${state.quizIdx + 1} / ${QUIZ_DATA.length} • Score: <span style="color:var(--emerald);">${state.quizScore}</span></span>
+      </div>
+      <h2 style="font-size:17px;font-weight:700;margin-bottom:16px;line-height:1.45;">${item.q}</h2>
+      <div id="quizOpts">
+        ${item.opts.map((o, i) => `<button class="quiz-opt" data-opt="${i}"><strong>${String.fromCharCode(65+i)}.</strong> <span>${o}</span></button>`).join('')}
+      </div>
+      <div class="quiz-exp" id="quizExp"><strong>Explanation:</strong> ${item.exp}</div>
+      <div style="margin-top:16px;text-align:right;">
+        <button class="btn btn-primary" id="quizNextBtn" style="display:none;">${state.quizIdx === QUIZ_DATA.length - 1 ? 'View Results →' : 'Next Question →'}</button>
+      </div>
+    </div>`;
+
+  document.getElementById('quizOpts').addEventListener('click', (e) => {
+    const btn = e.target.closest('.quiz-opt');
+    if (!btn || state.quizAnswered) return;
+    state.quizAnswered = true;
+    const chosen = Number(btn.dataset.opt);
+    const isRight = chosen === item.ans;
+    if (!state.quizStats[item.unit]) state.quizStats[item.unit] = { right: 0, total: 0 };
+    state.quizStats[item.unit].total++;
+    if (isRight) { state.quizScore++; state.quizStats[item.unit].right++; }
+
+    document.querySelectorAll('#quizOpts .quiz-opt').forEach((b, idx) => {
+      b.disabled = true;
+      if (idx === item.ans) b.classList.add('correct');
+      else if (idx === chosen && !isRight) b.classList.add('wrong');
+    });
+    document.getElementById('quizExp').classList.add('show');
+    document.getElementById('quizNextBtn').style.display = 'inline-block';
+  });
+
+  document.getElementById('quizNextBtn').addEventListener('click', () => {
+    state.quizIdx++;
+    state.quizAnswered = false;
+    renderQuiz();
+  });
+}
+
+/* ============================================================================
+   17. INITIALIZE
+   ============================================================================ */
+updateMasteryBar();
+renderNotes();
+</script>
+</body>
+</html>

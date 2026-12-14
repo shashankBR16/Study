@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BCA 3rd Sem DBMS — Short-Time Exam Study Guide (24BCA31 / 24BCA31P)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    code, pre {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    .tab-btn {
+      transition: all 0.18s ease;
+    }
+    .tab-btn.active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+    }
+    .flashcard-perspective {
+      perspective: 1000px;
+    }
+    .flashcard-inner {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flashcard-inner.flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .print-break { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Navigation & Progress Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="database" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">BCA 3rd Sem DBMS Study Guide</h1>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">24BCA31 &amp; Lab Viva</span>
+            </div>
+            <p class="text-xs text-slate-500">Short-time exam survival kit &middot; Bangalore University SEP/NEP (80 Marks)</p>
+          </div>
+        </div>
+
+        <!-- Global Search & Progress -->
+        <div class="flex items-center gap-3 flex-wrap sm:flex-nowrap">
+          <div class="relative flex-1 sm:w-56">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="globalSearch" type="text" placeholder="Search topic, SQL, 2PL, CAP..."
+              class="w-full pl-9 pr-8 py-1.5 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+            <button id="clearSearchBtn" type="button" title="Clear search"
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 shrink-0">
+            <div class="text-right">
+              <div class="text-[11px] font-semibold text-slate-600 leading-none">Mastered</div>
+              <div id="progressText" class="text-xs font-bold text-indigo-700 mt-0.5">0% (0/0)</div>
+            </div>
+            <div class="w-16 h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div id="progressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Single-row Tab Bar -->
+      <nav class="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" aria-label="Study sections">
+        <button type="button" data-tab="sprint" class="tab-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <i data-lucide="zap" class="w-4 h-4"></i> 1-Day Rush
+        </button>
+        <button type="button" data-tab="units" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <i data-lucide="book-open" class="w-4 h-4"></i> Simple Notes
+        </button>
+        <button type="button" data-tab="qa" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <i data-lucide="file-text" class="w-4 h-4"></i> Repeated Q&amp;A
+        </button>
+        <button type="button" data-tab="practice" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <i data-lucide="layers" class="w-4 h-4"></i> Flashcards &amp; Quiz
+        </button>
+        <button type="button" data-tab="syntax" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <i data-lucide="terminal" class="w-4 h-4"></i> SQL &amp; MongoDB
+        </button>
+        <button type="button" data-tab="viva" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <i data-lucide="mic" class="w-4 h-4"></i> Viva &amp; Last-Night
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Search Results Banner (shown when searching) -->
+  <div id="searchBanner" class="hidden max-w-6xl mx-auto px-4 sm:px-6 pt-4 no-print">
+    <div class="bg-indigo-50 border border-indigo-200 rounded-xl px-4 py-2.5 flex items-center justify-between gap-2 text-sm text-indigo-900">
+      <span id="searchSummary">Showing filtered results</span>
+      <button id="resetSearchBannerBtn" type="button" class="text-xs font-semibold text-indigo-700 hover:underline">Clear filter</button>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ==================== TAB 1: 3-DAY SPRINT PLAN ==================== -->
+    <section id="tab-sprint" class="tab-panel space-y-6">
+      <!-- Hero Exam Strategy Banner -->
+      <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 text-white rounded-2xl p-5 sm:p-7 shadow-md">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+          <div class="lg:col-span-2 space-y-2.5">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-indigo-100 text-xs font-semibold">
+              <i data-lucide="flame" class="w-3.5 h-3.5"></i> 1-Day Complete Syllabus + All 4 Model Papers (12 Hours)
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">1-Day All-In Full Syllabus &amp; 4 Model Papers</h2>
+            <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+              Covering <span class="font-semibold text-white">100% of your syllabus, all 4 Model Papers (m1–m4), m5 2-marks, Jan/Feb 2026 Paper &amp; Lab Viva</span> in 1 intense day. Follow the <span class="font-semibold text-white">4 timed power blocks</span> below (~12 hours total) — nothing skipped.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-white/10 backdrop-blur rounded-xl p-3 border border-white/15">
+              <div class="text-xs text-indigo-200">Section A</div>
+              <div class="text-xl font-extrabold">16 Marks</div>
+              <div class="text-[11px] text-indigo-100">Answer 8 of 10 (2M each)</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-xl p-3 border border-white/15">
+              <div class="text-xs text-indigo-200">Section B</div>
+              <div class="text-xl font-extrabold">24 Marks</div>
+              <div class="text-[11px] text-indigo-100">Answer 4 of 6 (6M / 5M)</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-xl p-3 border border-white/15">
+              <div class="text-xs text-indigo-200">Section C</div>
+              <div class="text-xl font-extrabold">40 Marks</div>
+              <div class="text-[11px] text-indigo-100">Answer 5 of 7 (8M each)</div>
+            </div>
+            <div class="bg-emerald-500/25 backdrop-blur rounded-xl p-3 border border-emerald-300/30">
+              <div class="text-xs text-emerald-100">Safe Target</div>
+              <div class="text-xl font-extrabold">45–65+</div>
+              <div class="text-[11px] text-emerald-100">23 Short + 5 Med + 4 Long</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1-Day Full Rush Interactive Checklist + Focus Timer -->
+      <div class="space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="clock" class="w-5 h-5 text-rose-600"></i> 1-Day Complete Schedule (4 Power Blocks · Everything Included)
+          </h3>
+          <div class="flex items-center gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-3 py-1.5 shadow-sm">
+              <i data-lucide="timer" class="w-4 h-4 text-indigo-600"></i>
+              <span id="rushTimerDisplay" class="font-mono text-sm font-bold text-slate-900 w-12 text-center">45:00</span>
+              <button id="rushTimerToggle" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">Start</button>
+              <button id="rushTimerReset" type="button" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold hover:bg-slate-200">45m</button>
+              <button id="rushTimerShort" type="button" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold hover:bg-slate-200">25m</button>
+            </div>
+            <button id="resetProgressBtn" type="button" class="text-xs font-medium text-slate-500 hover:text-rose-600 flex items-center gap-1 px-2 py-1">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset progress
+            </button>
+          </div>
+        </div>
+        <div id="sprintGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- Exam Hall Formula + Most Repeated Topics -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
+            <i data-lucide="award" class="w-5 h-5 text-amber-500"></i> 4-Step Exam Answer Formula (Full Marks)
+          </h3>
+          <ol class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0">1</span>
+              <span><strong>Start with a 1–2 line Definition</strong> — underline key words (e.g., <em>atomic, minimal super key, non-procedural</em>).</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0">2</span>
+              <span><strong>Use Numbered Points or Comparison Tables</strong> — examiners award marks faster for clean tables than paragraphs.</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0">3</span>
+              <span><strong>Add 1 Concrete Example or SQL Query</strong> — use the same simple tables everywhere: <code class="text-xs bg-slate-100 px-1 py-0.5 rounded">STUDENT(Roll, Name, Dept, Marks)</code> and <code class="text-xs bg-slate-100 px-1 py-0.5 rounded">EMPLOYEE(Eid, Ename, Salary, Dno)</code>.</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0">4</span>
+              <span><strong>Draw a Neat Box Diagram</strong> — ER diagram, Join Venns, 2PL phases, Wait-For Graph, or CAP triangle easily adds +2 marks.</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
+            <i data-lucide="flame" class="w-5 h-5 text-rose-500"></i> Highest-Repeat Exam Radar (Sets m1–m5 + 2026)
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-jump-search="DBA" class="jump-chip px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold hover:bg-rose-100">DBA Roles (5/8M)</button>
+            <button type="button" data-jump-search="Data Model" class="jump-chip px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold hover:bg-rose-100">4 Data Models Table</button>
+            <button type="button" data-jump-search="Weak Entity" class="jump-chip px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold hover:bg-amber-100">Strong vs Weak Entity</button>
+            <button type="button" data-jump-search="Keys" class="jump-chip px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold hover:bg-amber-100">7 Types of Keys</button>
+            <button type="button" data-jump-search="JOIN" class="jump-chip px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold hover:bg-indigo-100">JOIN Types &amp; Steps</button>
+            <button type="button" data-jump-search="SELECT" class="jump-chip px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold hover:bg-indigo-100">Relational Algebra σ, π, ÷</button>
+            <button type="button" data-jump-search="GROUP BY" class="jump-chip px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold hover:bg-emerald-100">GROUP BY &amp; HAVING</button>
+            <button type="button" data-jump-search="ACID" class="jump-chip px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold hover:bg-emerald-100">ACID &amp; Anomalies</button>
+            <button type="button" data-jump-search="2PL" class="jump-chip px-3 py-1.5 rounded-lg bg-violet-50 text-violet-700 border border-violet-200 text-xs font-semibold hover:bg-violet-100">2PL &amp; Deadlock WFG</button>
+            <button type="button" data-jump-search="Serializable" class="jump-chip px-3 py-1.5 rounded-lg bg-violet-50 text-violet-700 border border-violet-200 text-xs font-semibold hover:bg-violet-100">Serializability &amp; Recovery</button>
+            <button type="button" data-jump-search="CAP" class="jump-chip px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 border border-sky-200 text-xs font-semibold hover:bg-sky-100">CAP Theorem &amp; BASE</button>
+            <button type="button" data-jump-search="MongoDB" class="jump-chip px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 border border-sky-200 text-xs font-semibold hover:bg-sky-100">MongoDB CRUD &amp; NoSQL</button>
+          </div>
+          <p class="text-xs text-slate-500 mt-3">Click any hot topic above to jump directly to its notes and exam answers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SIMPLE UNIT-WISE NOTES ==================== -->
+    <section id="tab-units" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Simple Unit-Wise Syllabus Notes</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Easy-to-memorize summaries + exam diagrams covering all 5 units of 24BCA31.</p>
+        </div>
+        <div id="unitFilterBar" class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" data-unit="all" class="unit-filter active px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white">All Units</button>
+          <button type="button" data-unit="u1" class="unit-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">Unit 1: Basics &amp; DBA</button>
+          <button type="button" data-unit="u2" class="unit-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">Unit 2: Models &amp; ER</button>
+          <button type="button" data-unit="u3" class="unit-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">Unit 3: RA, Keys &amp; NF</button>
+          <button type="button" data-unit="u4" class="unit-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">Unit 4: SQL, Tx &amp; Index</button>
+          <button type="button" data-unit="u5" class="unit-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">Unit 5: NoSQL &amp; Big Data</button>
+        </div>
+      </div>
+
+      <div id="unitNotesContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: REPEATED Q&A BANK ==================== -->
+    <section id="tab-qa" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Complete Exam Q&amp;A Bank (All 4 Model Papers + 2026)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Every unique 2M, 5M &amp; 8M question across Model Papers m1–m4, m5 2-marks, Jan/Feb 2026 Paper (SE-258) &amp; Lab ER reductions.</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="toggleAnswersModeBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 flex items-center gap-1.5">
+            <i data-lucide="eye-off" class="w-3.5 h-3.5"></i> Hide All Answers (Self-Test)
+          </button>
+        </div>
+      </div>
+
+      <div id="qaFilterBar" class="flex items-center gap-1.5 flex-wrap">
+        <button type="button" data-mark="all" class="qa-filter active px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white">All Questions</button>
+        <button type="button" data-mark="2M" class="qa-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">2 Marks</button>
+        <button type="button" data-mark="5M" class="qa-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">5/6 Marks</button>
+        <button type="button" data-mark="8M" class="qa-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">8 Marks</button>
+        <button type="button" data-mark="m1" class="qa-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">Model Paper 1 (m1)</button>
+        <button type="button" data-mark="m2" class="qa-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">Model Paper 2 (m2)</button>
+        <button type="button" data-mark="m3" class="qa-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">Model Paper 3 (m3)</button>
+        <button type="button" data-mark="m4" class="qa-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">Model Paper 4 (m4)</button>
+        <button type="button" data-mark="2026" class="qa-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">Jan/Feb 2026 Paper</button>
+      </div>
+
+      <div id="qaListContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 4: FLASHCARDS & QUICK QUIZ ==================== -->
+    <section id="tab-practice" class="tab-panel hidden space-y-6">
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Active Recall: Flashcards &amp; Exam Quiz</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Test your memory fast — ideal for the night before the exam.</p>
+        </div>
+        <div class="inline-flex rounded-xl bg-slate-200/80 p-1">
+          <button type="button" id="modeFlashcardsBtn" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-indigo-700 shadow-sm">Flashcards</button>
+          <button type="button" id="modeQuizBtn" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900">10-Q Quick Quiz</button>
+        </div>
+      </div>
+
+      <!-- Flashcards Panel -->
+      <div id="flashcardsPanel" class="space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" data-fcat="all" class="fcat-btn active px-3 py-1 rounded-full text-xs font-semibold bg-indigo-600 text-white">All</button>
+            <button type="button" data-fcat="Core" class="fcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600">Core &amp; Keys</button>
+            <button type="button" data-fcat="SQL" class="fcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600">SQL &amp; Algebra</button>
+            <button type="button" data-fcat="Tx" class="fcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600">Transactions &amp; 2PL</button>
+            <button type="button" data-fcat="NoSQL" class="fcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600">NoSQL &amp; MongoDB</button>
+          </div>
+          <div class="text-xs font-semibold text-slate-600">
+            Card <span id="fcIndex">1</span> of <span id="fcTotal">1</span> &middot;
+            <span class="text-emerald-600">Known: <span id="fcKnown">0</span></span>
+          </div>
+        </div>
+
+        <div class="max-w-2xl mx-auto">
+          <div id="flashcardBox" class="flashcard-perspective cursor-pointer select-none h-64 sm:h-72">
+            <div id="flashcardInner" class="flashcard-inner relative w-full h-full">
+              <!-- Front -->
+              <div class="flashcard-face absolute inset-0 bg-white rounded-2xl border-2 border-indigo-100 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span id="fcCategory" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">Core</span>
+                  <span class="text-xs text-slate-400 flex items-center gap-1"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Tap to flip</span>
+                </div>
+                <div class="text-center my-auto px-2">
+                  <p id="fcQuestion" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></p>
+                </div>
+                <div class="text-center text-xs text-slate-400">Try answering aloud before flipping</div>
+              </div>
+              <!-- Back -->
+              <div class="flashcard-face flashcard-back absolute inset-0 bg-indigo-950 text-white rounded-2xl border-2 border-indigo-700 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">Answer</span>
+                  <span class="text-xs text-indigo-300">Tap to flip back</span>
+                </div>
+                <div class="text-center my-auto px-2 space-y-2">
+                  <p id="fcAnswer" class="text-base sm:text-lg font-medium text-white leading-relaxed"></p>
+                  <p id="fcTip" class="text-xs text-indigo-300 italic"></p>
+                </div>
+                <div class="text-center text-xs text-indigo-300">Mark below to track progress</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between gap-2">
+            <button id="fcPrevBtn" type="button" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-1.5">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i> Prev
+            </button>
+            <div class="flex items-center gap-2">
+              <button id="fcShuffleBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-1.5">
+                <i data-lucide="shuffle" class="w-4 h-4"></i> Shuffle
+              </button>
+              <button id="fcKnowBtn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-700 flex items-center gap-1.5 shadow-sm">
+                <i data-lucide="check" class="w-4 h-4"></i> Got It!
+              </button>
+            </div>
+            <button id="fcNextBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 flex items-center gap-1.5">
+              Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Panel -->
+      <div id="quizPanel" class="hidden max-w-2xl mx-auto">
+        <div id="quizCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: SQL, PL/SQL & MONGODB CHEAT SHEET ==================== -->
+    <section id="tab-syntax" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">SQL, PL/SQL &amp; MongoDB Syntax Cheat Sheet</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Exact commands from your 24BCA31P lab manual &amp; theory syllabus. Click Copy on any snippet.</p>
+        </div>
+        <div id="syntaxFilterBar" class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" data-scat="all" class="scat-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white">All</button>
+          <button type="button" data-scat="SQL" class="scat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600">SQL (DDL/DML/Joins)</button>
+          <button type="button" data-scat="Oracle" class="scat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600">Oracle &amp; PL/SQL</button>
+          <button type="button" data-scat="MongoDB" class="scat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600">MongoDB</button>
+        </div>
+      </div>
+
+      <!-- SQL Execution Order Strip -->
+      <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-2">SQL Logical Execution Order (Favorite Viva &amp; Exam Question)</div>
+        <div class="flex items-center gap-2 flex-wrap text-xs sm:text-sm font-mono">
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-600 font-semibold">1. FROM</span>
+          <span class="text-slate-400">&rarr;</span>
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-600/80 font-semibold">2. WHERE</span>
+          <span class="text-slate-400">&rarr;</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-600 font-semibold">3. GROUP BY</span>
+          <span class="text-slate-400">&rarr;</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-600/80 font-semibold">4. HAVING</span>
+          <span class="text-slate-400">&rarr;</span>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-600 font-semibold">5. SELECT</span>
+          <span class="text-slate-400">&rarr;</span>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-600 font-semibold">6. ORDER BY</span>
+        </div>
+        <p class="text-xs text-slate-300 mt-2">Why can't WHERE use <code class="text-amber-300">AVG()</code>? Because WHERE runs <em>before</em> GROUP BY! Use HAVING instead.</p>
+      </div>
+
+      <div id="syntaxContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 6: LAB VIVA & LAST-NIGHT SHEET ==================== -->
+    <section id="tab-viva" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Last-Night Revision Sheet &amp; Lab Viva (24BCA31P)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Read this 15-minute sheet right before entering the exam or viva hall.</p>
+        </div>
+        <button id="printSheetBtn" type="button" class="no-print px-4 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 flex items-center gap-1.5 self-start sm:self-auto">
+          <i data-lucide="printer" class="w-4 h-4"></i> Print / Save PDF
+        </button>
+      </div>
+
+      <!-- Last-Night 15-Row Golden Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-break">
+        <div class="bg-indigo-600 text-white px-5 py-3 flex items-center justify-between">
+          <h3 class="font-bold text-sm sm:text-base flex items-center gap-2">
+            <i data-lucide="moon" class="w-4 h-4"></i> Part D: Last-Night One-Page Memory Sheet
+          </h3>
+          <span class="text-xs text-indigo-100">15 Must-Remember Rules</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+              <tr>
+                <th class="py-2.5 px-4 font-bold w-40">Topic</th>
+                <th class="py-2.5 px-4 font-bold">Remember This!</th>
+              </tr>
+            </thead>
+            <tbody id="lastNightBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Lab Viva Rapid-Fire -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="message-square-code" class="w-5 h-5 text-indigo-600"></i> High-Frequency Lab Viva Questions &amp; Examiner Tips
+          </h3>
+          <div id="vivaFilterBar" class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" data-vcat="all" class="vcat-btn active px-3 py-1 rounded-full text-xs font-semibold bg-indigo-600 text-white">All</button>
+            <button type="button" data-vcat="ER & Keys" class="vcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600">ER &amp; Keys</button>
+            <button type="button" data-vcat="SQL & ORA" class="vcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600">SQL &amp; ORA Errors</button>
+            <button type="button" data-vcat="PL/SQL" class="vcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600">PL/SQL &amp; Trees</button>
+            <button type="button" data-vcat="MongoDB" class="vcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600">MongoDB</button>
+          </div>
+        </div>
+        <div id="vivaContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMsg">Copied to clipboard</span>
+  </div>
+
+  <script>
+    // ==================== GROUNDED STUDY DATA (FROM UPLOADED BCA 3RD SEM DBMS FILES) ====================
+
+    const SPRINT_PLAN = [
+      {
+        day: "Block 1 · Hours 1–3",
+        title: "Basics, Models & Keys",
+        color: "indigo",
+        tasks: [
+          { id: "sp-1", label: "0:00–0:50 — All 2-Mark Qs across m1–m5 & 2026 Paper" },
+          { id: "sp-2", label: "0:50–1:25 — File vs DBMS, Pros/Cons & 5 DB Applications (m3)" },
+          { id: "sp-3", label: "1:25–2:00 — DBA Roles, End Users & 3-Schema Architecture" },
+          { id: "sp-4", label: "2:00–2:30 — 4 Data Models + OO Model & Document Model (m2/m4)" },
+          { id: "sp-5", label: "2:30–3:00 — 7 Keys + Schema, Instance, Degree & Cardinality" }
+        ]
+      },
+      {
+        day: "Block 2 · Hours 4–6",
+        title: "ER, Algebra & Calculus",
+        color: "emerald",
+        tasks: [
+          { id: "sp-6", label: "3:15–3:55 — Strong vs Weak Entity + University/Student-Course ER" },
+          { id: "sp-7", label: "3:55–4:30 — ER Degree/Cardinality/Participation + Gen/Spec/Agg" },
+          { id: "sp-8", label: "4:30–5:05 — Relational Algebra: σ, π, Set Ops & Union Compat." },
+          { id: "sp-9", label: "5:05–5:40 — All JOIN Types + Division (÷) worked example (m3)" },
+          { id: "sp-10", label: "5:40–6:15 — TRC & DRC syntax, examples & comparison (m4)" }
+        ]
+      },
+      {
+        day: "Block 3 · Hours 7–9",
+        title: "SQL, Norm., Tx & 2PL",
+        color: "violet",
+        tasks: [
+          { id: "sp-11", label: "6:30–7:05 — DDL/DML/DCL (GRANT/REVOKE)/TCL + Constraints" },
+          { id: "sp-12", label: "7:05–7:40 — Aggregates, GROUP BY, HAVING & SQL Functions (m4)" },
+          { id: "sp-13", label: "7:40–8:10 — 1NF–BCNF + Armstrong's Axioms + Denormalization" },
+          { id: "sp-14", label: "8:10–8:45 — ACID + 4 Anomalies + Serializability & Recoverability" },
+          { id: "sp-15", label: "8:45–9:15 — 2PL, Strict 2PL, Deadlock (WFG/Wait-Die) & WAL/Checkpoint" }
+        ]
+      },
+      {
+        day: "Block 4 · Hours 10–12",
+        title: "Indexing, NoSQL & Drill",
+        color: "rose",
+        tasks: [
+          { id: "sp-16", label: "9:30–10:05 — File Org, Hashed Files & Multi-level Indexing math (m1/m2)" },
+          { id: "sp-17", label: "10:05–10:35 — Index Selection Guidelines (when to/not to index)" },
+          { id: "sp-18", label: "10:35–11:05 — CAP Theorem, ACID vs BASE & 4 NoSQL Models" },
+          { id: "sp-19", label: "11:05–11:30 — MongoDB CRUD/Operators & Big Data 5Vs + Hadoop/Spark" },
+          { id: "sp-20", label: "11:30–12:00 — 10-Q Quiz + Flashcards + Last-Night Sheet twice!" }
+        ]
+      }
+    ];
+
+    const UNIT_NOTES = [
+      {
+        id: "note-u1-basics",
+        unit: "u1",
+        unitLabel: "Unit 1",
+        title: "DBMS Basics, 3-Schema Architecture & DBA Roles",
+        weight: "Very High (2M + 5M + 8M)",
+        summary: "A Database is an organized collection of related data. A DBMS (Oracle, MySQL, PostgreSQL) is the software interface between users and the database.",
+        bullets: [
+          "<strong>3-Schema Architecture:</strong> External Level (user views) &rarr; Conceptual Level (logical structure/tables) &rarr; Internal Level (physical disk storage).",
+          "<strong>Data Independence:</strong> <em>Physical</em> = change disk storage without changing logical schema. <em>Logical</em> = change tables/schema without breaking user views.",
+          "<strong>DBA Responsibilities:</strong> Schema definition (DDL), Storage & indexing, Security (GRANT/REVOKE), Integrity constraints, Backup & crash recovery, Performance tuning.",
+          "<strong>Actors on the Scene:</strong> DBA, Database Designers, Application Programmers, and 4 End Users: <em>Naive</em> (ATM/teller), <em>Casual</em> (manager), <em>Sophisticated</em> (analyst writing SQL), <em>Standalone</em> (MS Access)."
+        ],
+        table: {
+          headers: ["Basis", "File-Based System", "DBMS Approach"],
+          rows: [
+            ["Redundancy", "High (duplicate files)", "Low (stored once, shared)"],
+            ["Consistency", "Copies differ easily", "Maintained automatically"],
+            ["Data Independence", "No (code tied to file)", "Yes (3-schema separation)"],
+            ["Security & Backup", "Poor / Manual", "Strong (roles, WAL recovery)"],
+            ["Querying", "New program per query", "Ad-hoc queries via SQL"]
+          ]
+        },
+        diagram: `
+          <svg viewBox="0 0 520 150" class="w-full max-w-lg mx-auto" role="img" aria-label="3-Schema Architecture">
+            <rect x="20" y="10" width="140" height="34" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+            <text x="90" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">External View 1</text>
+            <rect x="190" y="10" width="140" height="34" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+            <text x="260" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">External View 2</text>
+            <rect x="360" y="10" width="140" height="34" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+            <text x="430" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">External View N</text>
+
+            <line x1="260" y1="44" x2="260" y2="62" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <text x="385" y="57" font-size="10" font-weight="600" fill="#059669">Logical Data Independence</text>
+
+            <rect x="85" y="62" width="350" height="34" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+            <text x="260" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Conceptual / Logical Schema (Tables &amp; Keys)</text>
+
+            <line x1="260" y1="96" x2="260" y2="114" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <text x="385" y="109" font-size="10" font-weight="600" fill="#d97706">Physical Data Independence</text>
+
+            <rect x="85" y="114" width="350" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <text x="260" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Internal / Physical Schema (Disk Blocks &amp; B+ Indexes)</text>
+          </svg>`
+      },
+      {
+        id: "note-u2-models",
+        unit: "u2",
+        unitLabel: "Unit 2",
+        title: "Data Models: Components, Categories & 4-Model Comparison",
+        weight: "Very High (5M / 8M)",
+        summary: "A Data Model is the blueprint of a database. It has 3 parts: Structural (tables/trees), Manipulative (CRUD operations), and Integrity Rules (constraints).",
+        bullets: [
+          "<strong>3 Categories:</strong> <em>Conceptual/High-level</em> (ER model — human view), <em>Representational/Logical</em> (Relational, Network, Hierarchical — used by DBMS), <em>Physical/Low-level</em> (disk blocks, B+ trees, hashing).",
+          "<strong>Why Relational Won:</strong> Links tables by <em>values</em> (Primary &amp; Foreign keys) instead of rigid physical pointers, giving true data independence."
+        ],
+        table: {
+          headers: ["Model", "Structure", "Relationships", "Linkage", "Example DBMS"],
+          rows: [
+            ["Hierarchical", "Inverted Tree (1 parent)", "1:1, 1:N only (rigid)", "Physical pointers", "IBM IMS"],
+            ["Network", "Directed Graph (many parents)", "1:1, 1:N, M:N", "Pointer sets", "CODASYL / IDMS"],
+            ["Relational", "2D Tables (Rows & Cols)", "1:1, 1:N, M:N (junction)", "Primary & Foreign Keys", "Oracle, MySQL, PostgreSQL"],
+            ["Object-Oriented", "Objects, Classes, Methods", "Nested + Inheritance", "Object ID (OID)", "ObjectDB, db4o"]
+          ]
+        }
+      },
+      {
+        id: "note-u2-er",
+        unit: "u2",
+        unitLabel: "Unit 2",
+        title: "ER Model, Strong vs Weak Entity, EER & Table Reduction",
+        weight: "Very High (6M / 8M + Lab)",
+        summary: "Remember: Entity = Noun (Rectangle), Relationship = Verb (Diamond), Attribute = Property (Oval). Underlined = Primary Key.",
+        bullets: [
+          "<strong>Attribute Types:</strong> Simple (Age), Composite (Name &rarr; First+Last), Multi-valued (Phone_Nos, <em>Double Oval</em>), Derived (Age from DOB, <em>Dashed Oval</em>), Key (USN, <em>Underlined</em>).",
+          "<strong>Strong vs Weak Entity:</strong> Strong has its own PK (Single Rectangle, e.g., EMPLOYEE). Weak has no PK, only a Partial Key (dashed underline), uses <em>Double Rectangle</em> + <em>Double Diamond</em>, depends on owner (e.g., DEPENDENT).",
+          "<strong>Degree:</strong> Unary/Recursive (Employee supervises Employee), Binary (2 entities), Ternary (3 entities). <strong>Participation:</strong> Total (Double line — every entity must participate) vs Partial (Single line).",
+          "<strong>EER Concepts:</strong> <em>Specialization</em> = Top-down split (Account &rarr; Savings, Current). <em>Generalization</em> = Bottom-up merge (Car + Truck &rarr; Vehicle). <em>Aggregation</em> = Treat a relationship as a higher-level entity.",
+          "<strong>ER &rarr; Tables Rules:</strong> (1) Strong entity &rarr; Table with PK. (2) 1:N &rarr; Put '1' side PK into 'N' side as FK. (3) M:N &rarr; Create new junction table with both PKs as Composite PK (e.g., ENROLL(Student_ID, Course_ID, Grade))."
+        ],
+        diagram: `
+          <svg viewBox="0 0 540 130" class="w-full max-w-lg mx-auto" role="img" aria-label="Strong vs Weak Entity ER Diagram">
+            <rect x="20" y="42" width="120" height="44" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+            <text x="80" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#312e81">EMPLOYEE</text>
+            <text x="80" y="104" text-anchor="middle" font-size="10" fill="#475569">Strong Entity (EmpID)</text>
+
+            <line x1="140" y1="64" x2="210" y2="64" stroke="#334155" stroke-width="1.8"/>
+            <text x="172" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">1</text>
+
+            <polygon points="270,32 330,64 270,96 210,64" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <polygon points="270,39 320,64 270,89 220,64" fill="none" stroke="#d97706" stroke-width="1.4"/>
+            <text x="270" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">HAS_DEP</text>
+
+            <line x1="330" y1="61" x2="395" y2="61" stroke="#334155" stroke-width="1.8"/>
+            <line x1="330" y1="67" x2="395" y2="67" stroke="#334155" stroke-width="1.8"/>
+            <text x="362" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">N</text>
+
+            <rect x="395" y="40" width="125" height="48" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <rect x="401" y="46" width="113" height="36" rx="2" fill="none" stroke="#059669" stroke-width="1.4"/>
+            <text x="457" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">DEPENDENT</text>
+            <text x="457" y="106" text-anchor="middle" font-size="10" fill="#475569">Weak Entity (Total Part.)</text>
+          </svg>`
+      },
+      {
+        id: "note-u3-keys",
+        unit: "u3",
+        unitLabel: "Unit 3",
+        title: "Relational Model, 7 Types of Keys & Normalization",
+        weight: "Very High (2M + 8M)",
+        summary: "Table = Relation, Row = Tuple, Column = Attribute, Allowed values = Domain. Degree = # of columns, Cardinality = # of rows.",
+        bullets: [
+          "<strong>Key Hierarchy:</strong> Primary Key + Alternate Keys = Candidate Keys &sube; Super Keys.",
+          "<strong>7 Keys to Memorize:</strong> <em>Super</em> (any unique set, may have extras), <em>Candidate</em> (minimal super key), <em>Primary</em> (chosen candidate, UNIQUE + NOT NULL), <em>Alternate</em> (unchosen candidates), <em>Composite</em> (2+ columns together), <em>Unique</em> (no duplicates, NULL allowed), <em>Surrogate</em> (system auto-generated ID like 1,2,3).",
+          "<strong>Referential Integrity:</strong> Foreign key value must match an existing Primary Key in the parent table, or be NULL.",
+          "<strong>Normalization (removes anomalies):</strong> <em>1NF</em> = atomic values, no repeating groups. <em>2NF</em> = 1NF + no partial dependency on composite key. <em>3NF</em> = 2NF + no transitive dependency (non-key &rarr; non-key). <em>BCNF</em> = every determinant is a candidate key.",
+          "<strong>Armstrong's Axioms:</strong> Reflexivity (if Y &sube; X, X &rarr; Y), Augmentation (if X &rarr; Y, XZ &rarr; YZ), Transitivity (if X &rarr; Y and Y &rarr; Z, X &rarr; Z). <strong>Denormalization:</strong> Intentionally adding redundancy to speed up read queries."
+        ]
+      },
+      {
+        id: "note-u3-ra",
+        unit: "u3",
+        unitLabel: "Unit 3",
+        title: "Relational Algebra (σ, π, Set Ops, Joins, ÷) & Calculus (TRC/DRC)",
+        weight: "Very High (6M + 8M)",
+        summary: "Relational Algebra (RA) is procedural (says HOW). Relational Calculus (TRC/DRC) is non-procedural/declarative (says WHAT).",
+        bullets: [
+          "<strong>Unary Ops:</strong> <em>SELECT (&sigma;)</em> picks rows horizontally (= SQL WHERE). <em>PROJECT (&pi;)</em> picks columns vertically &amp; removes duplicates (= SQL SELECT DISTINCT).",
+          "<strong>Set Ops:</strong> Union (&cup;), Intersection (&cap;), Difference (&minus;) require <strong>Union Compatibility</strong> (same degree + compatible domains). Cartesian Product (&times;) pairs every row of R with every row of S (n1 &times; n2 rows).",
+          "<strong>Join Steps:</strong> (1) Cartesian Product &rarr; (2) Selection on matching key &rarr; (3) Projection to drop duplicate key.",
+          "<strong>Division (&divide;):</strong> Solves <em>'for all / every'</em> queries (e.g., Students who took ALL required courses). Formula: R &divide; S.",
+          "<strong>TRC vs DRC:</strong> TRC uses tuple variables <code class='text-xs bg-slate-100 px-1 rounded'>{ t | Student(t) &and; t.Age &gt; 20 }</code> (basis of SQL). DRC uses column/domain variables <code class='text-xs bg-slate-100 px-1 rounded'>{ &lt;n,a&gt; | &lt;n,a&gt; &isin; Student &and; a &gt; 20 }</code> (basis of QBE)."
+        ],
+        diagram: `
+          <svg viewBox="0 0 540 115" class="w-full max-w-lg mx-auto" role="img" aria-label="SQL Join Venn Diagrams">
+            <g transform="translate(15,10)">
+              <circle cx="38" cy="40" r="28" fill="#e2e8f0" fill-opacity="0.6" stroke="#475569" stroke-width="1.5"/>
+              <circle cx="72" cy="40" r="28" fill="#e2e8f0" fill-opacity="0.6" stroke="#475569" stroke-width="1.5"/>
+              <path d="M55,18 A28,28 0 0,1 55,62 A28,28 0 0,1 55,18 Z" fill="#4f46e5" fill-opacity="0.85"/>
+              <text x="55" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">INNER JOIN</text>
+              <text x="55" y="101" text-anchor="middle" font-size="9" fill="#64748b">Only matches</text>
+            </g>
+            <g transform="translate(145,10)">
+              <circle cx="38" cy="40" r="28" fill="#4f46e5" fill-opacity="0.7" stroke="#312e81" stroke-width="1.5"/>
+              <circle cx="72" cy="40" r="28" fill="#e2e8f0" fill-opacity="0.4" stroke="#475569" stroke-width="1.5"/>
+              <text x="55" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">LEFT OUTER</text>
+              <text x="55" y="101" text-anchor="middle" font-size="9" fill="#64748b">All Left + match</text>
+            </g>
+            <g transform="translate(275,10)">
+              <circle cx="38" cy="40" r="28" fill="#e2e8f0" fill-opacity="0.4" stroke="#475569" stroke-width="1.5"/>
+              <circle cx="72" cy="40" r="28" fill="#059669" fill-opacity="0.7" stroke="#065f46" stroke-width="1.5"/>
+              <text x="55" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">RIGHT OUTER</text>
+              <text x="55" y="101" text-anchor="middle" font-size="9" fill="#64748b">All Right + match</text>
+            </g>
+            <g transform="translate(405,10)">
+              <circle cx="38" cy="40" r="28" fill="#4f46e5" fill-opacity="0.6" stroke="#312e81" stroke-width="1.5"/>
+              <circle cx="72" cy="40" r="28" fill="#059669" fill-opacity="0.6" stroke="#065f46" stroke-width="1.5"/>
+              <text x="55" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">FULL OUTER</text>
+              <text x="55" y="101" text-anchor="middle" font-size="9" fill="#64748b">All from both</text>
+            </g>
+          </svg>`
+      },
+      {
+        id: "note-u4-tx",
+        unit: "u4",
+        unitLabel: "Unit 4",
+        title: "Transactions, ACID, 2PL, Deadlocks, WAL & Indexing",
+        weight: "Very High (5M + 8M)",
+        summary: "A Transaction is a single logical unit of work (e.g., transfer ₹1000 from A to B). DBMS uses ACID, 2PL, and WAL to keep data safe.",
+        bullets: [
+          "<strong>ACID:</strong> <em>Atomicity</em> (all or nothing), <em>Consistency</em> (total A+B stays same), <em>Isolation</em> (concurrent tx don't mix), <em>Durability</em> (committed data survives crash).",
+          "<strong>4 Interleaved Anomalies:</strong> <em>Dirty Read</em> (read uncommitted data that aborts), <em>Unrepeatable Read</em> (same row gives 2 different values), <em>Lost Update</em> (T2 overwrites T1's update), <em>Phantom Read</em> (new rows appear on re-query).",
+          "<strong>Serializability &amp; Recoverability:</strong> Conflict Serializable = no cycle in Precedence Graph. Recoverable = if T2 reads T1's write, T1 must commit before T2 commits.",
+          "<strong>2PL &amp; Strict 2PL:</strong> Growing phase (acquire locks only) &rarr; Lock Point &rarr; Shrinking phase (release locks only). <em>Strict 2PL</em> holds all Exclusive (X) locks until COMMIT/ABORT (no dirty reads, no cascading rollback).",
+          "<strong>Deadlock:</strong> Cycle in <em>Wait-For Graph</em> (T1 &rarr; T2 &rarr; T1). Handle via Detection (abort victim), Prevention (Wait-Die / Wound-Wait), or Timeout.",
+          "<strong>Recovery (WAL &amp; Checkpoints):</strong> Write-Ahead Logging writes log to disk <em>before</em> data page. At crash: Tx committed before checkpoint = Nothing; committed after checkpoint = <strong>REDO</strong>; uncommitted at crash = <strong>UNDO</strong>.",
+          "<strong>File Org &amp; Indexing:</strong> Heap (fast insert, slow search), Sequential (sorted, binary search), Hashed (h(K) = 1 access for '=', bad for ranges), ISAM. <em>Multi-level Index</em> (B+ tree idea) cuts disk reads from 12 down to 3!"
+        ],
+        diagram: `
+          <svg viewBox="0 0 540 135" class="w-full max-w-lg mx-auto" role="img" aria-label="2PL Phases and Wait-For Graph">
+            <!-- Left: 2PL -->
+            <g transform="translate(15,10)">
+              <text x="115" y="12" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Two-Phase Locking (2PL)</text>
+              <line x1="25" y1="100" x2="225" y2="100" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="25" y1="100" x2="25" y2="25" stroke="#64748b" stroke-width="1.5"/>
+              <polyline points="25,95 115,35 215,95" fill="none" stroke="#4f46e5" stroke-width="2.5"/>
+              <line x1="115" y1="35" x2="115" y2="100" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,3"/>
+              <circle cx="115" cy="35" r="4" fill="#d97706"/>
+              <text x="115" y="28" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">Lock Point</text>
+              <text x="68" y="88" text-anchor="middle" font-size="9" font-weight="600" fill="#4f46e5">Growing</text>
+              <text x="165" y="88" text-anchor="middle" font-size="9" font-weight="600" fill="#059669">Shrinking</text>
+              <text x="125" y="114" text-anchor="middle" font-size="9" fill="#64748b">Time &rarr;</text>
+            </g>
+            <!-- Right: Wait-For Graph -->
+            <g transform="translate(290,10)">
+              <text x="115" y="12" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Deadlock Wait-For Graph</text>
+              <circle cx="55" cy="65" r="22" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+              <text x="55" y="69" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">T1</text>
+              <circle cx="175" cy="65" r="22" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+              <text x="175" y="69" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">T2</text>
+              <path d="M77,55 Q115,32 153,55" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+              <polygon points="153,55 144,50 147,58" fill="#dc2626"/>
+              <text x="115" y="40" text-anchor="middle" font-size="9" font-weight="600" fill="#991b1b">waits for B</text>
+              <path d="M153,75 Q115,98 77,75" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+              <polygon points="77,75 86,80 83,72" fill="#dc2626"/>
+              <text x="115" y="102" text-anchor="middle" font-size="9" font-weight="600" fill="#991b1b">waits for A (Cycle = Deadlock!)</text>
+            </g>
+          </svg>`
+      },
+      {
+        id: "note-u5-nosql",
+        unit: "u5",
+        unitLabel: "Unit 5",
+        title: "NoSQL Models, CAP Theorem, ACID vs BASE & Big Data",
+        weight: "Very High (2M + 6M + 8M)",
+        summary: "NoSQL ('Not Only SQL') uses flexible schemas and horizontal scaling (sharding) for massive web & real-time data.",
+        bullets: [
+          "<strong>CAP Theorem (Eric Brewer):</strong> A distributed DB can guarantee at most <strong>2 of 3</strong>: <em>Consistency (C)</em>, <em>Availability (A)</em>, <em>Partition Tolerance (P)</em>. Since networks partition, choose <strong>CP</strong> (MongoDB, HBase, Redis) or <strong>AP</strong> (Cassandra, DynamoDB). Single-server RDBMS = <strong>CA</strong>.",
+          "<strong>ACID vs BASE:</strong> ACID = Strong consistency, pessimistic, RDBMS/banking. BASE = <em>Basically Available, Soft state, Eventual consistency</em> (social media likes, carts).",
+          "<strong>Big Data 3Vs (+2Vs):</strong> <em>Volume</em> (petabytes), <em>Velocity</em> (real-time speed), <em>Variety</em> (structured + JSON + video) + Veracity &amp; Value. Tech: Hadoop HDFS, MapReduce, Spark, Hive, Kafka."
+        ],
+        table: {
+          headers: ["NoSQL Type", "Structure", "Best Use Case", "Examples"],
+          rows: [
+            ["Key-Value", "Key → Value dictionary", "Caching, sessions, carts", "Redis, DynamoDB"],
+            ["Document", "JSON / BSON docs in collections", "Catalogues, CMS, user profiles", "MongoDB, CouchDB"],
+            ["Column-Family", "Rows with grouped column families", "IoT logs, time-series, big writes", "Cassandra, HBase"],
+            ["Graph", "Nodes, Edges & Properties", "Social networks, fraud detection", "Neo4j, Neptune"]
+          ]
+        },
+        diagram: `
+          <svg viewBox="0 0 420 135" class="w-full max-w-md mx-auto" role="img" aria-label="CAP Theorem Triangle">
+            <polygon points="210,18 90,115 330,115" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <circle cx="210" cy="18" r="14" fill="#4f46e5"/>
+            <text x="210" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">C</text>
+            <text x="210" y="9" text-anchor="middle" font-size="9" font-weight="700" fill="#312e81"></text>
+            <circle cx="90" cy="115" r="14" fill="#059669"/>
+            <text x="90" y="119" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">A</text>
+            <circle cx="330" cy="115" r="14" fill="#d97706"/>
+            <text x="330" y="119" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">P</text>
+
+            <text x="122" y="64" text-anchor="end" font-size="10" font-weight="700" fill="#1e293b">CA: MySQL, Oracle</text>
+            <text x="298" y="64" text-anchor="start" font-size="10" font-weight="700" fill="#1e293b">CP: MongoDB, Redis</text>
+            <text x="210" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">AP: Cassandra, DynamoDB</text>
+            <text x="210" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">Pick Any 2</text>
+          </svg>`
+      }
+    ];
+
+    const QA_BANK = [
+      // ==================== 2 MARKS (ALL SETS m1–m5 + 2026) ====================
+      { id: "qa-1", mark: "2M", tags: ["m1", "m2", "m3", "m5", "2026"], q: "Define Database, DBMS & Name any two DBMS software.", a: "<strong>Database:</strong> An organized collection of related data stored together for easy access and updates (e.g., college student DB).<br><strong>DBMS:</strong> Software used to define, create, store, retrieve, update, and control a database; interface between users and data.<br><strong>Examples:</strong> MySQL, Oracle (also PostgreSQL, MS SQL Server)." },
+      { id: "qa-2", mark: "2M", tags: ["m1", "m4", "m5", "2026"], q: "Who is a Database Administrator (DBA)? Name any two roles.", a: "The DBA has overall control of the database. <strong>Roles:</strong> (1) Schema definition (DDL) &amp; granting user access rights/security, (2) Backup &amp; crash recovery, (3) Performance monitoring &amp; indexing." },
+      { id: "qa-3", mark: "2M", tags: ["m2", "m4", "m5", "2026"], q: "Define a Data Model & Conceptual (High-Level) Data Model.", a: "<strong>Data Model:</strong> A collection of concepts/blueprint describing data structure, relationships, constraints, and operations.<br><strong>Conceptual Model:</strong> High-level model close to human perception (entities, attributes, relationships), DBMS-independent (e.g., ER Model)." },
+      { id: "qa-4", mark: "2M", tags: ["m3", "m4", "m5"], q: "Define Entity & Weak Entity with examples.", a: "<strong>Entity:</strong> A real-world object with independent identity about which data is stored (e.g., STUDENT, EMPLOYEE).<br><strong>Weak Entity:</strong> Has no primary key of its own; depends on a strong owner entity and is drawn with a double rectangle (e.g., DEPENDENT of an EMPLOYEE)." },
+      { id: "qa-5", mark: "2M", tags: ["m2", "m3", "m4", "m5", "2026"], q: "Define Super Key, Candidate Key, Foreign Key & Surrogate Key.", a: "<strong>Super Key:</strong> Any set of attributes uniquely identifying a tuple ({Roll, Name}).<br><strong>Candidate Key:</strong> Minimal super key ({Roll}, {Email}).<br><strong>Foreign Key:</strong> Attribute pointing to the PK of another table to maintain referential integrity.<br><strong>Surrogate Key:</strong> Artificial system-generated PK with no business meaning (auto-increment 1, 2, 3)." },
+      { id: "qa-6", mark: "2M", tags: ["m5"], q: "Define Referential Integrity.", a: "A constraint stating that a Foreign Key value must either be NULL or match an existing Primary Key value in the referenced parent table (e.g., an employee cannot have a DNO absent from DEPARTMENT)." },
+      { id: "qa-7", mark: "2M", tags: ["m3", "2026"], q: "Define Relation & Tuple with an example.", a: "<strong>Relation:</strong> A 2D table of rows and columns in the relational model.<br><strong>Tuple:</strong> A single row/record of a relation, e.g., (101, Ravi, CS, 78) in STUDENT(Roll, Name, Dept, Marks)." },
+      { id: "qa-8", mark: "2M", tags: ["m1", "m4", "m5"], q: "Define Relational Algebra, Natural Join & 4 Basic Set Operations.", a: "<strong>Relational Algebra:</strong> Procedural query language with operators (σ, π, ∪, ⋈) taking relations as input and giving a relation.<br><strong>Natural Join (⋈):</strong> Joins two relations on all same-named attributes, showing the common attribute once.<br><strong>4 Set Ops:</strong> UNION (∪), INTERSECTION (∩), SET DIFFERENCE (−), CARTESIAN PRODUCT (×)." },
+      { id: "qa-9", mark: "2M", tags: ["m2", "m3", "m4"], q: "Define Union Compatibility, Cartesian Product & Division Operation.", a: "<strong>Union Compatible:</strong> Same number of attributes (degree) and compatible domains; needed for ∪, ∩, −.<br><strong>Cartesian Product (R × S):</strong> Pairs every tuple of R with every tuple of S (n1 × n2 rows).<br><strong>Division (R ÷ S):</strong> Solves 'for all / every' queries (e.g., students enrolled in ALL required courses)." },
+      { id: "qa-10", mark: "2M", tags: ["m3"], q: "Define Relational Calculus & mention its types.", a: "A non-procedural (declarative) query language where you specify <em>what</em> to retrieve, not <em>how</em>. <strong>Two types:</strong> Tuple Relational Calculus (TRC) and Domain Relational Calculus (DRC)." },
+      { id: "qa-11", mark: "2M", tags: ["m4", "m5", "2026"], q: "Differentiate DDL vs DML, DELETE vs TRUNCATE & List TCL statements.", a: "<strong>DDL</strong> changes structure (CREATE, ALTER, DROP, TRUNCATE; auto-commit). <strong>DML</strong> modifies data (INSERT, UPDATE, DELETE; rollback allowed).<br><strong>DELETE vs TRUNCATE:</strong> DELETE uses WHERE &amp; can rollback; TRUNCATE removes all rows fast, no WHERE, no rollback.<br><strong>TCL:</strong> COMMIT, ROLLBACK, SAVEPOINT." },
+      { id: "qa-12", mark: "2M", tags: ["2026"], q: "State Armstrong's Axioms & What is Denormalization?", a: "<strong>Armstrong's Axioms:</strong> (1) Reflexivity: Y ⊆ X ⇒ X → Y. (2) Augmentation: X → Y ⇒ XZ → YZ. (3) Transitivity: X → Y and Y → Z ⇒ X → Z.<br><strong>Denormalization:</strong> Deliberately adding controlled redundancy to speed up read queries by avoiding joins." },
+      { id: "qa-13", mark: "2M", tags: ["m1", "m2", "m3", "m4"], q: "Define ACID Properties, Serial Schedule, 2PL & Shared Lock.", a: "<strong>ACID:</strong> Atomicity, Consistency, Isolation, Durability.<br><strong>Serial Schedule:</strong> Transactions run one after another without interleaving (always correct).<br><strong>2PL:</strong> Growing phase (acquire locks only) + Shrinking phase (release locks only); guarantees serializability.<br><strong>Shared Lock (S-lock):</strong> Read-only lock; multiple transactions can hold it together." },
+      { id: "qa-14", mark: "2M", tags: ["m1", "m2", "m3"], q: "Define Deadlock, Checkpoint, Indexing & Primary Index.", a: "<strong>Deadlock:</strong> Transactions wait forever for each other's locks (T1 holds A needs B; T2 holds B needs A).<br><strong>Checkpoint:</strong> Flushes dirty buffers &amp; log to disk so crash recovery starts from the last checkpoint.<br><strong>Indexing:</strong> Extra lookup structure for fast search. <strong>Primary Index:</strong> Sparse ordered index on the sorted primary key (1 entry per disk block / block anchor)." },
+      { id: "qa-15", mark: "2M", tags: ["m1", "m2", "m3", "m4", "m5", "2026"], q: "Define NoSQL, Key-Value Model, CAP Theorem & 3 Vs of Big Data.", a: "<strong>NoSQL:</strong> 'Not Only SQL' — flexible non-tabular DBs (MongoDB, Redis, Cassandra).<br><strong>Key-Value Model:</strong> Stores unique key → value pairs like a dictionary (Redis, DynamoDB).<br><strong>CAP Theorem:</strong> Distributed DB gives at most 2 of Consistency, Availability, Partition tolerance.<br><strong>3 Vs of Big Data:</strong> Volume, Velocity, Variety." },
+
+      // ==================== 5 / 6 MARKS (ALL SETS m1–m4 + 2026) ====================
+      { id: "qa-16", mark: "5M", tags: ["m1", "m3"], q: "Compare the Traditional File-Based Approach and the Database Approach.", a: "<strong>File-based:</strong> Each app has its own files &rarr; high redundancy, inconsistency, no data independence, hard sharing, poor security, manual backup, new program needed per query.<br><strong>Database (DBMS):</strong> Central shared DB &rarr; low redundancy, consistent data, 3-schema data independence, easy multi-user sharing, role-based security, automatic WAL recovery, ad-hoc SQL queries (higher initial cost)." },
+      { id: "qa-17", mark: "5M", tags: ["m2", "m4", "2026"], q: "Explain the Advantages and Disadvantages of DBMS.", a: "<strong>Advantages:</strong> (1) Controls redundancy, (2) Data consistency, (3) Multi-user sharing, (4) Security (passwords, roles, views), (5) Integrity constraints, (6) Data independence, (7) Automatic backup &amp; crash recovery, (8) Concurrency control &amp; SQL querying.<br><strong>Disadvantages:</strong> High software/hardware/DBA cost, design complexity, large memory/disk overhead, single point of failure, conversion cost from legacy files." },
+      { id: "qa-18", mark: "5M", tags: ["m3"], q: "Explain any five Database Applications in different sectors.", a: "1. <strong>Banking:</strong> Accounts, ATM, net banking, loans, transactions.<br>2. <strong>Education (College/University):</strong> Admissions, attendance, marks, fees, library.<br>3. <strong>Railway / Airline Reservation:</strong> Seat availability, ticket booking/cancellation, schedules.<br>4. <strong>Healthcare (Hospital):</strong> Patient records, doctors, appointments, lab tests, billing.<br>5. <strong>E-Commerce / Retail:</strong> Product catalogues, inventory, orders, payments (Amazon, Flipkart). (Also Telecom &amp; Government Aadhaar/PAN.)" },
+      { id: "qa-19", mark: "5M", tags: ["m1", "m3"], q: "Explain the Relational Data Model — main components & characteristics.", a: "Proposed by E. F. Codd (1970); stores data in 2D tables (relations).<br><strong>Components:</strong> Relation (table), Attribute (column), Tuple (row), Domain (allowed values), Relation Schema <code>STUDENT(Roll, Name, Dept, Marks)</code>, Relation Instance (current rows), Keys (PK/FK).<br><strong>Characteristics:</strong> Atomic values, no duplicate tuples, row/column order irrelevant, unique column names, value-based linking (no pointers) giving physical data independence." },
+      { id: "qa-20", mark: "5M", tags: ["m2"], q: "Explain the Object-Oriented Data Model — basic concepts & characteristics.", a: "Stores data as persistent objects combining state (attributes) and behaviour (methods), matching OOP.<br><strong>Concepts:</strong> Object, Class (template), Attributes &amp; Methods, Object Identity (unique immutable OID), Encapsulation, Inheritance (PERSON &rarr; STUDENT/TEACHER), Polymorphism, Complex objects.<br><strong>Characteristics:</strong> Handles multimedia/CAD/maps, code reuse, no impedance mismatch with Java/C++, fast OID navigation, uses OQL (ObjectDB, db4o)." },
+      { id: "qa-21", mark: "5M", tags: ["m4"], q: "Explain the Document Data Model with features, JSON example & use cases.", a: "Stores data as flexible JSON/BSON documents grouped into collections; every doc has a unique <code>_id</code> (MongoDB, CouchDB).<br><strong>Example:</strong> <code>{ \"_id\": 101, \"name\": \"Ravi\", \"skills\": [\"C\",\"SQL\"], \"address\": {\"city\":\"Mysuru\"} }</code>.<br><strong>Features:</strong> Schema-less, nested objects/arrays (fewer joins), rich queries &amp; indexing, horizontal sharding.<br><strong>Use Cases:</strong> Product catalogues, CMS/blogs, user profiles, mobile apps, IoT logs." },
+      { id: "qa-22", mark: "5M", tags: ["m4"], q: "Explain all 7 Key Constraints with examples.", a: "On <code>STUDENT(Roll, Name, Email, Phone, Dept)</code>:<br>&bull; <strong>Super Key:</strong> Any unique set ({Roll}, {Roll, Name}).<br>&bull; <strong>Candidate Key:</strong> Minimal super key ({Roll}, {Email}).<br>&bull; <strong>Primary Key:</strong> Chosen candidate; UNIQUE + NOT NULL (Roll).<br>&bull; <strong>Alternate Key:</strong> Unchosen candidate (Email).<br>&bull; <strong>Composite Key:</strong> 2+ columns together — <code>ENROLL(Roll, CourseID)</code>.<br>&bull; <strong>Unique Key:</strong> No duplicates, NULL allowed (Phone).<br>&bull; <strong>Surrogate Key:</strong> Auto-increment system ID (StudentID 1, 2, 3)." },
+      { id: "qa-23", mark: "5M", tags: ["2026"], q: "Draw ER diagram for a Student–Course database.", a: "<strong>Entities:</strong> STUDENT (<u>USN</u>, Name, Dept), COURSE (<u>Course_ID</u>, Title, Credits), DEPARTMENT (<u>Dno</u>, Dname).<br><strong>Relationships:</strong> STUDENT —(M) <em>ENROLLS</em> (N)— COURSE (attribute: Grade), DEPARTMENT —(1) <em>OFFERS</em> (N)— COURSE.<br><strong>Table Reduction:</strong> M:N ENROLLS becomes a separate table <code>ENROLL(USN, Course_ID, Grade)</code> with composite PK." },
+      { id: "qa-24", mark: "5M", tags: ["m1", "m4", "2026"], q: "Explain Unary Operations in Relational Algebra: SELECT (σ) and PROJECT (π).", a: "<strong>SELECT (σ):</strong> Horizontal row filter. Syntax: <code>σ Dept='CS' (STUDENT)</code> &rarr; SQL: <code>SELECT * FROM STUDENT WHERE Dept='CS';</code>.<br><strong>PROJECT (π):</strong> Vertical column filter; auto-removes duplicates. Syntax: <code>π Name, Dept (STUDENT)</code> &rarr; SQL: <code>SELECT DISTINCT Name, Dept FROM STUDENT;</code>.<br><strong>Combined:</strong> <code>π Name (σ Marks&gt;75 (STUDENT))</code>." },
+      { id: "qa-25", mark: "5M", tags: ["m3"], q: "Discuss Set Operations in Relational Algebra (∪, ∩, −, ×) with examples.", a: "Let R = {Amit, Bhavya, Chetan}, S = {Bhavya, Chetan, Divya} (Union Compatible):<br>&bull; <strong>UNION (R ∪ S):</strong> All in R or S (no duplicates) &rarr; {Amit, Bhavya, Chetan, Divya}.<br>&bull; <strong>INTERSECTION (R ∩ S):</strong> Common to both &rarr; {Bhavya, Chetan}.<br>&bull; <strong>DIFFERENCE (R − S):</strong> In R but not S &rarr; {Amit} (not commutative).<br>&bull; <strong>CARTESIAN PRODUCT (R × S):</strong> Every row of R paired with every row of S (n1 × n2 tuples; no union compatibility needed)." },
+      { id: "qa-26", mark: "5M", tags: ["m2"], q: "Discuss the different types of JOIN Operations with examples.", a: "Tables: <code>EMPLOYEE(Eid, Ename, Dno)</code> &amp; <code>DEPARTMENT(Dno, Dname)</code>.<br>&bull; <strong>Equi/Inner Join:</strong> Matching rows where <code>E.Dno = D.Dno</code>.<br>&bull; <strong>Natural Join (⋈):</strong> Auto-joins same-named columns and displays common column once.<br>&bull; <strong>Outer Joins:</strong> Left (keeps all left + NULLs), Right (keeps all right + NULLs), Full (keeps both).<br>&bull; <strong>Self Join:</strong> Table joined to itself using two aliases (Employee–Manager)." },
+      { id: "qa-27", mark: "5M", tags: ["m1", "m3"], q: "Explain DDL Statements (CREATE, ALTER, DROP, TRUNCATE) with syntax.", a: "DDL defines/changes structure and is <strong>auto-committed</strong>:<br>&bull; <code>CREATE TABLE STUDENT (Roll INT PRIMARY KEY, Name VARCHAR(30) NOT NULL);</code><br>&bull; <code>ALTER TABLE STUDENT ADD Email VARCHAR(40);</code> (also MODIFY / DROP COLUMN)<br>&bull; <code>TRUNCATE TABLE STUDENT;</code> (removes all rows fast, keeps structure, no rollback)<br>&bull; <code>DROP TABLE STUDENT;</code> (removes structure + data completely)." },
+      { id: "qa-28", mark: "5M", tags: ["m2", "m4"], q: "Explain DML Statements (SELECT, INSERT, UPDATE, DELETE) with syntax.", a: "DML queries/modifies table data (can be rolled back before COMMIT):<br>&bull; <code>INSERT INTO STUDENT VALUES (6, 'Fiza', 'CS', 66);</code><br>&bull; <code>SELECT Name, Marks FROM STUDENT WHERE Dept = 'CS';</code><br>&bull; <code>UPDATE STUDENT SET Marks = Marks + 5 WHERE Roll = 3;</code> (no WHERE updates all rows!)<br>&bull; <code>DELETE FROM STUDENT WHERE Roll = 5;</code>" },
+      { id: "qa-29", mark: "5M", tags: ["m1"], q: "Explain ACID Properties in detail with real-life Bank Transfer example.", a: "Transfer ₹1000 from Account A to B:<br>1. <strong>Atomicity:</strong> Both debit(A) and credit(B) happen, or neither (rollback on crash).<br>2. <strong>Consistency:</strong> Total money A + B stays identical before and after transfer.<br>3. <strong>Isolation:</strong> Two parallel bookings/transfers don't see half-finished states.<br>4. <strong>Durability:</strong> Once COMMIT succeeds, balance stays updated even if server crashes." },
+      { id: "qa-30", mark: "5M", tags: ["m2", "m4"], q: "Explain Interleaved Execution Anomalies (Dirty, Unrepeatable, Lost Update, Phantom).", a: "Let A = 100:<br>1. <strong>Dirty Read (W-R):</strong> T1 writes A=200 (uncommitted), T2 reads 200, T1 rolls back.<br>2. <strong>Unrepeatable Read (R-W):</strong> T1 reads 100, T2 writes 200 &amp; commits, T1 reads 200.<br>3. <strong>Lost Update (W-W):</strong> T1 (+50) &amp; T2 (−30) both read 100; T2 writes 70 overwriting 150 (should be 120).<br>4. <strong>Phantom Read:</strong> T1 counts 2 CS students, T2 inserts a CS student &amp; commits, T1 recounts 3." },
+      { id: "qa-31", mark: "5M", tags: ["m3"], q: "Explain Strict Two-Phase Locking (Strict 2PL) — Rules, Example, Pros & Cons.", a: "<strong>Definition:</strong> 2PL variant where a transaction holds ALL Exclusive (X) locks until it COMMITs or ABORTs (shrinking happens only at end).<br><strong>Example:</strong> T1 holds X(A) and writes A; T2 requesting S(A) must wait until T1 commits &rarr; zero dirty reads.<br><strong>Pros:</strong> Strict, cascadeless, recoverable, conflict-serializable; widely used in real DBMS.<br><strong>Cons:</strong> Deadlocks still possible; locks held longer reducing concurrency." },
+      { id: "qa-32", mark: "5M", tags: ["2026"], q: "Define Deadlock and describe methods to handle it.", a: "<strong>Deadlock:</strong> Transactions wait forever in a cycle for each other's locks.<br>1. <strong>Prevention:</strong> Wait-Die (older waits, younger dies), Wound-Wait (older aborts younger), Conservative 2PL.<br>2. <strong>Detection:</strong> Build Wait-For Graph (Ti → Tj); if cycle exists, abort victim transaction.<br>3. <strong>Timeout:</strong> Abort any transaction waiting longer than a fixed time limit." },
+      { id: "qa-33", mark: "5M", tags: ["2026"], q: "What is File Organization in DBMS? Explain its types.", a: "Physical arrangement of records on disk blocks:<br>&bull; <strong>Heap (Pile):</strong> Inserted at end; very fast insert, slow linear scan.<br>&bull; <strong>Sequential (Ordered):</strong> Sorted by key; fast binary search &amp; range queries, slow insert.<br>&bull; <strong>Hashed:</strong> Hash function h(K) gives bucket address; 1 disk access for '=', poor for ranges.<br>&bull; <strong>ISAM / Clustered:</strong> Sorted file + index, or related tables stored together for fast joins." },
+      { id: "qa-34", mark: "5M", tags: ["m1"], q: "Explain CAP Theorem and discuss CA, CP, and AP combinations with examples.", a: "Eric Brewer's theorem: A distributed DB can guarantee at most <strong>2 of 3</strong>: Consistency (latest data), Availability (always responds), Partition Tolerance (works when network splits).<br>&bull; <strong>CA:</strong> Consistent + Available, single node (MySQL, Oracle).<br>&bull; <strong>CP:</strong> Consistent + Partition tolerant; rejects some requests during split (MongoDB, Redis, HBase).<br>&bull; <strong>AP:</strong> Available + Partition tolerant; eventual consistency (Cassandra, DynamoDB)." },
+      { id: "qa-35", mark: "5M", tags: ["m2"], q: "Compare SQL and NoSQL Databases in detail.", a: "<strong>Model:</strong> Tables vs Key-Value/Document/Column/Graph. <strong>Schema:</strong> Fixed vs Dynamic. <strong>Scaling:</strong> Vertical vs Horizontal (sharding). <strong>Transactions:</strong> ACID vs BASE (eventual consistency). <strong>Data:</strong> Structured vs Structured/Semi/Unstructured. <strong>Use:</strong> Banking/ERP (Oracle, MySQL) vs Big Data/Social Media/IoT (MongoDB, Cassandra, Neo4j)." },
+      { id: "qa-36", mark: "5M", tags: ["m3"], q: "Explain Big Data features (5 Vs) and Technologies used.", a: "<strong>5 Vs:</strong> Volume (terabytes/petabytes), Velocity (real-time streams), Variety (tables, JSON, video, logs), Veracity (data quality/noise), Value (useful insights like fraud detection).<br><strong>Technologies:</strong> Hadoop HDFS (distributed storage), MapReduce (batch processing), YARN (cluster manager), Apache Spark (fast in-memory &amp; streaming), Hive/Pig (SQL/script analytics), Kafka/Sqoop (ingestion), HBase/Cassandra/MongoDB, AWS S3/BigQuery." },
+      { id: "qa-37", mark: "5M", tags: ["2026"], q: "Explain MongoDB Operators & CRUD Operations with examples.", a: "<strong>CRUD:</strong> <code>insertOne({...})</code>, <code>find({city:'Delhi'})</code>, <code>updateOne({sid:1}, {$set:{city:'Mumbai'}})</code>, <code>deleteOne({sid:1})</code>.<br><strong>Operators:</strong> Comparison (<code>$gt, $lt, $gte, $lte, $in, $ne</code>), Logical (<code>$and, $or</code>), Pattern (<code>$regex</code>), Update (<code>$set, $inc, $unset</code>)." },
+
+      // ==================== 8 MARKS (ALL SETS m1–m4 + 2026 + LAB) ====================
+      { id: "qa-38", mark: "8M", tags: ["m3", "2026"], q: "(a) Actors on the Scene: DBA & 4 Categories of End Users. (b) File-Based vs DBMS / Advantages & Disadvantages.", a: "<strong>(a) Actors on the Scene:</strong> DBA (schema, security, backup, performance), Database Designers, System Analysts/Programmers, and <strong>4 End Users:</strong> <em>Naive/Parametric</em> (ATM/bank teller using fixed forms), <em>Casual</em> (managers running occasional reports), <em>Sophisticated</em> (analysts/engineers writing SQL), <em>Standalone</em> (personal DB like MS Access).<br><strong>(b) DBMS Pros/Cons:</strong> Controls redundancy, consistency, security, data independence, ACID &amp; recovery vs high cost, complexity, single point of failure." },
+      { id: "qa-39", mark: "8M", tags: ["m2", "m4"], q: "(a) Conceptual, Representational & Physical Data Models. (b) Compare Hierarchical, Network, Relational & OO Models (+ OO Pros/Cons).", a: "<strong>(a) 3 Levels:</strong> Conceptual (ER model, human view) &rarr; Representational (Relational/Network/Hierarchical tables/records) &rarr; Physical (disk blocks, B+ trees, hash files).<br><strong>(b) 4-Model Comparison:</strong> Hierarchical (Tree, 1:N, IBM IMS — rigid), Network (Graph, M:N, IDMS — complex pointers), Relational (2D Tables, PK/FK, Oracle/MySQL — SQL &amp; data independence), OO (Objects/Classes/OID, db4o — handles multimedia/CAD &amp; inheritance, no impedance mismatch, but complex &amp; lacks universal SQL standard)." },
+      { id: "qa-40", mark: "8M", tags: ["m1", "m3"], q: "(a) Importance of Data Models & Relational Notations. (b) Key Constraints + Schema, Instance, Degree & Cardinality.", a: "<strong>Importance:</strong> Blueprint for structure, communication tool (ER), data abstraction, defines constraints &amp; operations, cuts design errors.<br><strong>Notations on STUDENT(Roll, Name, Dept, Marks) with 3 rows:</strong> <em>Schema</em> = structure (rarely changes), <em>Instance</em> = current 3 rows (changes constantly), <em>Domain</em> = allowed values (Marks 0–100), <em>Degree</em> = 4 columns, <em>Cardinality</em> = 3 rows.<br><strong>Keys:</strong> Primary + Alternate = Candidate ⊆ Super; plus Composite, Unique, and Surrogate keys." },
+      { id: "qa-41", mark: "8M", tags: ["m1", "m3"], q: "(a) Draw & Explain University ER Diagram. (b) Strong vs Weak Entity & 1:1, 1:N, M:N Relationships.", a: "<strong>(a) University ER:</strong> Entities: STUDENT(<u>USN</u>, Sname), DEPT(<u>DNo</u>, DName), FACULTY(<u>FID</u>, FName), COURSE(<u>CCode</u>, Title). Relationships: BELONGS_TO (N:1), WORKS_FOR (N:1), OFFERS (1:N), TEACHES (1:N), ENROLLS (M:N with Grade &rarr; separate table).<br><strong>(b) Strong vs Weak:</strong> Strong has PK (single rectangle, independent); Weak has partial key (double rectangle, double diamond, total participation, e.g., DEPENDENT). <strong>Cardinalities:</strong> 1:1 (Person–Passport), 1:N (Dept–Emp, FK on N side), M:N (Student–Course, new table)." },
+      { id: "qa-42", mark: "8M", tags: ["m2", "m4"], q: "(a) ER Relationships: Degree, Cardinality, Participation & Recursive. (b) Generalization, Specialization & Aggregation.", a: "<strong>(a) Relationships:</strong> <em>Degree</em> = Unary/Recursive (Emp supervises Emp), Binary (Emp works in Dept), Ternary (Supplier–Part–Project). <em>Cardinality</em> = 1:1, 1:N, M:N. <em>Participation</em> = Total (double line, every entity participates) vs Partial (single line).<br><strong>(b) EER:</strong> <em>Specialization</em> = Top-down split (EMPLOYEE &rarr; TEACHER, CLERK via ISA). <em>Generalization</em> = Bottom-up merge (CAR + BUS &rarr; VEHICLE). <em>Aggregation</em> = Treat relationship (Emp–Works_On–Project) as a single entity so MANAGER can MONITOR it." },
+      { id: "qa-43", mark: "8M", tags: ["m1", "m2", "m3", "2026"], q: "(a) Relational Algebra Set Ops, SELECT/PROJECT & Step-by-Step JOIN. (b) Worked DIVISION (÷) Example.", a: "<strong>(a) Step-by-Step JOIN (EMP ⋈ DEPT):</strong> (1) Cartesian Product (5×3 = 15 rows) &rarr; (2) Selection <code>E.Dno = D.Dno</code> (4 matching rows; Mohan with NULL &amp; Finance dropped) &rarr; (3) Project <code>ENAME, DNAME</code>.<br><strong>(b) Division (ENROLLED ÷ REQUIRED):</strong> ENROLLED = {(Amit,DBMS),(Amit,AI),(Bhavya,DBMS),(Bhavya,AI),(Chetan,DBMS)}; REQUIRED = {DBMS, AI}. Result = <strong>{Amit, Bhavya}</strong> (Chetan lacks AI). Formula: <code>πA(R) − πA((πA(R) × S) − R)</code>; SQL uses double <code>NOT EXISTS</code>." },
+      { id: "qa-44", mark: "8M", tags: ["m4"], q: "(a) Tuple Relational Calculus (TRC) & (b) Domain Relational Calculus (DRC) — Syntax, Examples, Pros & Cons.", a: "<strong>(a) TRC (Row variables — basis of SQL):</strong> <code>{ t | P(t) }</code>. Example: <code>{ t.ENAME | EMPLOYEE(t) ∧ t.SALARY &gt; 40000 }</code>. Pros: Intuitive, non-procedural. Cons: Unsafe queries give infinite results; complex quantifiers.<br><strong>(b) DRC (Column variables — basis of QBE):</strong> <code>{ &lt;x1..xn&gt; | P(x1..xn) }</code>. Example: <code>{ &lt;n,s&gt; | ∃e,d (&lt;e,n,s,d&gt; ∈ EMPLOYEE ∧ s &gt; 40000) }</code>. Pros: Fine-grained column control. Cons: Verbose (variable needed for every column)." },
+      { id: "qa-45", mark: "8M", tags: ["m1", "m2", "m3", "2026"], q: "(a) SQL Constraints, LIKE/BETWEEN/DISTINCT. (b) Aggregate Functions, GROUP BY, HAVING & ORDER BY.", a: "<strong>(a) Constraints:</strong> NOT NULL, DEFAULT, UNIQUE, CHECK, PRIMARY KEY, FOREIGN KEY. <strong>Clauses:</strong> <code>LIKE '_a%'</code> (2nd letter a), <code>BETWEEN 30000 AND 45000</code> (inclusive), <code>DISTINCT</code> (removes duplicates).<br><strong>(b) Aggregates &amp; Grouping:</strong> COUNT, SUM, AVG, MAX, MIN (ignore NULL except COUNT(*)). Execution order: <code>FROM &rarr; WHERE &rarr; GROUP BY &rarr; HAVING &rarr; SELECT &rarr; ORDER BY</code>. Example: <code>SELECT Dno, AVG(Salary) FROM EMP GROUP BY Dno HAVING AVG(Salary) &gt; 30000 ORDER BY AVG(Salary) DESC;</code>" },
+      { id: "qa-46", mark: "8M", tags: ["m4"], q: "(a) SQL Single-Row Functions (Char, Number, Date, Conversion). (b) DCL Statements (GRANT & REVOKE).", a: "<strong>(a) Functions (Oracle DUAL):</strong><br>&bull; <em>Char:</em> UPPER, LOWER, INITCAP, LENGTH, SUBSTR('DATABASE',1,4)='DATA', INSTR, CONCAT, REPLACE.<br>&bull; <em>Number:</em> ABS(-5)=5, ROUND(45.678,2)=45.68, TRUNC, MOD(10,3)=1, POWER(2,3)=8, SQRT, CEIL/FLOOR.<br>&bull; <em>Date:</em> SYSDATE, ADD_MONTHS, MONTHS_BETWEEN, LAST_DAY, NEXT_DAY.<br>&bull; <em>Conversion:</em> TO_CHAR(SYSDATE,'DD-MM-YYYY'), TO_DATE, TO_NUMBER.<br><strong>(b) DCL:</strong> <code>GRANT SELECT, INSERT ON STUDENT TO user1 [WITH GRANT OPTION];</code> and <code>REVOKE INSERT ON STUDENT FROM user1;</code>" },
+      { id: "qa-47", mark: "8M", tags: ["2026"], q: "Explain the Process of Normalization (1NF, 2NF, 3NF, BCNF).", a: "Removes redundancy and Insert/Update/Delete anomalies:<br>1. <strong>1NF:</strong> Atomic (single) values in every cell; no repeating groups.<br>2. <strong>2NF:</strong> 1NF + no <em>partial dependency</em> (non-key attribute depending on only part of a composite PK).<br>3. <strong>3NF:</strong> 2NF + no <em>transitive dependency</em> (non-key &rarr; non-key).<br>4. <strong>BCNF:</strong> For every non-trivial functional dependency X &rarr; Y, X must be a super key." },
+      { id: "qa-48", mark: "8M", tags: ["m1", "m3", "2026"], q: "(a) 2PL & Strict 2PL. (b) Deadlock Detection (Wait-For Graph) vs Prevention (Wait-Die/Wound-Wait) vs Timeout.", a: "<strong>(a) 2PL:</strong> Growing phase (acquire S/X locks) &rarr; Lock Point &rarr; Shrinking phase (release only). Guarantees conflict serializability. Strict 2PL keeps X-locks until commit/abort (no dirty reads/cascading rollback).<br><strong>(b) Deadlock Handling:</strong><br>&bull; <em>Detection:</em> Wait-For Graph (Ti → Tj); cycle = deadlock &rarr; abort youngest victim.<br>&bull; <em>Prevention:</em> Wait-Die (older waits, younger dies), Wound-Wait (older wounds/aborts younger, younger waits).<br>&bull; <em>Timeout:</em> Abort tx waiting past time limit (low overhead, may cause false aborts)." },
+      { id: "qa-49", mark: "8M", tags: ["m2", "m4", "2026"], q: "(a) Serializable vs Non-Serializable Schedules. (b) Recoverable vs Unrecoverable Schedules.", a: "<strong>(a) Serializability:</strong> Interleaved schedule giving same result as a serial schedule. Test via <em>Precedence Graph</em> (edge Ti → Tj on conflicting ops on same item with ≥1 write): <strong>No cycle = Conflict Serializable</strong>. Cycle (e.g. R1(A), R2(A), W1(A), W2(A)) = Non-serializable (lost update).<br><strong>(b) Recoverability:</strong> If T2 reads T1's write, T1 must commit BEFORE T2 commits. If T2 commits first and T1 aborts later, T2 cannot be undone (Unrecoverable)." },
+      { id: "qa-50", mark: "8M", tags: ["m1", "m2", "2026"], q: "(a) File Organization & Hashed Files. (b) Multi-Level Indexing Numerical Example & Index Selection Guidelines.", a: "<strong>(a) Hashed File:</strong> <code>h(K) = K mod 4</code> maps keys directly to buckets (1 access for '='; collisions solved via chaining/linear probing; poor for BETWEEN).<br><strong>(b) Multi-Level Indexing Math (m1):</strong> r=30,000 records, B=1024B, R=100B, key=9B, ptr=6B &rarr; bfr=⌊1024/100⌋=10 &rarr; 3000 data blocks. L1 index: entry=15B, bfi=⌊1024/15⌋=68 &rarr; ⌈3000/68⌉=45 blocks. L2 index: ⌈45/68⌉=1 block. Search = <strong>3 disk reads</strong> (vs 12 binary search, 7 single-level)!<br><strong>Index Guidelines (m2):</strong> Create on frequent WHERE/JOIN/ORDER BY high-selectivity cols in large read-heavy tables. Avoid on small tables, low-selectivity cols (Gender), or heavy-insert log tables." },
+      { id: "qa-51", mark: "8M", tags: ["m4"], q: "(a) Write-Ahead Logging (WAL) Rule with example. (b) Checkpointing in DBMS Recovery.", a: "<strong>(a) WAL Rule:</strong> (1) Write log record <code>&lt;T1, A, 100, 150&gt;</code> to disk BEFORE writing dirty data page (guarantees UNDO/Atomicity). (2) Write <code>&lt;T1, commit&gt;</code> to disk BEFORE confirming commit (guarantees REDO/Durability).<br><strong>(b) Checkpointing:</strong> Flush all memory logs &amp; dirty buffers to disk and write <code>&lt;checkpoint, active_list&gt;</code>.<br><strong>Crash Recovery:</strong> Committed before checkpoint = <strong>Nothing</strong>; Committed after checkpoint = <strong>REDO</strong>; Uncommitted at crash = <strong>UNDO</strong>." },
+      { id: "qa-52", mark: "8M", tags: ["m1", "m2", "m3", "m4", "2026"], q: "(a) CAP Theorem & ACID vs BASE. (b) Compare 4 NoSQL Models & MongoDB CRUD Commands.", a: "<strong>(a) CAP &amp; BASE:</strong> Pick 2 of C, A, P (CA: MySQL; CP: MongoDB/Redis; AP: Cassandra/DynamoDB). BASE = Basically Available, Soft state, Eventual consistency (optimistic, scales horizontally) vs ACID (strong consistency, RDBMS).<br><strong>(b) 4 NoSQL Types:</strong> Key-Value (Redis), Document (MongoDB), Column-Family (Cassandra/HBase), Graph (Neo4j/Cypher).<br><strong>MongoDB CRUD:</strong> <code>insertOne</code>/<code>insertMany</code>, <code>find({marks:{$gt:70}},{name:1,_id:0})</code>, <code>updateOne({...},{$set:{...}})</code>, <code>deleteOne</code>/<code>deleteMany</code>." },
+      { id: "qa-53", mark: "8M", tags: ["m1", "m3"], q: "Lab ER Diagrams & Reduction to Tables: Registrar Office & Hospital Management System.", a: "<strong>1. Registrar Office Tables:</strong> <code>student(<u>student_id</u>, name, program)</code>, <code>course(<u>courseno</u>, title, syllabus, credits)</code>, <code>course_offering(<u>courseno, secno, year, semester</u>, time, room)</code> [weak entity], <code>instructor(<u>instructor_id</u>, name, dept, title)</code>, <code>enrols(<u>student_id, courseno, secno, semester, year</u>, grade)</code>, <code>teaches(...)</code>, <code>requires(<u>maincourse, prerequisite</u>)</code>.<br><strong>2. Hospital Tables:</strong> <code>patients(<u>patient_id</u>, name, insurance, date_admitted, date_out)</code>, <code>doctors(<u>doctor_id</u>, name, specialization)</code>, <code>test(<u>testid</u>, testname, date, time, result)</code>, <code>doctor_patient(<u>patient_id, doctor_id</u>)</code>, <code>test_log(<u>testid</u>, patient_id)</code>, <code>performed_by(<u>testid, doctor_id</u>)</code>." }
+    ];
+
+    const FLASHCARDS = [
+      { cat: "Core", q: "What is the difference between Schema and Instance?", a: "Schema = the structure/design of the database (rarely changes). Instance = the actual data stored at a specific moment (changes with every insert/update/delete).", tip: "Schema is the empty form; Instance is the filled form." },
+      { cat: "Core", q: "Degree vs Cardinality of a relation?", a: "Degree = number of columns (attributes). Cardinality = number of rows (tuples).", tip: "D for Degree = Down the Columns? Think: C-ardinality = C-ount of rows." },
+      { cat: "Core", q: "Strong Entity vs Weak Entity symbols in ER diagram?", a: "Strong = Single Rectangle + Single Diamond + Solid underlined PK. Weak = Double Rectangle + Double Diamond + Dashed underlined Partial Key + Double line (total participation).", tip: "Example: EMPLOYEE (strong) and DEPENDENT (weak)." },
+      { cat: "Core", q: "Candidate Key vs Alternate Key vs Surrogate Key?", a: "Candidate = minimal super key. Alternate = candidate key NOT chosen as primary key. Surrogate = artificial system auto-increment ID (1, 2, 3).", tip: "Primary + Alternate = Candidate Keys." },
+      { cat: "Core", q: "Generalization vs Specialization?", a: "Generalization = Bottom-up (Car + Truck → Vehicle). Specialization = Top-down (Account → Savings, Current).", tip: "G-eneralize = Group up; S-pecialize = Split down." },
+      { cat: "SQL", q: "DELETE vs TRUNCATE vs DROP?", a: "DELETE (DML): removes selected rows, uses WHERE, can ROLLBACK. TRUNCATE (DDL): empties all rows fast, no WHERE, no ROLLBACK, keeps structure. DROP (DDL): removes structure + data.", tip: "DELETE = throw some papers, TRUNCATE = empty folder, DROP = throw folder." },
+      { cat: "SQL", q: "WHERE vs HAVING in SQL?", a: "WHERE filters individual rows BEFORE grouping (cannot use aggregates). HAVING filters groups AFTER GROUP BY (can use COUNT, AVG, SUM).", tip: "Execution order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY." },
+      { cat: "SQL", q: "What does LIKE '_R%' match?", a: "Any string whose 2nd character is 'R', followed by zero or more characters. ('_' = exactly 1 char, '%' = any number of chars).", tip: "Oracle LIKE is case-sensitive; use UPPER(col) LIKE '_R%'." },
+      { cat: "SQL", q: "What is the Division (÷) operation in Relational Algebra used for?", a: "Queries asking for 'ALL' or 'EVERY' — e.g., Students who enrolled in ALL required courses (ENROLLED ÷ REQUIRED).", tip: "In SQL, simulate with double NOT EXISTS or MINUS." },
+      { cat: "SQL", q: "What is Union Compatibility?", a: "Two relations must have the SAME number of columns (degree) and compatible data types (domains) in matching positions.", tip: "Required for UNION, INTERSECT, and MINUS/DIFFERENCE." },
+      { cat: "Tx", q: "What are the 4 ACID properties?", a: "Atomicity (all or nothing), Consistency (valid state), Isolation (no interference), Durability (permanent after commit).", tip: "Always give the ₹1000 Bank Transfer A → B example!" },
+      { cat: "Tx", q: "What is a Dirty Read vs Lost Update?", a: "Dirty Read: T2 reads uncommitted data from T1, then T1 rolls back. Lost Update: T1 and T2 read same value and both write; T2 overwrites T1's change.", tip: "Strict 2PL prevents dirty reads." },
+      { cat: "Tx", q: "Difference between Basic 2PL and Strict 2PL?", a: "Basic 2PL releases locks in shrinking phase before commit (cascading rollback possible). Strict 2PL holds ALL Exclusive (X) locks until COMMIT or ABORT.", tip: "Strict 2PL = no dirty read, recoverable, cascadeless." },
+      { cat: "Tx", q: "How does a Wait-For Graph detect Deadlock?", a: "Nodes = transactions; edge Ti → Tj means Ti waits for a lock held by Tj. A CYCLE in the graph means Deadlock! Abort a victim transaction to break it.", tip: "Prevention alternatives: Wait-Die & Wound-Wait." },
+      { cat: "Tx", q: "In Checkpoint recovery, which transactions get REDO vs UNDO?", a: "Committed BEFORE checkpoint = Nothing. Committed AFTER checkpoint before crash = REDO. Uncommitted at crash = UNDO.", tip: "WAL rule: write log to disk BEFORE writing data page." },
+      { cat: "NoSQL", q: "Explain CAP Theorem (CA, CP, AP).", a: "Distributed DB gets at most 2 of Consistency, Availability, Partition Tolerance. CA = MySQL (single server), CP = MongoDB/Redis, AP = Cassandra/DynamoDB.", tip: "Network partitions happen, so real distributed DBs pick CP or AP." },
+      { cat: "NoSQL", q: "What does BASE stand for in NoSQL?", a: "Basically Available, Soft state, Eventual consistency.", tip: "Used in social media / e-commerce catalogues where speed & uptime beat instant sync." },
+      { cat: "NoSQL", q: "Map SQL terms to MongoDB terms.", a: "Table → Collection, Row → Document (BSON), Column → Field, Primary Key → _id, JOIN → $lookup.", tip: "MongoDB stores documents in Binary JSON (BSON)." }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: "Which SQL command removes all rows quickly, cannot use WHERE, keeps the table structure, and cannot be rolled back?",
+        options: ["DELETE", "TRUNCATE", "DROP", "ALTER"],
+        ans: 1,
+        exp: "TRUNCATE is a DDL command: it removes all rows instantly, keeps the table structure, has no WHERE clause, and auto-commits."
+      },
+      {
+        q: "Why can you NOT use AVG(price) inside a WHERE clause?",
+        options: ["AVG() only works in PL/SQL", "WHERE filters rows before GROUP BY aggregation", "WHERE only works on primary keys", "SQL forbids numbers in WHERE"],
+        ans: 1,
+        exp: "Logical execution order is FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY. Use HAVING to filter on aggregates."
+      },
+      {
+        q: "In an ER diagram, how is a Weak Entity represented?",
+        options: ["Single Rectangle & Single Diamond", "Dashed Oval & Single Line", "Double Rectangle & Double Diamond", "Triple Line & Hexagon"],
+        ans: 2,
+        exp: "A Weak Entity (e.g., DEPENDENT) lacks its own PK and is drawn with a Double Rectangle connected via a Double Diamond (Identifying Relationship) and Double Line (Total Participation)."
+      },
+      {
+        q: "Which Relational Algebra operation solves 'Find students who enrolled in ALL required courses'?",
+        options: ["Cartesian Product (×)", "Natural Join (⋈)", "Division (÷)", "Projection (π)"],
+        ans: 2,
+        exp: "Division (R ÷ S) is specifically designed for 'for all' / 'every' queries."
+      },
+      {
+        q: "A table is in 3NF if it is in 2NF and has NO:",
+        options: ["Atomic values", "Primary key", "Transitive dependency", "Foreign key"],
+        ans: 2,
+        exp: "1NF = atomic values; 2NF = no partial dependency; 3NF = no transitive dependency (non-key depending on another non-key)."
+      },
+      {
+        q: "T2 reads a value written by T1 before T1 commits, and then T1 rolls back. What anomaly is this?",
+        options: ["Lost Update", "Dirty Read", "Phantom Read", "Unrepeatable Read"],
+        ans: 1,
+        exp: "Reading uncommitted data that is later rolled back is a Dirty Read (Write–Read conflict)."
+      },
+      {
+        q: "What is the main advantage of Strict 2PL over Basic 2PL?",
+        options: ["Deadlocks are completely impossible", "Holds all X-locks until commit/abort, preventing dirty reads and cascading rollbacks", "No locks are needed for reads", "Transactions run without logging"],
+        ans: 1,
+        exp: "Strict 2PL keeps all Exclusive (X) locks until commit or abort, guaranteeing strict, recoverable, cascadeless schedules (deadlocks can still happen)."
+      },
+      {
+        q: "After a crash with Checkpointing, what happens to a transaction that committed AFTER the last checkpoint?",
+        options: ["UNDO", "REDO", "Nothing (already on disk)", "Delete from log"],
+        ans: 1,
+        exp: "Committed before checkpoint = Nothing; Committed after checkpoint = REDO; Uncommitted at crash = UNDO."
+      },
+      {
+        q: "According to the CAP Theorem, Cassandra and DynamoDB are classic examples of:",
+        options: ["CA systems", "CP systems", "AP systems", "ACID-only systems"],
+        ans: 2,
+        exp: "Cassandra and DynamoDB prioritize Availability + Partition Tolerance (AP) with eventual consistency (BASE)."
+      },
+      {
+        q: "In MongoDB, which command updates only the city field of supplier SID 1 without overwriting the rest of the document?",
+        options: ["db.supplier.updateOne({SID:1}, {city:'Mumbai'})", "db.supplier.updateOne({SID:1}, {$set:{city:'Mumbai'}})", "db.supplier.modify({SID:1}, {city:'Mumbai'})", "db.supplier.find({SID:1}, {$set:{city:'Mumbai'}})"],
+        ans: 1,
+        exp: "MongoDB requires an atomic update operator like $set inside updateOne() to modify specific fields."
+      }
+    ];
+
+    const SYNTAX_CARDS = [
+      {
+        cat: "SQL",
+        title: "DDL: Create, Alter, Rename, Truncate, Drop",
+        note: "Auto-committed (cannot be rolled back).",
+        code: `CREATE TABLE supplier (
+  sid NUMBER(6) PRIMARY KEY,
+  sname VARCHAR2(30) NOT NULL,
+  branch VARCHAR2(15) CHECK (branch IN ('local','global','regional')),
+  city VARCHAR2(20) DEFAULT 'Delhi'
+);
+ALTER TABLE supplier ADD state VARCHAR2(20);
+ALTER TABLE supplier MODIFY phone VARCHAR2(15);
+ALTER TABLE supplier RENAME COLUMN city TO address;
+ALTER TABLE supplier DROP COLUMN state;
+RENAME supplier TO sup;
+TRUNCATE TABLE supplies;   -- empties rows, keeps table
+DROP TABLE part;           -- removes table + data`
+      },
+      {
+        cat: "SQL",
+        title: "DML: Insert, Update, Delete & Pattern Matching",
+        note: "Temporary until COMMIT; can be undone with ROLLBACK.",
+        code: `INSERT INTO supplier VALUES (204001, 'Kulkarni', 'local', 'Delhi');
+UPDATE supplier SET city = 'Goa' WHERE sname = 'Vandana';
+DELETE FROM supplier WHERE sid = 204001;
+
+-- Wildcards: % (any length), _ (exactly 1 char)
+SELECT DISTINCT city FROM supplier;
+SELECT sname FROM supplier WHERE UPPER(sname) LIKE '_R%';
+SELECT pname FROM part WHERE price BETWEEN 200 AND 600;
+SELECT * FROM employee WHERE dno IS NULL;`
+      },
+      {
+        cat: "SQL",
+        title: "Aggregates, GROUP BY, HAVING & ORDER BY",
+        note: "Aggregates ignore NULL (except COUNT(*)).",
+        code: `SELECT COUNT(*), SUM(price), AVG(price), MIN(price), MAX(price)
+FROM part;
+
+SELECT branch, COUNT(*) AS total_sup
+FROM supplier
+GROUP BY branch
+HAVING COUNT(*) > 2
+ORDER BY total_sup DESC;`
+      },
+      {
+        cat: "SQL",
+        title: "JOINs & Set Operators",
+        note: "Set operators need Union Compatibility; ORDER BY goes only at the end.",
+        code: `-- Inner / Left Outer / Self Join
+SELECT s.sname, sp.pid, sp.qty
+FROM supplier s
+LEFT OUTER JOIN supplies sp ON s.sid = sp.sid;
+
+SELECT e.ename AS Employee, m.ename AS Manager
+FROM employee e JOIN employee m ON e.mgr_id = m.emp_id;
+
+-- Set Operators (Oracle uses MINUS; MySQL/Postgres use EXCEPT)
+SELECT sid FROM supplier WHERE branch = 'local'
+INTERSECT
+SELECT sid FROM supplier WHERE city = 'Delhi';`
+      },
+      {
+        cat: "Oracle",
+        title: "TCL (Transactions) & DCL (Permissions)",
+        note: "SAVEPOINT acts like a game checkpoint.",
+        code: `-- TCL
+SAVEPOINT sp1;
+DELETE FROM supplier WHERE sid = 204005;
+ROLLBACK TO sp1;   -- undoes only changes after sp1
+COMMIT;            -- saves permanently
+
+-- DCL
+GRANT SELECT, INSERT ON student TO user1;
+REVOKE INSERT ON student FROM user1;`
+      },
+      {
+        cat: "Oracle",
+        title: "PL/SQL Block, Hierarchical & Analytical Queries",
+        note: "Assignment is := ; turn output on with SET SERVEROUTPUT ON.",
+        code: `SET SERVEROUTPUT ON;
+DECLARE
+  r NUMBER := 7;
+  pi CONSTANT NUMBER := 3.14159;
+  area NUMBER;
+BEGIN
+  area := pi * r * r;
+  DBMS_OUTPUT.PUT_LINE('Area = ' || area);
+END;
+/
+
+-- Hierarchical tree & 5th highest salary
+SELECT emp_id, ename, LEVEL FROM employee
+START WITH manager_id IS NULL
+CONNECT BY PRIOR emp_id = manager_id;
+
+SELECT * FROM (
+  SELECT ename, salary, DENSE_RANK() OVER (ORDER BY salary DESC) rnk
+  FROM employee
+) WHERE rnk = 5;`
+      },
+      {
+        cat: "MongoDB",
+        title: "MongoDB CRUD Operations",
+        note: "Collection = Table, Document = BSON JSON row, _id = Primary Key.",
+        code: `use dbmslab;
+
+// Create
+db.supplier.insertOne({ sid: 1, sname: "Rakesh", city: "Delhi" });
+db.students.insertMany([
+  { name: "Ravi", dept: "CS", marks: 78 },
+  { name: "Sita", dept: "EC", marks: 85 }
+]);
+
+// Read + Projection (1 = show, 0 = hide)
+db.supplier.find({ city: "Delhi" }, { sname: 1, city: 1, _id: 0 });
+db.supplier.find().sort({ city: 1 }).limit(2);
+
+// Update & Delete
+db.supplier.updateOne({ sid: 1 }, { $set: { city: "Mumbai" } });
+db.part.deleteMany({ price: { $gt: 5000 } });`
+      },
+      {
+        cat: "MongoDB",
+        title: "MongoDB Operators & Aggregation Pipeline",
+        note: "$match filters like WHERE; $group aggregates like GROUP BY.",
+        code: `// Comparison & Logical Operators
+db.students.find({ age: { $gt: 25 } });
+db.part.find({ $or: [ { color: "red" }, { color: "green" } ] });
+db.students.find({ name: { $regex: /an/ } });
+
+// Aggregation: Count suppliers per city
+db.supplier.aggregate([
+  { $group: { _id: "$city", count: { $sum: 1 } } }
+]);
+
+// Max price of all parts
+db.part.aggregate([
+  { $group: { _id: null, maxPrice: { $max: "$price" } } }
+]);`
+      }
+    ];
+
+    const LAST_NIGHT_ROWS = [
+      ["ACID", "Atomicity (all/nothing), Consistency (valid state), Isolation (independent), Durability (permanent after commit)"],
+      ["Keys", "Super ⊃ Candidate ⊃ Primary; Alternate = Candidate − Primary; Composite = 2+ cols; Surrogate = auto ID"],
+      ["Relational Algebra", "σ select (rows), π project (cols), ∪ ∩ − × set ops, ⋈ join, ÷ division ('for all')"],
+      ["Union Compatible", "Same number of columns (degree) + same/compatible data types (domains)"],
+      ["Joins", "Inner (matches only) · Left / Right / Full Outer (keeps unmatched with NULL) · Self · Natural"],
+      ["SQL Groups", "DDL: CREATE ALTER DROP TRUNCATE · DML: INSERT UPDATE DELETE · DQL: SELECT · DCL: GRANT REVOKE · TCL: COMMIT ROLLBACK SAVEPOINT"],
+      ["Clause Order", "FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY"],
+      ["Aggregates", "COUNT, SUM, AVG, MAX, MIN (all ignore NULL except COUNT(*))"],
+      ["Normalization", "1NF (atomic) → 2NF (no partial dep.) → 3NF (no transitive dep.) → BCNF (determinant is super key)"],
+      ["Anomalies", "Dirty read (W-R) · Unrepeatable read (R-W) · Lost update (W-W) · Phantom read (new rows)"],
+      ["2PL & Strict 2PL", "Growing (get locks) → Lock Point → Shrinking (release). Strict 2PL holds X-locks until commit/abort"],
+      ["Deadlock", "Cycle in Wait-For Graph; handle via Prevention (Wait-Die, Wound-Wait), Detection (abort victim), or Timeout"],
+      ["Recovery (WAL)", "Write log BEFORE data page. Checkpoint: before = Nothing, committed after = REDO, uncommitted = UNDO"],
+      ["CAP & BASE", "C, A, P: pick 2 (CA: MySQL, CP: MongoDB/Redis, AP: Cassandra) · BASE = Basically Available, Soft state, Eventual consistency"],
+      ["Big Data & NoSQL", "3Vs: Volume, Velocity, Variety (Hadoop, Spark, Hive, Kafka) · NoSQL: Key-Value, Document, Column-Family, Graph"]
+    ];
+
+    const VIVA_QUESTIONS = [
+      { cat: "ER & Keys", q: "Why does an M:N relationship like ENROLLS need a separate table?", a: "One column cannot store multiple values (violates 1NF). A junction table ENROLL(student_id, course_id, grade) stores one row per enrollment with a composite primary key.", tip: "Always say: '1:N puts FK on the N side; M:N creates a new table.'" },
+      { cat: "ER & Keys", q: "Can a table have two primary keys? Can a Foreign Key be NULL?", a: "No — only ONE primary key per table (though it can be composite). Yes — a Foreign Key can be NULL unless declared NOT NULL (means unlinked row).", tip: "PRIMARY KEY = UNIQUE + NOT NULL. UNIQUE alone allows NULL." },
+      { cat: "SQL & ORA", q: "What do ORA-00001, ORA-02291, ORA-02292, and ORA-02290 mean?", a: "ORA-00001 = duplicate PK/Unique. ORA-02291 = parent key not found (FK insert). ORA-02292 = child record found (parent delete). ORA-02290 = CHECK constraint violated.", tip: "Naming constraints (CONSTRAINT pk_sup...) makes errors easy to read!" },
+      { cat: "SQL & ORA", q: "Why does '= NULL' fail in SQL? What is wrong with NOT IN?", a: "NULL means unknown, so NULL = NULL is unknown (false); always use IS NULL / IS NOT NULL. If a NOT IN list contains even one NULL, it returns ZERO rows — use NOT EXISTS.", tip: "Favorite trick question by external viva examiners!" },
+      { cat: "SQL & ORA", q: "What happens if you delete a parent row with ON DELETE CASCADE?", a: "All related child rows referencing that parent key are automatically deleted. With ON DELETE SET NULL, child FKs become NULL.", tip: "Without either option, Oracle blocks deletion with ORA-02292." },
+      { cat: "SQL & ORA", q: "Difference between RANK(), DENSE_RANK(), and ROW_NUMBER()?", a: "For salaries 90, 80, 80, 70: RANK gives 1,2,2,4 (gap). DENSE_RANK gives 1,2,2,3 (no gap — best for Nth highest salary). ROW_NUMBER gives 1,2,3,4.", tip: "Use DENSE_RANK() = 5 for 5th highest distinct salary." },
+      { cat: "PL/SQL", q: "What is the difference between SQL and PL/SQL?", a: "SQL is non-procedural (runs one query at a time). PL/SQL is Oracle's procedural extension adding variables, IF, loops, cursors, and EXCEPTION handling in one block.", tip: "Remember: := assigns values, = compares values, / executes the block." },
+      { cat: "PL/SQL", q: "Procedure vs Function vs Trigger vs Cursor?", a: "Procedure performs an action (optional return). Function MUST return a value. Trigger fires automatically on INSERT/UPDATE/DELETE. Cursor is a pointer processing query rows one by one.", tip: "Keep each definition to 1 crisp line in viva." },
+      { cat: "PL/SQL", q: "What do START WITH, CONNECT BY PRIOR, and NOCYCLE do?", a: "Used for hierarchical tree queries (Employee–Manager). START WITH picks root (manager_id IS NULL), CONNECT BY PRIOR links parent to child, NOCYCLE prevents infinite loops (ORA-01436).", tip: "Analogy: A hierarchy is a family tree; ORDER SIBLINGS BY sorts within the same parent." },
+      { cat: "MongoDB", q: "What format does MongoDB store documents in? What is _id?", a: "Documents are stored as BSON (Binary JSON) inside collections. Every document has a unique _id field (MongoDB auto-generates an ObjectId if omitted).", tip: "db.col.find() returns a cursor (all matches); findOne() returns only the first." },
+      { cat: "MongoDB", q: "Difference between find() and aggregate() in MongoDB?", a: "find() handles simple filtering and projection. aggregate() runs multi-stage pipelines ($match, $group, $sort) for grouping, counts, and max/min calculations.", tip: "$match = SQL WHERE; $group = SQL GROUP BY." },
+      { cat: "MongoDB", q: "When would you choose MongoDB over MySQL/Oracle?", a: "Choose MongoDB for flexible/changing schemas, huge unstructured data, and easy horizontal scaling (social media, catalogues, logs). Choose RDBMS for strict ACID & heavy joins (banking).", tip: "Short formula: Definition + 1 Example + 1 Line of Difference." }
+    ];
+
+    // ==================== STATE MANAGEMENT ====================
+    const STORAGE_KEY = "bca3_dbms_study_progress_v1";
+    let masteredSet = new Set();
+    let activeTab = "sprint";
+    let activeUnit = "all";
+    let activeMark = "all";
+    let hideAnswersMode = false;
+    let searchQuery = "";
+
+    // Flashcard state
+    let fcCategory = "all";
+    let fcDeck = [...FLASHCARDS];
+    let fcCurrent = 0;
+    let fcKnownSet = new Set();
+
+    // Quiz state
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    // Syntax & Viva filter state
+    let activeSyntaxCat = "all";
+    let activeVivaCat = "all";
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) masteredSet = new Set(parsed);
+        }
+      } catch (e) { /* sandbox safe */ }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredSet]));
+      } catch (e) { /* sandbox safe */ }
+    }
+
+    function getTotalTrackables() {
+      const sprintCount = SPRINT_PLAN.reduce((sum, d) => sum + d.tasks.length, 0);
+      return sprintCount + UNIT_NOTES.length;
+    }
+
+    function updateProgressUI() {
+      const total = getTotalTrackables();
+      const done = masteredSet.size;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progressText").textContent = `${pct}% (${done}/${total})`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function toggleMastered(id) {
+      if (masteredSet.has(id)) masteredSet.delete(id);
+      else masteredSet.add(id);
+      saveProgress();
+      updateProgressUI();
+      renderSprint();
+      renderUnitNotes();
+    }
+
+    // ==================== TOAST & CLIPBOARD ====================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      el.classList.remove("translate-y-20", "opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("translate-y-20", "opacity-0");
+      }, 2200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Copied snippet!")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Copied snippet!");
+      } catch (e) {
+        showToast("Select and copy manually");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderSprint() {
+      const grid = document.getElementById("sprintGrid");
+      const colorMap = {
+        indigo: { badge: "bg-indigo-100 text-indigo-700", border: "border-t-indigo-500" },
+        emerald: { badge: "bg-emerald-100 text-emerald-700", border: "border-t-emerald-500" },
+        violet: { badge: "bg-violet-100 text-violet-700", border: "border-t-violet-500" },
+        rose: { badge: "bg-rose-100 text-rose-700", border: "border-t-rose-500" }
+      };
+
+      grid.innerHTML = SPRINT_PLAN.map(dayObj => {
+        const doneCount = dayObj.tasks.filter(t => masteredSet.has(t.id)).length;
+        const c = colorMap[dayObj.color];
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 border-t-4 ${c.border} p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${c.badge}">${dayObj.day}</span>
+                <span class="text-xs font-semibold text-slate-500">${doneCount}/${dayObj.tasks.length} done</span>
+              </div>
+              <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-3">${dayObj.title}</h4>
+              <ul class="space-y-2.5">
+                ${dayObj.tasks.map(t => {
+                  const checked = masteredSet.has(t.id);
+                  return `
+                    <li>
+                      <label class="flex items-start gap-2.5 cursor-pointer group">
+                        <input type="checkbox" data-toggle-id="${t.id}" ${checked ? "checked" : ""}
+                          class="mt-0.5 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0" />
+                        <span class="text-xs sm:text-sm leading-snug ${checked ? "line-through text-slate-400" : "text-slate-700 group-hover:text-slate-900"}">${t.label}</span>
+                      </label>
+                    </li>`;
+                }).join("")}
+              </ul>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderUnitNotes() {
+      const container = document.getElementById("unitNotesContainer");
+      const q = searchQuery.toLowerCase();
+      const filtered = UNIT_NOTES.filter(n => {
+        const matchUnit = activeUnit === "all" || n.unit === activeUnit;
+        const text = (n.title + " " + n.summary + " " + n.bullets.join(" ") + (n.table ? JSON.stringify(n.table) : "")).toLowerCase();
+        const matchSearch = !q || text.includes(q);
+        return matchUnit && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No unit notes match "${escapeHtml(searchQuery)}". Try clearing the search or checking the Repeated Q&amp;A tab.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(n => {
+        const mastered = masteredSet.has(n.id);
+        return `
+          <article class="bg-white rounded-2xl border ${mastered ? "border-emerald-300 ring-1 ring-emerald-100" : "border-slate-200"} shadow-sm overflow-hidden">
+            <div class="p-5 sm:p-6 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">${n.unitLabel}</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 text-xs font-semibold">${n.weight}</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-slate-900">${n.title}</h3>
+                </div>
+                <button type="button" data-toggle-id="${n.id}"
+                  class="self-start sm:self-auto px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 border transition ${mastered ? "bg-emerald-50 border-emerald-300 text-emerald-700" : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"}">
+                  <i data-lucide="${mastered ? "check-circle-2" : "circle"}" class="w-4 h-4"></i>
+                  ${mastered ? "Mastered" : "Mark Mastered"}
+                </button>
+              </div>
+
+              <p class="text-sm text-slate-700 bg-slate-50 border-l-4 border-indigo-500 px-3.5 py-2.5 rounded-r-lg">${n.summary}</p>
+
+              <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                ${n.bullets.map(b => `<li class="leading-relaxed">${b}</li>`).join("")}
+              </ul>
+
+              ${n.table ? `
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                  <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                      <tr>${n.table.headers.map(h => `<th class="py-2 px-3 font-bold">${h}</th>`).join("")}</tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                      ${n.table.rows.map(r => `<tr>${r.map((cell, i) => `<td class="py-2 px-3 ${i === 0 ? "font-semibold text-slate-900" : "text-slate-700"}">${cell}</td>`).join("")}</tr>`).join("")}
+                    </tbody>
+                  </table>
+                </div>` : ""}
+
+              ${n.diagram ? `
+                <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Exam Diagram (Easy to Draw)</div>
+                  ${n.diagram}
+                </div>` : ""}
+            </div>
+          </article>`;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    function renderQA() {
+      const container = document.getElementById("qaListContainer");
+      const q = searchQuery.toLowerCase();
+      const filtered = QA_BANK.filter(item => {
+        const matchMark = activeMark === "all" || item.mark === activeMark || item.tags.includes(activeMark);
+        const matchSearch = !q || (item.q + " " + item.a).toLowerCase().includes(q);
+        return matchMark && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No questions match "${escapeHtml(searchQuery)}".</div>`;
+        return;
+      }
+
+      const badgeColor = {
+        "2M": "bg-emerald-50 text-emerald-700 border-emerald-200",
+        "5M": "bg-amber-50 text-amber-800 border-amber-200",
+        "8M": "bg-indigo-50 text-indigo-700 border-indigo-200"
+      };
+
+      container.innerHTML = filtered.map((item, idx) => `
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <button type="button" data-qa-toggle="${item.id}" class="w-full text-left px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50 transition">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${badgeColor[item.mark]}">${item.mark}</span>
+              ${item.tags.map(t => t === "2026" ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">2026 Paper</span>` : `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200 uppercase">${t}</span>`).join("")}
+              <span class="text-sm sm:text-base font-semibold text-slate-900">${idx + 1}. ${item.q}</span>
+            </div>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 transition-transform ${hideAnswersMode ? "" : "rotate-180"}"></i>
+          </button>
+          <div id="ans-${item.id}" class="${hideAnswersMode ? "hidden" : ""} px-4 sm:px-5 pb-4 pt-1 border-t border-slate-100 text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50/50">
+            ${item.a}
+          </div>
+        </div>`).join("");
+      lucide.createIcons();
+    }
+
+    function renderFlashcard() {
+      if (fcDeck.length === 0) return;
+      const card = fcDeck[fcCurrent];
+      document.getElementById("flashcardInner").classList.remove("flipped");
+      document.getElementById("fcCategory").textContent = card.cat;
+      document.getElementById("fcQuestion").textContent = card.q;
+      document.getElementById("fcAnswer").textContent = card.a;
+      document.getElementById("fcTip").textContent = card.tip ? "Tip: " + card.tip : "";
+      document.getElementById("fcIndex").textContent = String(fcCurrent + 1);
+      document.getElementById("fcTotal").textContent = String(fcDeck.length);
+      document.getElementById("fcKnown").textContent = String(fcKnownSet.size);
+    }
+
+    function renderQuiz() {
+      const card = document.getElementById("quizCard");
+      if (quizIdx >= QUIZ_QUESTIONS.length) {
+        const pct = Math.round((quizScore / QUIZ_QUESTIONS.length) * 100);
+        const msg = pct >= 80 ? "Exam Ready! You've nailed the core traps." : pct >= 50 ? "Good start! Review the missed explanations and retry." : "Quick revision needed — skim the Last-Night Sheet & try again!";
+        card.innerHTML = `
+          <div class="text-center py-6 space-y-4">
+            <div class="w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-700 mx-auto flex items-center justify-center">
+              <i data-lucide="trophy" class="w-8 h-8"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">Quiz Complete</div>
+              <h3 class="text-3xl font-extrabold text-slate-900 mt-1">${quizScore} / ${QUIZ_QUESTIONS.length} (${pct}%)</h3>
+              <p class="text-sm text-slate-600 mt-1">${msg}</p>
+            </div>
+            <button id="restartQuizBtn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">
+              Retake Quiz
+            </button>
+          </div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      const q = QUIZ_QUESTIONS[quizIdx];
+      card.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+          <span>Question ${quizIdx + 1} of ${QUIZ_QUESTIONS.length}</span>
+          <span class="text-indigo-700">Score: ${quizScore}</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+          <div class="h-full bg-indigo-600 transition-all" style="width:${((quizIdx) / QUIZ_QUESTIONS.length) * 100}%"></div>
+        </div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${q.q}</h3>
+        <div class="space-y-2.5" id="quizOptions">
+          ${q.options.map((opt, i) => `
+            <button type="button" data-qopt="${i}" class="w-full text-left px-4 py-3 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 hover:border-indigo-400 hover:bg-indigo-50/40 transition">
+              <span class="inline-block w-6 font-bold text-slate-400">${String.fromCharCode(65 + i)}.</span> ${escapeHtml(opt)}
+            </button>`).join("")}
+        </div>
+        <div id="quizFeedback" class="hidden rounded-xl p-3.5 text-xs sm:text-sm"></div>
+        <div class="flex justify-end">
+          <button id="quizNextBtn" type="button" class="hidden px-5 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">
+            ${quizIdx === QUIZ_QUESTIONS.length - 1 ? "See Score" : "Next Question"} &rarr;
+          </button>
+        </div>`;
+    }
+
+    function renderSyntax() {
+      const container = document.getElementById("syntaxContainer");
+      const q = searchQuery.toLowerCase();
+      const filtered = SYNTAX_CARDS.filter(s => {
+        const matchCat = activeSyntaxCat === "all" || s.cat === activeSyntaxCat;
+        const matchSearch = !q || (s.title + " " + s.note + " " + s.code).toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No syntax cards match "${escapeHtml(searchQuery)}".</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((s, idx) => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">${s.cat}</span>
+              <h3 class="text-sm font-bold text-slate-900">${s.title}</h3>
+            </div>
+            <button type="button" data-copy-idx="${SYNTAX_CARDS.indexOf(s)}"
+              class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-xs font-semibold flex items-center gap-1 transition shrink-0">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+            </button>
+          </div>
+          <pre class="p-4 bg-slate-950 text-slate-100 text-xs overflow-x-auto leading-relaxed flex-1"><code>${escapeHtml(s.code)}</code></pre>
+          <div class="px-4 py-2 bg-slate-50 text-xs text-slate-600 border-t border-slate-100">${s.note}</div>
+        </div>`).join("");
+      lucide.createIcons();
+    }
+
+    function renderLastNightAndViva() {
+      document.getElementById("lastNightBody").innerHTML = LAST_NIGHT_ROWS.map(([topic, text]) => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="py-2.5 px-4 font-bold text-indigo-900 align-top whitespace-nowrap">${topic}</td>
+          <td class="py-2.5 px-4 text-slate-700 leading-relaxed">${text}</td>
+        </tr>`).join("");
+
+      const container = document.getElementById("vivaContainer");
+      const q = searchQuery.toLowerCase();
+      const filtered = VIVA_QUESTIONS.filter(v => {
+        const matchCat = activeVivaCat === "all" || v.cat === activeVivaCat;
+        const matchSearch = !q || (v.q + " " + v.a + " " + v.tip).toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No viva questions match "${escapeHtml(searchQuery)}".</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(v => `
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-2 print-break">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-bold">${v.cat}</span>
+          </div>
+          <h4 class="text-sm font-bold text-slate-900">${v.q}</h4>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${v.a}</p>
+          <div class="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200/80 rounded-lg px-2.5 py-1.5">
+            <strong>Viva Tip:</strong> ${v.tip}
+          </div>
+        </div>`).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ==================== TAB & EVENT WIRING ====================
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById("tab-" + tabName).classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function applySearch(val) {
+      searchQuery = val.trim();
+      const clearBtn = document.getElementById("clearSearchBtn");
+      const banner = document.getElementById("searchBanner");
+      clearBtn.classList.toggle("hidden", !searchQuery);
+      banner.classList.toggle("hidden", !searchQuery);
+      if (searchQuery) {
+        document.getElementById("searchSummary").textContent = `Filtering notes, Q&A, syntax & viva for "${searchQuery}"`;
+      }
+      renderUnitNotes();
+      renderQA();
+      renderSyntax();
+      renderLastNightAndViva();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadProgress();
+      renderSprint();
+      renderUnitNotes();
+      renderQA();
+      renderFlashcard();
+      renderQuiz();
+      renderSyntax();
+      renderLastNightAndViva();
+      updateProgressUI();
+      lucide.createIcons();
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Global search
+      const searchInput = document.getElementById("globalSearch");
+      searchInput.addEventListener("input", e => {
+        applySearch(e.target.value);
+        if (e.target.value.trim() && activeTab === "sprint") {
+          switchTab("qa");
+        }
+      });
+
+      document.getElementById("clearSearchBtn").addEventListener("click", () => {
+        searchInput.value = "";
+        applySearch("");
+      });
+      document.getElementById("resetSearchBannerBtn").addEventListener("click", () => {
+        searchInput.value = "";
+        applySearch("");
+      });
+
+      // Jump chips on Sprint tab
+      document.querySelectorAll(".jump-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          const term = chip.dataset.jumpSearch;
+          searchInput.value = term;
+          applySearch(term);
+          switchTab("qa");
+        });
+      });
+
+      // Reset progress
+      document.getElementById("resetProgressBtn").addEventListener("click", () => {
+        masteredSet.clear();
+        saveProgress();
+        updateProgressUI();
+        renderSprint();
+        renderUnitNotes();
+        showToast("Study progress reset");
+      });
+
+      // Delegated clicks for checkboxes & mastered buttons
+      document.body.addEventListener("change", e => {
+        const id = e.target.dataset && e.target.dataset.toggleId;
+        if (id && e.target.type === "checkbox") {
+          toggleMastered(id);
+        }
+      });
+
+      document.body.addEventListener("click", e => {
+        const masterBtn = e.target.closest("button[data-toggle-id]");
+        if (masterBtn) {
+          toggleMastered(masterBtn.dataset.toggleId);
+          return;
+        }
+
+        const qaBtn = e.target.closest("button[data-qa-toggle]");
+        if (qaBtn) {
+          const id = qaBtn.dataset.qaToggle;
+          const panel = document.getElementById("ans-" + id);
+          const icon = qaBtn.querySelector("svg");
+          if (panel) panel.classList.toggle("hidden");
+          if (icon) icon.classList.toggle("rotate-180");
+          return;
+        }
+
+        const copyBtn = e.target.closest("button[data-copy-idx]");
+        if (copyBtn) {
+          const idx = Number(copyBtn.dataset.copyIdx);
+          if (!Number.isNaN(idx) && SYNTAX_CARDS[idx]) {
+            copyText(SYNTAX_CARDS[idx].code);
+          }
+          return;
+        }
+
+        const qopt = e.target.closest("button[data-qopt]");
+        if (qopt && !quizAnswered) {
+          quizAnswered = true;
+          const chosen = Number(qopt.dataset.qopt);
+          const q = QUIZ_QUESTIONS[quizIdx];
+          const allBtns = document.querySelectorAll("#quizOptions button");
+          allBtns.forEach((b, i) => {
+            b.disabled = true;
+            if (i === q.ans) {
+              b.classList.add("bg-emerald-50", "border-emerald-500", "text-emerald-900");
+            } else if (i === chosen && chosen !== q.ans) {
+              b.classList.add("bg-rose-50", "border-rose-400", "text-rose-900");
+            }
+          });
+          const fb = document.getElementById("quizFeedback");
+          fb.classList.remove("hidden");
+          if (chosen === q.ans) {
+            quizScore++;
+            fb.className = "rounded-xl p-3.5 text-xs sm:text-sm bg-emerald-50 border border-emerald-200 text-emerald-900";
+            fb.innerHTML = `<strong>Correct!</strong> ${q.exp}`;
+          } else {
+            fb.className = "rounded-xl p-3.5 text-xs sm:text-sm bg-rose-50 border border-rose-200 text-rose-900";
+            fb.innerHTML = `<strong>Not quite.</strong> ${q.exp}`;
+          }
+          document.getElementById("quizNextBtn").classList.remove("hidden");
+          return;
+        }
+
+        if (e.target.closest("#quizNextBtn")) {
+          quizIdx++;
+          quizAnswered = false;
+          renderQuiz();
+          return;
+        }
+
+        if (e.target.closest("#restartQuizBtn")) {
+          quizIdx = 0;
+          quizScore = 0;
+          quizAnswered = false;
+          renderQuiz();
+          return;
+        }
+      });
+
+      // Unit filters
+      document.querySelectorAll(".unit-filter").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeUnit = btn.dataset.unit;
+          document.querySelectorAll(".unit-filter").forEach(b => {
+            const on = b.dataset.unit === activeUnit;
+            b.className = on
+              ? "unit-filter active px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white"
+              : "unit-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50";
+          });
+          renderUnitNotes();
+        });
+      });
+
+      // Q&A filters
+      document.querySelectorAll(".qa-filter").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeMark = btn.dataset.mark;
+          document.querySelectorAll(".qa-filter").forEach(b => {
+            const on = b.dataset.mark === activeMark;
+            b.className = on
+              ? "qa-filter active px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white"
+              : "qa-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50";
+          });
+          renderQA();
+        });
+      });
+
+      document.getElementById("toggleAnswersModeBtn").addEventListener("click", () => {
+        hideAnswersMode = !hideAnswersMode;
+        const btn = document.getElementById("toggleAnswersModeBtn");
+        btn.innerHTML = hideAnswersMode
+          ? `<i data-lucide="eye" class="w-3.5 h-3.5"></i> Show All Answers`
+          : `<i data-lucide="eye-off" class="w-3.5 h-3.5"></i> Hide All Answers (Self-Test)`;
+        renderQA();
+        lucide.createIcons();
+      });
+
+      // Practice mode toggle (Flashcards vs Quiz)
+      const fcBtn = document.getElementById("modeFlashcardsBtn");
+      const qzBtn = document.getElementById("modeQuizBtn");
+      fcBtn.addEventListener("click", () => {
+        document.getElementById("flashcardsPanel").classList.remove("hidden");
+        document.getElementById("quizPanel").classList.add("hidden");
+        fcBtn.className = "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-indigo-700 shadow-sm";
+        qzBtn.className = "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900";
+      });
+      qzBtn.addEventListener("click", () => {
+        document.getElementById("flashcardsPanel").classList.add("hidden");
+        document.getElementById("quizPanel").classList.remove("hidden");
+        qzBtn.className = "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-indigo-700 shadow-sm";
+        fcBtn.className = "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900";
+      });
+
+      // Flashcard controls
+      document.getElementById("flashcardBox").addEventListener("click", () => {
+        document.getElementById("flashcardInner").classList.toggle("flipped");
+      });
+      document.getElementById("fcPrevBtn").addEventListener("click", () => {
+        fcCurrent = (fcCurrent - 1 + fcDeck.length) % fcDeck.length;
+        renderFlashcard();
+      });
+      document.getElementById("fcNextBtn").addEventListener("click", () => {
+        fcCurrent = (fcCurrent + 1) % fcDeck.length;
+        renderFlashcard();
+      });
+      document.getElementById("fcKnowBtn").addEventListener("click", () => {
+        fcKnownSet.add(fcDeck[fcCurrent].q);
+        fcCurrent = (fcCurrent + 1) % fcDeck.length;
+        renderFlashcard();
+        showToast("Marked as Known!");
+      });
+      document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+        for (let i = fcDeck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+        }
+        fcCurrent = 0;
+        renderFlashcard();
+        showToast("Deck shuffled");
+      });
+
+      document.querySelectorAll(".fcat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          fcCategory = btn.dataset.fcat;
+          fcDeck = fcCategory === "all" ? [...FLASHCARDS] : FLASHCARDS.filter(c => c.cat === fcCategory);
+          fcCurrent = 0;
+          document.querySelectorAll(".fcat-btn").forEach(b => {
+            const on = b.dataset.fcat === fcCategory;
+            b.className = on
+              ? "fcat-btn active px-3 py-1 rounded-full text-xs font-semibold bg-indigo-600 text-white"
+              : "fcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600";
+          });
+          renderFlashcard();
+        });
+      });
+
+      // Syntax filters
+      document.querySelectorAll(".scat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeSyntaxCat = btn.dataset.scat;
+          document.querySelectorAll(".scat-btn").forEach(b => {
+            const on = b.dataset.scat === activeSyntaxCat;
+            b.className = on
+              ? "scat-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white"
+              : "scat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600";
+          });
+          renderSyntax();
+        });
+      });
+
+      // Viva filters
+      document.querySelectorAll(".vcat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeVivaCat = btn.dataset.vcat;
+          document.querySelectorAll(".vcat-btn").forEach(b => {
+            const on = b.dataset.vcat === activeVivaCat;
+            b.className = on
+              ? "vcat-btn active px-3 py-1 rounded-full text-xs font-semibold bg-indigo-600 text-white"
+              : "vcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600";
+          });
+          renderLastNightAndViva();
+        });
+      });
+
+      // 1-Day Rush Focus Timer
+      let rushSeconds = 45 * 60;
+      let rushInterval = null;
+      const timerDisplay = document.getElementById("rushTimerDisplay");
+      const timerToggle = document.getElementById("rushTimerToggle");
+      function formatTimer(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        return `${m}:${s}`;
+      }
+      function stopRushTimer() {
+        if (rushInterval) {
+          clearInterval(rushInterval);
+          rushInterval = null;
+        }
+        timerToggle.textContent = "Start";
+      }
+      timerToggle.addEventListener("click", () => {
+        if (rushInterval) {
+          stopRushTimer();
+          return;
+        }
+        timerToggle.textContent = "Pause";
+        rushInterval = setInterval(() => {
+          if (rushSeconds > 0) {
+            rushSeconds--;
+            timerDisplay.textContent = formatTimer(rushSeconds);
+          } else {
+            stopRushTimer();
+            showToast("Sprint block done! Take a 5-min break.");
+          }
+        }, 1000);
+      });
+      document.getElementById("rushTimerReset").addEventListener("click", () => {
+        stopRushTimer();
+        rushSeconds = 45 * 60;
+        timerDisplay.textContent = formatTimer(rushSeconds);
+      });
+      document.getElementById("rushTimerShort").addEventListener("click", () => {
+        stopRushTimer();
+        rushSeconds = 25 * 60;
+        timerDisplay.textContent = formatTimer(rushSeconds);
+      });
+
+      // Print button
+      document.getElementById("printSheetBtn").addEventListener("click", () => {
+        window.print();
+      });
+    });
+  </script>
+</body>
+</html>
