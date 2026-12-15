@@ -3994,10 +3994,10 @@
 
       // Delegated clicks
       document.body.addEventListener("click", e => {
-        const readBtn = e.target.closest("button[data-read-id]");
+        const readBtn = e.target.closest("button[data-toggle-read], button[data-read-id]");
         if (readBtn) {
           e.stopPropagation();
-          const id = readBtn.dataset.readId;
+          const id = readBtn.dataset.toggleRead || readBtn.dataset.readId;
           if (readSet.has(id)) readSet.delete(id); else readSet.add(id);
           saveRead();
           updateProgress();
