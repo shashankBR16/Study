@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <head>
   <script>
-  if (sessionStorage.getItem("study_vault_unlocked") !== "true") {
-    document.documentElement.style.display = "none";
-    window.location.replace("./");
-  }
+    if (sessionStorage.getItem("study_vault_unlocked") !== "true") {
+      document.documentElement.style.display = "none";
+      window.location.replace("index.html");
+    }
+  </script>
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
