@@ -1,0 +1,2590 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <script>
+      if (sessionStorage.getItem("study_vault_unlocked") !== "true") {
+        document.documentElement.style.display = "none";
+        window.location.replace("index.html");
+      }
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>P&amp;S Theory Master Guide — BU BCA 3rd Sem</title>
+    <style>
+      /* CSS Custom Properties for Light & Dark Modes */
+      :root {
+        --bg: #f4f6fb;
+        --surface: #ffffff;
+        --surface-alt: #f8fafc;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --border: #e2e8f0;
+        --accent: #2563eb;
+        --accent-soft: #eff6ff;
+        --accent-text: #1d4ed8;
+        --success: #16a34a;
+        --success-soft: #f0fdf4;
+        --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+        --radius: 14px;
+
+        /* Unit Badge Colors */
+        --u1-bg: #dbeafe;
+        --u1-fg: #1e40af;
+        --u2-bg: #f3e8ff;
+        --u2-fg: #6b21a8;
+        --u3-bg: #fef3c7;
+        --u3-fg: #92400e;
+        --u4-bg: #dcfce7;
+        --u4-fg: #166534;
+
+        /* Priority Badge Colors */
+        --p1-bg: #fee2e2;
+        --p1-fg: #b91c1c;
+        --p2-bg: #ffedd5;
+        --p2-fg: #c2410c;
+        --p3-bg: #e0f2fe;
+        --p3-fg: #0369a1;
+      }
+
+      [data-theme="dark"] {
+        --bg: #0b1120;
+        --surface: #131c31;
+        --surface-alt: #1a2540;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border: #253352;
+        --accent: #3b82f6;
+        --accent-soft: #1e2d4d;
+        --accent-text: #60a5fa;
+        --success: #22c55e;
+        --success-soft: #12291c;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+
+        --u1-bg: #1e3a5f;
+        --u1-fg: #93c5fd;
+        --u2-bg: #3b1e5a;
+        --u2-fg: #d8b4fe;
+        --u3-bg: #4a3412;
+        --u3-fg: #fcd34d;
+        --u4-bg: #143d2b;
+        --u4-fg: #86efac;
+
+        --p1-bg: #4c1d1d;
+        --p1-fg: #fca5a5;
+        --p2-bg: #4c2a12;
+        --p2-fg: #fdba74;
+        --p3-bg: #16374d;
+        --p3-fg: #7dd3fc;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter,
+          Helvetica, Arial, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+        transition:
+          background-color 0.25s ease,
+          color 0.25s ease;
+        padding-bottom: 48px;
+      }
+
+      /* Sticky Compact Header */
+      .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        padding: 10px 14px;
+      }
+
+      .header-inner {
+        max-width: 960px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .brand h1 {
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .brand span {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--text);
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 6px 10px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+      }
+
+      .btn:hover {
+        border-color: var(--accent);
+        color: var(--accent-text);
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        opacity: 0.92;
+        color: #ffffff;
+      }
+
+      .progress-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .progress-track {
+        flex: 1;
+        height: 8px;
+        background: var(--border);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #2563eb, #16a34a);
+        border-radius: 999px;
+        transition: width 0.3s ease;
+      }
+
+      .progress-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+
+      /* Main Container */
+      .container {
+        max-width: 960px;
+        margin: 14px auto 0;
+        padding: 0 12px;
+      }
+
+      /* Mode Switch Tabs */
+      .mode-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        background: var(--surface);
+        padding: 5px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        margin-bottom: 12px;
+      }
+
+      .mode-tab {
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 0.82rem;
+        font-weight: 700;
+        padding: 8px 10px;
+        border-radius: 9px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .mode-tab.active {
+        background: var(--accent);
+        color: #ffffff;
+        box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+      }
+
+      /* Filter Panel */
+      .filters-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 12px;
+        margin-bottom: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .search-wrap {
+        position: relative;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface-alt);
+        color: var(--text);
+        font-size: 0.88rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      .search-input:focus {
+        border-color: var(--accent);
+      }
+
+      .filter-group {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+
+      .filter-group::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        flex-shrink: 0;
+        margin-right: 2px;
+      }
+
+      .pill {
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--text-muted);
+        font-size: 0.74rem;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: all 0.15s ease;
+      }
+
+      .pill.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      .results-meta {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      /* Accordion Cards */
+      .cards-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .card.mastered {
+        border-left: 4px solid var(--success);
+        background: var(--surface);
+      }
+
+      .card-header {
+        padding: 12px 14px;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .card-header:active {
+        background: var(--surface-alt);
+      }
+
+      .check-wrap {
+        flex-shrink: 0;
+        padding-top: 2px;
+      }
+
+      .check-input {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--success);
+        cursor: pointer;
+      }
+
+      .card-title-area {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .badges-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-bottom: 6px;
+      }
+
+      .badge {
+        font-size: 0.67rem;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 6px;
+        letter-spacing: 0.01em;
+      }
+
+      .badge-p1 {
+        background: var(--p1-bg);
+        color: var(--p1-fg);
+      }
+      .badge-p2 {
+        background: var(--p2-bg);
+        color: var(--p2-fg);
+      }
+      .badge-p3 {
+        background: var(--p3-bg);
+        color: var(--p3-fg);
+      }
+
+      .badge-u1 {
+        background: var(--u1-bg);
+        color: var(--u1-fg);
+      }
+      .badge-u2 {
+        background: var(--u2-bg);
+        color: var(--u2-fg);
+      }
+      .badge-u3 {
+        background: var(--u3-bg);
+        color: var(--u3-fg);
+      }
+      .badge-u4 {
+        background: var(--u4-bg);
+        color: var(--u4-fg);
+      }
+
+      .badge-marks {
+        background: var(--surface-alt);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+
+      .badge-source {
+        background: transparent;
+        color: var(--text-muted);
+        border: 1px dashed var(--border);
+        font-weight: 500;
+      }
+
+      .card-title {
+        font-size: 0.93rem;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.35;
+      }
+
+      .card.mastered .card-title {
+        color: var(--text-muted);
+        text-decoration: line-through;
+        text-decoration-color: var(--success);
+      }
+
+      .chevron {
+        flex-shrink: 0;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        transition: transform 0.2s ease;
+        padding-top: 4px;
+      }
+
+      .card.open .chevron {
+        transform: rotate(180deg);
+      }
+
+      .card-body {
+        display: none;
+        padding: 0 14px 14px;
+        border-top: 1px solid var(--border);
+        background: var(--surface-alt);
+      }
+
+      .card.open .card-body {
+        display: block;
+      }
+
+      .section-block {
+        margin-top: 12px;
+      }
+
+      .section-title {
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--accent-text);
+        margin-bottom: 5px;
+      }
+
+      .simple-box {
+        background: var(--accent-soft);
+        border-left: 3px solid var(--accent);
+        padding: 9px 11px;
+        border-radius: 8px;
+        font-size: 0.86rem;
+        color: var(--text);
+      }
+
+      .example-box {
+        background: var(--success-soft);
+        border-left: 3px solid var(--success);
+        padding: 9px 11px;
+        border-radius: 8px;
+        font-size: 0.84rem;
+        color: var(--text);
+      }
+
+      .points-list {
+        padding-left: 18px;
+        font-size: 0.86rem;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .points-list li {
+        color: var(--text);
+      }
+
+      /* Responsive Tables */
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        margin-top: 8px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.78rem;
+        text-align: left;
+      }
+
+      th,
+      td {
+        padding: 7px 9px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+
+      th {
+        background: var(--accent-soft);
+        color: var(--accent-text);
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      /* SVG Diagram Container */
+      .svg-box {
+        margin-top: 10px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px;
+        text-align: center;
+      }
+
+      .svg-box svg {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+      }
+
+      .svg-caption {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        margin-top: 6px;
+        font-weight: 600;
+      }
+
+      /* Flashcard Mode */
+      .flashcard-view {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .flashcard-view.active {
+        display: flex;
+      }
+
+      .flashcard-meta {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      .flashcard {
+        width: 100%;
+        min-height: 280px;
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: 18px;
+        padding: 20px 18px;
+        box-shadow: var(--shadow);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        transition:
+          transform 0.18s ease,
+          border-color 0.2s ease;
+      }
+
+      .flashcard:active {
+        transform: scale(0.99);
+      }
+
+      .flashcard.flipped {
+        border-color: var(--accent);
+        background: var(--surface);
+      }
+
+      .fc-side-tag {
+        font-size: 0.7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: var(--accent-text);
+        margin-bottom: 10px;
+        letter-spacing: 0.05em;
+      }
+
+      .fc-question {
+        font-size: 1.15rem;
+        font-weight: 800;
+        line-height: 1.4;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+
+      .fc-hint {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: auto;
+        padding-top: 12px;
+      }
+
+      .fc-controls {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .fc-btn {
+        padding: 13px 16px;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        font-weight: 800;
+        border: none;
+        cursor: pointer;
+        transition: opacity 0.15s ease;
+      }
+
+      .fc-btn:active {
+        opacity: 0.85;
+      }
+
+      .fc-btn-gotit {
+        background: var(--success);
+        color: #ffffff;
+      }
+
+      .fc-btn-next {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 36px 16px;
+        background: var(--surface);
+        border: 1px dashed var(--border);
+        border-radius: var(--radius);
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      /* Hidden utility */
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sticky Header -->
+    <header class="sticky-header">
+      <div class="header-inner">
+        <div class="header-top">
+          <div class="brand">
+            <h1>P&amp;S Theory Master Guide</h1>
+            <span>BU BCA 3rd Sem • 24BCA32 (Theory Only)</span>
+          </div>
+          <div class="header-actions">
+            <button class="btn" id="toggleAllBtn" type="button">
+              Expand All
+            </button>
+            <button
+              class="btn"
+              id="themeBtn"
+              type="button"
+              aria-label="Toggle Dark or Light mode"
+            >
+              🌙 Dark
+            </button>
+          </div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-label" id="progressLabel">0 / 49 Mastered</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- View Mode Switch -->
+      <div class="mode-tabs">
+        <button class="mode-tab active" id="tabList" type="button">
+          📚 Full Theory Guide (49)
+        </button>
+        <button class="mode-tab" id="tabFlash" type="button">
+          ⚡ 2-Min Flashcards
+        </button>
+      </div>
+
+      <!-- LIST VIEW -->
+      <section id="listView">
+        <div class="filters-card">
+          <div class="search-wrap">
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search any topic (e.g. Bayes, CLT, Scatter, Skewed, Mode)..."
+            />
+          </div>
+
+          <div class="filter-group" id="unitFilters">
+            <span class="filter-label">Unit:</span>
+            <button class="pill active" data-unit="all">All</button>
+            <button class="pill" data-unit="U1">
+              Unit 1: Basics &amp; Dispersion
+            </button>
+            <button class="pill" data-unit="U2">Unit 2: Corr &amp; Reg</button>
+            <button class="pill" data-unit="U3">
+              Unit 3: Probability &amp; Dist
+            </button>
+            <button class="pill" data-unit="U4">
+              Unit 4: Sampling &amp; Inference
+            </button>
+          </div>
+
+          <div class="filter-group" id="marksFilters">
+            <span class="filter-label">Marks:</span>
+            <button class="pill active" data-marks="all">All</button>
+            <button class="pill" data-marks="2m">2m</button>
+            <button class="pill" data-marks="6m">6m</button>
+            <button class="pill" data-marks="8m">8m</button>
+          </div>
+
+          <div class="filter-group" id="priorityFilters">
+            <span class="filter-label">Priority:</span>
+            <button class="pill active" data-priority="all">All</button>
+            <button class="pill" data-priority="P1">P1 Must-Do</button>
+            <button class="pill" data-priority="P2">P2 High-Yield</button>
+            <button class="pill" data-priority="P3">P3 Quick-Read</button>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <span id="resultsCount">Showing 49 of 49 questions</span>
+          <button class="btn" id="resetProgressBtn" type="button">
+            Reset Progress
+          </button>
+        </div>
+
+        <div class="cards-list" id="cardsList"></div>
+      </section>
+
+      <!-- FLASHCARD VIEW -->
+      <section id="flashcardView" class="flashcard-view">
+        <div class="flashcard-meta">
+          <span id="fcRemaining">49 unmastered remaining</span>
+          <button class="btn" id="fcResetBtn" type="button">
+            Shuffle Unmastered
+          </button>
+        </div>
+
+        <div class="flashcard" id="flashcardBox" role="button" tabindex="0">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="fc-controls">
+          <button class="fc-btn fc-btn-gotit" id="fcGotItBtn" type="button">
+            ✅ Got It (Master)
+          </button>
+          <button class="fc-btn fc-btn-next" id="fcNextBtn" type="button">
+            Next Card →
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      /* =====================================================================
+       INLINE SVG DIAGRAMS (Responsive, Theme-Aware, Zero External Deps)
+       ===================================================================== */
+      const SVGS = {
+        scatter: `
+        <div class="svg-box">
+          <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six Scatter Diagram Patterns">
+            <style>
+              .ax { stroke: currentColor; stroke-width: 1.5; opacity: 0.55; }
+              .dot { fill: #2563eb; }
+              .dot-neg { fill: #dc2626; }
+              .dot-zero { fill: #64748b; }
+              .lbl { font-size: 11px; font-weight: 700; fill: currentColor; text-anchor: middle; }
+              .tr { stroke: #16a34a; stroke-width: 1.5; stroke-dasharray: 4 3; opacity: 0.8; }
+            </style>
+            <!-- 1. Perfect Positive -->
+            <g transform="translate(15,15)">
+              <line x1="10" y1="85" x2="160" y2="85" class="ax"/>
+              <line x1="10" y1="10" x2="10" y2="85" class="ax"/>
+              <line x1="20" y1="78" x2="145" y2="18" class="tr"/>
+              <circle cx="25" cy="75" r="3.5" class="dot"/><circle cx="48" cy="64" r="3.5" class="dot"/>
+              <circle cx="72" cy="53" r="3.5" class="dot"/><circle cx="96" cy="42" r="3.5" class="dot"/>
+              <circle cx="120" cy="30" r="3.5" class="dot"/><circle cx="140" cy="20" r="3.5" class="dot"/>
+              <text x="85" y="102" class="lbl">1. Perfect Positive (r = +1)</text>
+            </g>
+            <!-- 2. High Positive -->
+            <g transform="translate(215,15)">
+              <line x1="10" y1="85" x2="160" y2="85" class="ax"/>
+              <line x1="10" y1="10" x2="10" y2="85" class="ax"/>
+              <line x1="20" y1="78" x2="145" y2="18" class="tr"/>
+              <circle cx="28" cy="70" r="3.5" class="dot"/><circle cx="45" cy="69" r="3.5" class="dot"/>
+              <circle cx="65" cy="50" r="3.5" class="dot"/><circle cx="88" cy="48" r="3.5" class="dot"/>
+              <circle cx="110" cy="30" r="3.5" class="dot"/><circle cx="132" cy="28" r="3.5" class="dot"/>
+              <text x="85" y="102" class="lbl">2. High Positive</text>
+            </g>
+            <!-- 3. Low Positive -->
+            <g transform="translate(415,15)">
+              <line x1="10" y1="85" x2="160" y2="85" class="ax"/>
+              <line x1="10" y1="10" x2="10" y2="85" class="ax"/>
+              <line x1="20" y1="72" x2="145" y2="28" class="tr"/>
+              <circle cx="25" cy="55" r="3.5" class="dot"/><circle cx="42" cy="77" r="3.5" class="dot"/>
+              <circle cx="70" cy="40" r="3.5" class="dot"/><circle cx="95" cy="65" r="3.5" class="dot"/>
+              <circle cx="115" cy="22" r="3.5" class="dot"/><circle cx="138" cy="45" r="3.5" class="dot"/>
+              <text x="85" y="102" class="lbl">3. Low Positive</text>
+            </g>
+            <!-- 4. Perfect Negative -->
+            <g transform="translate(15,140)">
+              <line x1="10" y1="85" x2="160" y2="85" class="ax"/>
+              <line x1="10" y1="10" x2="10" y2="85" class="ax"/>
+              <line x1="20" y1="18" x2="145" y2="78" class="tr"/>
+              <circle cx="25" cy="20" r="3.5" class="dot-neg"/><circle cx="48" cy="31" r="3.5" class="dot-neg"/>
+              <circle cx="72" cy="43" r="3.5" class="dot-neg"/><circle cx="96" cy="55" r="3.5" class="dot-neg"/>
+              <circle cx="120" cy="66" r="3.5" class="dot-neg"/><circle cx="140" cy="76" r="3.5" class="dot-neg"/>
+              <text x="85" y="102" class="lbl">4. Perfect Negative (r = −1)</text>
+            </g>
+            <!-- 5. High Negative -->
+            <g transform="translate(215,140)">
+              <line x1="10" y1="85" x2="160" y2="85" class="ax"/>
+              <line x1="10" y1="10" x2="10" y2="85" class="ax"/>
+              <line x1="20" y1="18" x2="145" y2="78" class="tr"/>
+              <circle cx="28" cy="26" r="3.5" class="dot-neg"/><circle cx="46" cy="24" r="3.5" class="dot-neg"/>
+              <circle cx="68" cy="46" r="3.5" class="dot-neg"/><circle cx="90" cy="45" r="3.5" class="dot-neg"/>
+              <circle cx="115" cy="69" r="3.5" class="dot-neg"/><circle cx="136" cy="66" r="3.5" class="dot-neg"/>
+              <text x="85" y="102" class="lbl">5. High Negative</text>
+            </g>
+            <!-- 6. Zero Correlation -->
+            <g transform="translate(415,140)">
+              <line x1="10" y1="85" x2="160" y2="85" class="ax"/>
+              <line x1="10" y1="10" x2="10" y2="85" class="ax"/>
+              <circle cx="26" cy="28" r="3.5" class="dot-zero"/><circle cx="44" cy="70" r="3.5" class="dot-zero"/>
+              <circle cx="68" cy="22" r="3.5" class="dot-zero"/><circle cx="88" cy="58" r="3.5" class="dot-zero"/>
+              <circle cx="116" cy="74" r="3.5" class="dot-zero"/><circle cx="136" cy="30" r="3.5" class="dot-zero"/>
+              <circle cx="58" cy="48" r="3.5" class="dot-zero"/><circle cx="122" cy="46" r="3.5" class="dot-zero"/>
+              <text x="85" y="102" class="lbl">6. Zero Correlation (r ≈ 0)</text>
+            </g>
+          </svg>
+          <div class="svg-caption">6 Scatter Diagram Patterns — Visual check for direction &amp; strength of correlation</div>
+        </div>`,
+
+        regressionLines: `
+        <div class="svg-box">
+          <svg viewBox="0 0 380 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two Regression Lines intersecting at mean point">
+            <line x1="40" y1="175" x2="350" y2="175" stroke="currentColor" stroke-width="1.6" opacity="0.65"/>
+            <line x1="40" y1="20" x2="40" y2="175" stroke="currentColor" stroke-width="1.6" opacity="0.65"/>
+            <text x="355" y="179" font-size="12" font-weight="700" fill="currentColor">X</text>
+            <text x="26" y="25" font-size="12" font-weight="700" fill="currentColor">Y</text>
+            <!-- Line Y on X -->
+            <line x1="65" y1="145" x2="320" y2="62" stroke="#2563eb" stroke-width="2.5"/>
+            <text x="275" y="55" font-size="11" font-weight="700" fill="#2563eb">Y on X</text>
+            <!-- Line X on Y -->
+            <line x1="115" y1="168" x2="275" y2="28" stroke="#dc2626" stroke-width="2.5"/>
+            <text x="270" y="24" font-size="11" font-weight="700" fill="#dc2626">X on Y</text>
+            <!-- Dashed guides to mean point -->
+            <line x1="195" y1="102" x2="195" y2="175" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.5"/>
+            <line x1="40" y1="102" x2="195" y2="102" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.5"/>
+            <circle cx="195" cy="102" r="5" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+            <text x="206" y="116" font-size="12" font-weight="800" fill="#16a34a">(x̄, ȳ)</text>
+            <text x="195" y="191" font-size="11" font-weight="700" fill="currentColor" text-anchor="middle">x̄</text>
+            <text x="24" y="106" font-size="11" font-weight="700" fill="currentColor">ȳ</text>
+          </svg>
+          <div class="svg-caption">Both regression lines always intersect at the point of averages (x̄, ȳ)</div>
+        </div>`,
+
+        venn: `
+        <div class="svg-box">
+          <svg viewBox="0 0 560 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Venn Diagrams for Event Operations">
+            <style>
+              .box { fill: none; stroke: currentColor; stroke-width: 1.4; opacity: 0.65; }
+              .ring { fill: none; stroke: currentColor; stroke-width: 1.5; }
+              .vlbl { font-size: 10.5px; font-weight: 700; fill: currentColor; text-anchor: middle; }
+              .ab { font-size: 10px; font-weight: 700; fill: currentColor; text-anchor: middle; }
+            </style>
+            <!-- Union -->
+            <g transform="translate(8,8)">
+              <rect x="0" y="0" width="122" height="92" rx="6" class="box"/>
+              <circle cx="46" cy="46" r="28" fill="#3b82f6" fill-opacity="0.45" class="ring"/>
+              <circle cx="76" cy="46" r="28" fill="#3b82f6" fill-opacity="0.45" class="ring"/>
+              <text x="36" y="50" class="ab">A</text><text x="86" y="50" class="ab">B</text>
+              <text x="61" y="112" class="vlbl">Union (A ∪ B)</text>
+              <text x="61" y="126" class="vlbl" opacity="0.65">A or B or both</text>
+            </g>
+            <!-- Intersection -->
+            <g transform="translate(148,8)">
+              <rect x="0" y="0" width="122" height="92" rx="6" class="box"/>
+              <defs><clipPath id="clipA"><circle cx="46" cy="46" r="28"/></clipPath></defs>
+              <circle cx="76" cy="46" r="28" fill="#16a34a" fill-opacity="0.6" clip-path="url(#clipA)"/>
+              <circle cx="46" cy="46" r="28" class="ring"/>
+              <circle cx="76" cy="46" r="28" class="ring"/>
+              <text x="36" y="50" class="ab">A</text><text x="86" y="50" class="ab">B</text>
+              <text x="61" y="112" class="vlbl">Intersection (A ∩ B)</text>
+              <text x="61" y="126" class="vlbl" opacity="0.65">Only common</text>
+            </g>
+            <!-- Complement -->
+            <g transform="translate(288,8)">
+              <rect x="0" y="0" width="122" height="92" rx="6" fill="#f59e0b" fill-opacity="0.35" class="box"/>
+              <circle cx="61" cy="46" r="27" fill="#ffffff" class="ring"/>
+              <text x="61" y="50" font-size="11" font-weight="800" fill="#0f172a" text-anchor="middle">A</text>
+              <text x="61" y="112" class="vlbl">Complement (A')</text>
+              <text x="61" y="126" class="vlbl" opacity="0.65">Not in A</text>
+            </g>
+            <!-- Difference -->
+            <g transform="translate(428,8)">
+              <rect x="0" y="0" width="122" height="92" rx="6" class="box"/>
+              <defs>
+                <mask id="diffMask">
+                  <rect x="0" y="0" width="122" height="92" fill="white"/>
+                  <circle cx="76" cy="46" r="28" fill="black"/>
+                </mask>
+              </defs>
+              <circle cx="46" cy="46" r="28" fill="#a855f7" fill-opacity="0.55" mask="url(#diffMask)"/>
+              <circle cx="46" cy="46" r="28" class="ring"/>
+              <circle cx="76" cy="46" r="28" class="ring"/>
+              <text x="36" y="50" class="ab">A</text><text x="86" y="50" class="ab">B</text>
+              <text x="61" y="112" class="vlbl">Difference (A − B)</text>
+              <text x="61" y="126" class="vlbl" opacity="0.65">In A only</text>
+            </g>
+          </svg>
+          <div class="svg-caption">Venn Diagrams — Basic Operations on Events</div>
+        </div>`,
+
+        normalCurve: `
+        <div class="svg-box">
+          <svg viewBox="0 0 460 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Normal Bell Curve 68-95-99.7 Rule">
+            <!-- Shaded bands -->
+            <path d="M 30 158 C 75 158 100 150 120 125 C 145 92 175 28 230 28 C 285 28 315 92 340 125 C 360 150 385 158 430 158 L 430 165 L 30 165 Z" fill="#93c5fd" fill-opacity="0.28"/>
+            <path d="M 105 142 C 135 110 175 28 230 28 C 285 28 325 110 355 142 L 355 165 L 105 165 Z" fill="#60a5fa" fill-opacity="0.35"/>
+            <path d="M 168 62 C 188 38 208 28 230 28 C 252 28 272 38 292 62 L 292 165 L 168 165 Z" fill="#2563eb" fill-opacity="0.45"/>
+            <!-- Bell Curve stroke -->
+            <path d="M 25 160 C 75 160 100 150 120 125 C 145 92 175 28 230 28 C 285 28 315 92 340 125 C 360 150 385 160 435 160" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>
+            <!-- Base axis -->
+            <line x1="20" y1="165" x2="440" y2="165" stroke="currentColor" stroke-width="1.5"/>
+            <!-- Mean line -->
+            <line x1="230" y1="28" x2="230" y2="165" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <!-- Ticks -->
+            <text x="65" y="180" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle">μ−3σ</text>
+            <text x="115" y="180" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle">μ−2σ</text>
+            <text x="172" y="180" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle">μ−1σ</text>
+            <text x="230" y="180" font-size="11" font-weight="800" fill="currentColor" text-anchor="middle">μ (Mean=Med=Mode)</text>
+            <text x="288" y="180" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle">μ+1σ</text>
+            <text x="345" y="180" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle">μ+2σ</text>
+            <text x="395" y="180" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle">μ+3σ</text>
+            <!-- Percentage Brackets -->
+            <text x="230" y="110" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">68%</text>
+            <text x="230" y="138" font-size="11" font-weight="800" fill="currentColor" text-anchor="middle">← 95% (±2σ) →</text>
+            <text x="230" y="202" font-size="11" font-weight="800" fill="currentColor" text-anchor="middle">←← 99.7% (±3σ) →→</text>
+          </svg>
+          <div class="svg-caption">Standard Normal Bell Curve — Empirical Rule (68% – 95% – 99.7%)</div>
+        </div>`,
+      };
+
+      /* =====================================================================
+       ALL 49 DEDUPLICATED THEORY QUESTIONS
+       ===================================================================== */
+      const QUESTIONS = [
+        // --- UNIT 1 ---
+        {
+          id: 1,
+          unit: "U1",
+          unitLabel: "Unit 1",
+          priority: "P1",
+          marks: "2m",
+          source: "SE-259 Q1, Model QP-1",
+          title: "Define Statistics (Singular & Plural Sense)",
+          simple:
+            "Statistics means either the numerical facts themselves (plural) OR the science/methods used to study those facts (singular).",
+          points: [
+            "<strong>Plural Sense (Data):</strong> Numerical facts systematically collected, classified, presented, analyzed, and interpreted.",
+            "<strong>Singular Sense (Science):</strong> The scientific method/discipline dealing with collection, organization, presentation, analysis, and interpretation of numerical data.",
+          ],
+          example:
+            "Plural: Annual rainfall figures of Bengaluru over 10 years. Singular: Calculating mean, SD, or correlation on those figures.",
+        },
+        {
+          id: 2,
+          unit: "U1",
+          unitLabel: "Unit 1",
+          priority: "P1",
+          marks: "2m",
+          source: "SE-259 Q1, IA QP",
+          title: "Mention any four Characteristics / Features of Statistics",
+          simple:
+            "Not every random number is statistics — it must be a group of comparable, purposeful, numerical facts.",
+          points: [
+            "<strong>Aggregates of facts:</strong> A single number is not statistics; it deals with a group.",
+            "<strong>Numerically expressed:</strong> Stated in numbers (or coded counts for qualities).",
+            "<strong>Definite purpose:</strong> Collected with a clear goal in mind.",
+            "<strong>Systematically collected:</strong> Follows an organized plan, not guesswork.",
+            "<strong>Affected by many causes:</strong> E.g., sales depend on price, ads, season.",
+            "<strong>Reasonably accurate &amp; comparable:</strong> Consistent units allow comparison across groups/time.",
+          ],
+          example:
+            "Average marks of a whole BCA class is statistics; just one student's mark is not.",
+        },
+        {
+          id: 3,
+          unit: "U1",
+          unitLabel: "Unit 1",
+          priority: "P1",
+          marks: "2m",
+          source: "SE-259 Q3",
+          title: "Mention any four Limitations of Statistics",
+          simple:
+            "Statistics is powerful for groups, but it can't tell the whole story of one person or non-numerical qualities.",
+          points: [
+            "Does not study individual items — only aggregates/groups.",
+            "Ignores qualitative facts (honesty, beauty, intelligence) unless converted to counts/codes.",
+            "Results are true only <strong>on average</strong>, not for every single case.",
+            "Can be easily misused or manipulated by biased people.",
+            "Requires expert knowledge for correct interpretation.",
+            "Absolute accuracy is often impossible in large surveys.",
+          ],
+          example:
+            "A hospital's 'average recovery time is 5 days' does not guarantee every single patient recovers in 5 days.",
+        },
+        {
+          id: 4,
+          unit: "U1",
+          unitLabel: "Unit 1",
+          priority: "P1",
+          marks: "6m",
+          source: "SE-259 Q11",
+          title: "Mention the Stages in a Statistical Investigation",
+          simple:
+            "Every statistical study follows 6 logical steps from deciding what to study to drawing a final conclusion.",
+          points: [
+            "<strong>1. Planning:</strong> Define objective, scope, unit of study, and resources.",
+            "<strong>2. Collection of Data:</strong> Gather raw facts via primary or secondary sources.",
+            "<strong>3. Editing &amp; Classification:</strong> Check errors and group data by common traits.",
+            "<strong>4. Tabulation &amp; Presentation:</strong> Display in clean tables, bar charts, or pie diagrams.",
+            "<strong>5. Analysis:</strong> Apply averages, dispersion, correlation, or tests.",
+            "<strong>6. Interpretation &amp; Conclusion:</strong> Explain practical meaning and make decisions.",
+          ],
+          example:
+            "Studying whether college attendance affects exam marks: plan survey → collect data → group → plot chart → find r → conclude.",
+        },
+        {
+          id: 5,
+          unit: "U1",
+          unitLabel: "Unit 1",
+          priority: "P2",
+          marks: "2m",
+          source: "Model QP-2 Q1",
+          title: "Primary vs Secondary Data (with examples)",
+          simple:
+            "Primary data is collected fresh by you; Secondary data is already collected and published by someone else.",
+          table: {
+            headers: ["Basis", "Primary Data", "Secondary Data"],
+            rows: [
+              [
+                "Meaning",
+                "Collected firsthand by investigator for a specific study.",
+                "Already collected &amp; published by others.",
+              ],
+              [
+                "Cost &amp; Time",
+                "More expensive &amp; time-consuming.",
+                "Cheaper &amp; quicker to obtain.",
+              ],
+              [
+                "Examples",
+                "New questionnaire, personal interview, lab experiment.",
+                "Census reports, govt websites, journals.",
+              ],
+            ],
+          },
+          example:
+            "Surveying your classmates yourself is Primary; downloading India's literacy rate from a government PDF is Secondary.",
+        },
+        {
+          id: 6,
+          unit: "U1",
+          unitLabel: "Unit 1",
+          priority: "P1",
+          marks: "2m",
+          source: "Model QP-2 Q2, QP-3 Q1, IA QP",
+          title: "Qualitative vs Quantitative Data (with examples)",
+          simple:
+            "Qualitative describes qualities/labels; Quantitative gives numbers you can measure or count.",
+          table: {
+            headers: ["Basis", "Qualitative Data", "Quantitative Data"],
+            rows: [
+              [
+                "Meaning",
+                "Describes attributes, categories, or qualities.",
+                "Expressed numerically; measurable/countable.",
+              ],
+              [
+                "Arithmetic",
+                "Arithmetic operations not meaningful.",
+                "Mean, SD, etc. are meaningful.",
+              ],
+              [
+                "Examples",
+                "Gender, colour, blood group, literacy.",
+                "Height, weight, marks, age, salary.",
+              ],
+            ],
+          },
+          example:
+            "On a student ID form: 'BCA' (course) is Qualitative, while 'Age: 20' is Quantitative.",
+        },
+        {
+          id: 7,
+          unit: "U1",
+          unitLabel: "Unit 1",
+          priority: "P2",
+          marks: "2m",
+          source: "Model QP-4 Q1",
+          title: "Discrete vs Continuous Variable (with examples)",
+          simple:
+            "Discrete variables are counted in whole jumps; Continuous variables are measured and can take decimals.",
+          points: [
+            "<strong>Discrete Variable:</strong> Takes countable, separate whole values (no fractions like 2.5 students). E.g., number of students, defective bulbs, calls per hour.",
+            "<strong>Continuous Variable:</strong> Takes any value within a range/interval including decimals. E.g., height, weight, temperature, time.",
+          ],
+          example:
+            "Number of goals in a match is Discrete; exact running time (10.42 sec) is Continuous.",
+        },
+        {
+          id: 8,
+          unit: "U1",
+          unitLabel: "Unit 1",
+          priority: "P2",
+          marks: "2m",
+          source: "Model QP-4 Q2",
+          title: "Inclusive vs Exclusive Class Interval (with conversion rule)",
+          simple:
+            "Inclusive includes both limits (leaving a gap); Exclusive excludes the upper limit so classes connect seamlessly.",
+          points: [
+            "<strong>Inclusive Class:</strong> Both lower limit (LL) and upper limit (UL) are included. Example: <code>10–19, 20–29</code>.",
+            "<strong>Exclusive Class:</strong> Upper limit is excluded (counted in the next class). Example: <code>10–20, 20–30</code>.",
+            "<strong>Conversion Rule (Inclusive → Exclusive):</strong> Subtract <strong>0.5</strong> from LL and add <strong>0.5</strong> to UL → <code>9.5–19.5, 19.5–29.5</code>.",
+          ],
+          example: "A score of 20 falls in 20–30 (Exclusive), not 10–20.",
+        },
+        {
+          id: 9,
+          unit: "U1",
+          unitLabel: "Unit 1",
+          priority: "P3",
+          marks: "2m",
+          source: "Model QP-2 Q3, QP-4 Q3",
+          title:
+            "Define Class Interval, Class Width, Relative Frequency & Frequency Density",
+          simple:
+            "These 4 basic terms describe the shape and proportion of any grouped frequency table.",
+          points: [
+            "<strong>Class Interval:</strong> The range between lower limit and upper limit (e.g., 20–30).",
+            "<strong>Class Width (c / i):</strong> Upper Limit − Lower Limit (e.g., 30 − 20 = 10).",
+            "<strong>Relative Frequency:</strong> Ratio of class frequency to total frequency (<code>f / N</code>).",
+            "<strong>Frequency Density:</strong> Ratio of class frequency to class width (<code>f / width</code>).",
+          ],
+          example:
+            "If class 20–30 has 8 students out of 40: Width = 10, Relative Freq = 8/40 = 0.2, Freq Density = 8/10 = 0.8.",
+        },
+        {
+          id: 10,
+          unit: "U1",
+          unitLabel: "Unit 1",
+          priority: "P2",
+          marks: "6m",
+          source: "Model QP-1 Q2 & Q11, QP-3 Q2",
+          title:
+            "Frequency Distribution: Steps to Construct + Objectives of Classification & Tabulation",
+          simple:
+            "A frequency distribution turns messy raw numbers into a neat summary table showing how often each value/range occurs.",
+          points: [
+            "<strong>Definition:</strong> Tabular arrangement showing frequencies corresponding to each value or class interval.",
+            "<strong>6 Steps:</strong> 1) Collect raw data → 2) Find Range (HV − LV) → 3) Fix number of classes (usually 5–15) → 4) Find Class Width (Range ÷ no. of classes) → 5) Form inclusive/exclusive intervals → 6) Record Tally marks &amp; tabulate.",
+            "<strong>Objectives of Classification:</strong> Simplify complex/bulky data; facilitate comparison and analysis.",
+            "<strong>Objectives of Tabulation:</strong> Present data clearly &amp; systematically; save time and space.",
+          ],
+          example:
+            "Turning 50 students' raw exam scores into classes like 40–50, 50–60, 60–70 with student counts.",
+        },
+        {
+          id: 11,
+          unit: "U1",
+          unitLabel: "Unit 1",
+          priority: "P1",
+          marks: "6m",
+          source: "Model QP-4 Q11, IA QP, Notes",
+          title:
+            "Classification of Data: Meaning, Functions, Requisites & 4 Types",
+          simple:
+            "Classification groups raw data into similar buckets so patterns jump out immediately.",
+          points: [
+            "<strong>Meaning:</strong> Arranging data into homogeneous groups based on common characteristics.",
+            "<strong>Functions:</strong> Condenses data, facilitates comparison, highlights relationships, prepares data for tabulation &amp; analysis.",
+            "<strong>10 Requisites of Good Classification:</strong> Comprehensive, Clear, Homogeneous, Suitable, Stable, Elastic, Mutually Exclusive, Simple, Comparable, Scientific.",
+            "<strong>4 Types:</strong> (1) <em>Geographical</em> (by place: state-wise grain), (2) <em>Chronological</em> (by time: year-wise profit), (3) <em>Qualitative</em> — Simple/Dichotomous (2 groups: Male/Female) &amp; Manifold (Gender → Literacy → Employment), (4) <em>Quantitative</em> (numerical intervals: age/weight).",
+          ],
+          example:
+            "Sorting college students by branch (BCA, BCom, BBA) and then by marks range (60–70, 70–80).",
+        },
+        {
+          id: 12,
+          unit: "U1",
+          unitLabel: "Unit 1",
+          priority: "P1",
+          marks: "6m",
+          source: "Model QP-2 Q11, QP-4 Q17",
+          title:
+            "Diagrammatic Representation: Types & Rules of Good Diagramming",
+          simple:
+            "Turning tables into visuals so anyone can understand and compare data in 2 seconds.",
+          points: [
+            "<strong>Simple Bar Diagram:</strong> Equal-width bars; height ∝ value. Used to compare categories or changes over time.",
+            "<strong>Multiple Bar Diagram:</strong> 2+ bars side-by-side to compare related series (e.g., 2024 vs 2025 sales).",
+            "<strong>Sub-divided / Percentage Bar:</strong> One bar split into component parts (or percentages totaling 100%).",
+            "<strong>Pie Diagram:</strong> Circle (360°) divided into proportional sectors showing parts of a whole.",
+            "<strong>Frequency Polygon:</strong> Line graph joining midpoints of class intervals.",
+            "<strong>Rules of Good Diagramming:</strong> Clear title, proper scale, simplicity, neatness &amp; accuracy, proper labeling, index/legend.",
+          ],
+          example:
+            "A Pie Chart showing a family's monthly budget: 40% Rent, 30% Food, 20% Travel, 10% Savings.",
+        },
+        {
+          id: 13,
+          unit: "U1",
+          unitLabel: "Unit 1",
+          priority: "P2",
+          marks: "2m",
+          source: "Model QP-3 Q3, IA QP",
+          title: "Define Average & Requisites of a Good Average",
+          simple:
+            "An average is a single typical number that summarizes an entire dataset.",
+          points: [
+            "<strong>Simple &amp; easy</strong> to understand and calculate.",
+            "<strong>Rigidly defined</strong> (same answer for everyone).",
+            "<strong>Based on all observations</strong> in the dataset.",
+            "<strong>Amenable to algebraic treatment</strong> (useful in further formulas).",
+            "<strong>Least affected</strong> by extreme values and sampling fluctuations.",
+          ],
+          example:
+            "A single average mark (72%) gives a quick idea of how the whole class performed.",
+        },
+        {
+          id: 14,
+          unit: "U1",
+          unitLabel: "Unit 1",
+          priority: "P1",
+          marks: "6m",
+          source: "IA QP Q4 & Q5, Handwritten",
+          title: "Properties of Arithmetic Mean, Median & Mode",
+          simple:
+            "Each average has unique math superpowers — know which one resists outliers and how they link together.",
+          points: [
+            "<strong>Arithmetic Mean (AM):</strong> Sum of deviations from mean is 0 (<code>Σ(x−x̄)=0</code>); sum of squared deviations is minimum; supports Combined Mean; affected by change of origin &amp; scale.",
+            "<strong>Median:</strong> Positional average; unaffected by extreme values; sum of absolute deviations is minimum; works for open-end classes.",
+            "<strong>Mode:</strong> Most frequent value; easy to locate; unaffected by extremes; suitable for qualitative data.",
+            "<strong>Empirical Relation:</strong> <code>Mode = 3 Median − 2 Mean</code>.",
+          ],
+          example:
+            "For salaries <code>20k, 22k, 25k, 5L</code>, the Median (23.5k) stays realistic while Mean jumps because of 5L.",
+        },
+        {
+          id: 15,
+          unit: "U1",
+          unitLabel: "Unit 1",
+          priority: "P2",
+          marks: "8m",
+          source: "Model QP-2 Q17, QP-3 Q11",
+          title: "Compare Mean, Median & Mode (Merits, Demerits & Use Cases)",
+          simple:
+            "A classic 8-mark comparison table — learn 2 merits, 2 demerits, and 1 use case for each.",
+          table: {
+            headers: [
+              "Measure",
+              "Merits (Any 2)",
+              "Demerits (Any 2)",
+              "Best Use Case",
+            ],
+            rows: [
+              [
+                "Mean (x̄)",
+                "Based on all obs; algebraic treatment.",
+                "Affected by extremes; not for open-end/qualitative data.",
+                "Average marks of students.",
+              ],
+              [
+                "Median (M)",
+                "Not affected by extremes; good for skewed data.",
+                "Ignores all obs; no algebraic treatment.",
+                "Income distribution.",
+              ],
+              [
+                "Mode (Z)",
+                "Easy to locate; works for qualitative data.",
+                "May not be unique; ignores all obs.",
+                "Popular shoe size / market research.",
+              ],
+            ],
+          },
+          example:
+            "Shoe brands use Mode to stock the most bought size; banks use Median for typical household income.",
+        },
+        {
+          id: 16,
+          unit: "U1",
+          unitLabel: "Unit 1",
+          priority: "P1",
+          marks: "8m",
+          source: "Model QP-1 Q17, QP-3 Q17",
+          title:
+            "Measures of Dispersion: Range, QD, MD & SD (Merits, Demerits & Uses)",
+          simple:
+            "Dispersion measures how spread out data is around its center — low spread means high consistency.",
+          points: [
+            "<strong>Range (L − S):</strong> Quickest spread measure; ignores middle values. Use: quick variability check.",
+            "<strong>Quartile Deviation ((Q3 − Q1)/2):</strong> Half the IQR; ignores extreme 25% tails. Use: skewed / open-end distributions.",
+            "<strong>Mean Deviation (MD):</strong> Average of absolute deviations from Mean or Median. Use: average spread.",
+            "<strong>Standard Deviation (SD):</strong> Positive square root of mean squared deviations. <em>Merits:</em> based on all obs, rigidly defined, widely used in inference. <em>Demerits:</em> lengthy calculation, affected by extreme values.",
+          ],
+          example:
+            "Two batsmen both average 50 runs, but the one with lower SD is far more consistent.",
+        },
+
+        // --- UNIT 2 ---
+        {
+          id: 17,
+          unit: "U2",
+          unitLabel: "Unit 2",
+          priority: "P1",
+          marks: "2m",
+          source: "SE-259 Q5, Model QP-1 Q4, Handwritten",
+          title: "Define Correlation & Correlation Coefficient",
+          simple:
+            "Correlation tells you IF two variables move together, WHICH way, and HOW strongly — but it does NOT prove cause-and-effect.",
+          points: [
+            "<strong>Correlation:</strong> Statistical measure indicating the degree and direction of relationship between two variables.",
+            "<strong>Correlation Coefficient (r):</strong> Numerical measure lying strictly between <strong>−1 and +1</strong>.",
+            "<strong>Caution (Correlation ≠ Causation):</strong> Two variables may rise together due to a third hidden factor or coincidence.",
+          ],
+          example:
+            "Ice-cream sales and swimming incidents both rise in summer due to hot weather — not because ice cream causes drowning!",
+        },
+        {
+          id: 18,
+          unit: "U2",
+          unitLabel: "Unit 2",
+          priority: "P1",
+          marks: "6m",
+          source: "Model QP-2 Q18, QP-3 Q18, Handwritten",
+          title: "Types of Correlation (Direction, Number of Variables & Form)",
+          simple:
+            "Classify correlation 3 ways: Direction (+/−/0), Number of Variables, and Shape (Line/Curve).",
+          points: [
+            "<strong>By Direction:</strong> Positive (move same way: income &amp; spending), Negative (move opposite: price &amp; demand), Zero (no linear link: shoe size &amp; marks).",
+            "<strong>By No. of Variables:</strong> Simple (2 variables), Multiple (1 vs 2+ together), Partial (2 while holding others constant).",
+            "<strong>By Form:</strong> Linear (straight line trend), Non-linear / Curvilinear (curved trend).",
+          ],
+          table: {
+            headers: ["Value of r", "Degree / Interpretation"],
+            rows: [
+              ["+1", "Perfect positive linear correlation"],
+              ["Close to +1", "Strong / high positive correlation"],
+              ["0", "Zero linear correlation"],
+              ["Close to −1", "Strong / high negative correlation"],
+              ["−1", "Perfect negative linear correlation"],
+            ],
+          },
+          example:
+            "Price vs Demand is usually Negative; Study Hours vs Marks is Positive.",
+        },
+        {
+          id: 19,
+          unit: "U2",
+          unitLabel: "Unit 2",
+          priority: "P1",
+          marks: "8m",
+          source: "SE-259 Q23, Model QP-2 Q18, QP-3 Q18",
+          title: "Scatter Diagram Method (6 Patterns, Merits & Limitations)",
+          simple:
+            "Plot paired (X, Y) values as dots on a graph and look at the pattern — rising, falling, or random.",
+          svg: "scatter",
+          points: [
+            "<strong>Reading it:</strong> Dots rising upward → Positive; sloping downward → Negative; random cloud → Zero; exact straight line → Perfect (+1 or −1).",
+            "<strong>Merits:</strong> Simple &amp; visual, no math formula needed, easily spots outliers.",
+            "<strong>Limitations:</strong> Gives no exact numerical value of r, interpretation is subjective, crowded for large datasets.",
+          ],
+          example:
+            "Plotting hours studied (X) against test score (Y) for a class shows an upward-sloping cloud.",
+        },
+        {
+          id: 20,
+          unit: "U2",
+          unitLabel: "Unit 2",
+          priority: "P2",
+          marks: "6m",
+          source: "Model QP-3 Q5, Unit 2 Notes",
+          title:
+            "Karl Pearson's Coefficient (r): Properties, Assumptions, Merits & Limitations",
+          simple:
+            "Pearson's r is the exact mathematical number measuring the straight-line link between two numerical variables.",
+          points: [
+            "<strong>Properties:</strong> Always lies in <code>−1 ≤ r ≤ +1</code>; independent of change of origin &amp; scale; symmetric (<code>r_xy = r_yx</code>).",
+            "<strong>Assumptions:</strong> Paired quantitative variables, linear relationship, random sample, no extreme outliers.",
+            "<strong>Merits:</strong> Exact numerical value, uses all observations, foundation for regression.",
+            "<strong>Limitations:</strong> Sensitive to outliers, misses curved relationships, lengthy calculations.",
+          ],
+          example:
+            "Pearson's r = +0.92 between ad spend and monthly sales indicates a very strong positive linear link.",
+        },
+        {
+          id: 21,
+          unit: "U2",
+          unitLabel: "Unit 2",
+          priority: "P2",
+          marks: "6m",
+          source: "Model QP-2 Q12, Unit 2 Notes",
+          title: "Probable Error (P.E.) of Correlation & Significance Rules",
+          simple:
+            "A traditional rule-of-thumb to check whether your calculated r is reliable or just luck.",
+          points: [
+            "<strong>Formula:</strong> <code>PE = 0.6745 × (1 − r²) / √n</code> (where n = number of pairs).",
+            "<strong>If |r| &lt; PE:</strong> Correlation is <strong>not significant</strong> (unreliable).",
+            "<strong>If |r| &gt; 6 × PE:</strong> Correlation is <strong>definitely significant</strong> (reliable).",
+            "<strong>If PE ≤ |r| ≤ 6 × PE:</strong> Result is <strong>doubtful / inconclusive</strong>.",
+          ],
+          example:
+            "If r = 0.85 and PE = 0.05, then 6×PE = 0.30. Since 0.85 &gt; 0.30, r is definitely significant.",
+        },
+        {
+          id: 22,
+          unit: "U2",
+          unitLabel: "Unit 2",
+          priority: "P2",
+          marks: "2m",
+          source: "Model QP-2 Q4, Unit 2 Notes",
+          title: "Spearman's Rank Correlation & Tied Ranks (vs Karl Pearson)",
+          simple:
+            "Uses ranks (1st, 2nd, 3rd) instead of actual numbers — ideal when judges rank contestants or data has outliers.",
+          points: [
+            "Denoted by <strong>r<sub>s</sub> or ρ (rho)</strong>; ranges from <strong>−1 to +1</strong>.",
+            "<strong>Tied Ranks:</strong> Equal values share the <strong>average rank</strong> (e.g., two tied for 2nd &amp; 3rd both get 2.5) and apply tie correction <code>(m³ − m)/12</code>.",
+          ],
+          table: {
+            headers: ["Basis", "Karl Pearson (r)", "Spearman's Rank (ρ)"],
+            rows: [
+              ["Uses", "Actual numerical values", "Ranks / positions"],
+              [
+                "Data Type",
+                "Quantitative paired data",
+                "Ordinal / ranked data",
+              ],
+              ["Relationship", "Linear only", "Monotonic (curved ok)"],
+              ["Outliers", "Strongly affected", "Less affected"],
+            ],
+          },
+          example:
+            "Comparing ranks given to 10 singing contest finalists by Judge A and Judge B.",
+        },
+        {
+          id: 23,
+          unit: "U2",
+          unitLabel: "Unit 2",
+          priority: "P3",
+          marks: "2m",
+          source: "Model QP-4 Q4",
+          title: "Define Covariance",
+          simple:
+            "Covariance tells you the direction in which X and Y move together, but unlike r it depends on units.",
+          points: [
+            "Measures direction of joint variation (positive = same direction, negative = opposite, zero = no linear link).",
+            "<strong>Not bounded</strong> between −1 and +1; depends on the units of measurement.",
+          ],
+          example:
+            "If Cov(height, weight) is positive, taller people tend to weigh more.",
+        },
+        {
+          id: 24,
+          unit: "U2",
+          unitLabel: "Unit 2",
+          priority: "P1",
+          marks: "2m",
+          source: "SE-259 Q6, Model QP-1 Q5, QP-2 Q5, QP-4 Q5",
+          title:
+            "Define Linear Regression, Regression Coefficient & Line of Y on X",
+          simple:
+            "Regression gives you a straight-line formula to predict an unknown value (Y) from a known value (X).",
+          points: [
+            "<strong>Linear Regression:</strong> Studies functional relationship to predict dependent variable (Y) from independent variable (X).",
+            "<strong>Regression Coefficient (b<sub>yx</sub>, b<sub>xy</sub>):</strong> Average change in one variable for a 1-unit change in the other.",
+            "<strong>Line of Y on X:</strong> <code>y − ȳ = b<sub>yx</sub>(x − x̄)</code> or <code>Ŷ = a + bX</code>.",
+          ],
+          example: "Using ad spend (X) to predict next month's sales (Y).",
+        },
+        {
+          id: 25,
+          unit: "U2",
+          unitLabel: "Unit 2",
+          priority: "P1",
+          marks: "6m",
+          source: "Model QP-1 Q12, QP-3 Q12, Unit 2 Notes",
+          title: "Difference Between Correlation & Regression + Practical Uses",
+          simple:
+            "Correlation measures strength of a link; Regression predicts one variable using the other.",
+          table: {
+            headers: ["Basis", "Correlation", "Regression"],
+            rows: [
+              [
+                "Purpose",
+                "Measures degree &amp; direction of link.",
+                "Predicts/estimates one variable from another.",
+              ],
+              [
+                "Variable Roles",
+                "No dependent/independent role.",
+                "Clearly marks dependent (Y) &amp; independent (X).",
+              ],
+              [
+                "Symmetry",
+                "Symmetric (X,Y same as Y,X).",
+                "Asymmetric (Y on X ≠ X on Y).",
+              ],
+              [
+                "Origin &amp; Scale",
+                "Independent of both origin &amp; scale.",
+                "Independent of origin, NOT scale.",
+              ],
+              [
+                "Range / Units",
+                "−1 to +1; unit-free.",
+                "No fixed range; slope has units.",
+              ],
+            ],
+          },
+          points: [
+            "<strong>Uses of Correlation:</strong> Studying price–demand, income–consumption, and ad–sales links.",
+            "<strong>Uses of Regression:</strong> Forecasting sales/demand, estimating cost, economic planning.",
+          ],
+          example:
+            "Checking if ads &amp; sales move together is Correlation; predicting sales for ₹50k ads is Regression.",
+        },
+        {
+          id: 26,
+          unit: "U2",
+          unitLabel: "Unit 2",
+          priority: "P1",
+          marks: "8m",
+          source: "Model QP-1 Q18, QP-3 Q6, Unit 2 Notes",
+          title:
+            "Principle of Least Squares, Normal Equations & Interpretation of Slope",
+          simple:
+            "Least squares picks the one straight line that makes the total squared vertical prediction errors as small as possible.",
+          points: [
+            "<strong>Principle:</strong> Best-fit line minimizes <code>Σ(Y − Ŷ)²</code>. Squaring stops + and − errors from canceling and penalizes big errors.",
+            "<strong>Normal Equations (Y = a + bX):</strong> <code>ΣY = na + bΣX</code> and <code>ΣXY = aΣX + bΣX²</code>.",
+            "<strong>Intercept (a):</strong> Predicted value of Y when X = 0.",
+            "<strong>Slope (b):</strong> Average change in Y for every 1-unit increase in X.",
+            "<strong>Pros/Cons:</strong> Objective &amp; uses all data, but sensitive to outliers and risky for far extrapolation.",
+          ],
+          example:
+            "In Sales = 10 + 2(Ads), slope b = 2 means every ₹1k extra spent on ads predicts ₹2k more sales.",
+        },
+        {
+          id: 27,
+          unit: "U2",
+          unitLabel: "Unit 2",
+          priority: "P2",
+          marks: "6m",
+          source: "Model QP-4 Q12, Unit 2 Notes",
+          title:
+            "Two Regression Lines, Properties of Coefficients & Relation with r",
+          simple:
+            "Y on X predicts Y from X; X on Y predicts X from Y — and they always cross at the mean point (x̄, ȳ).",
+          svg: "regressionLines",
+          points: [
+            "Both regression lines pass through and intersect at <strong>(x̄, ȳ)</strong>.",
+            "Both coefficients (<code>b<sub>yx</sub>, b<sub>xy</sub></code>) have the <strong>same sign as r</strong>.",
+            "Independent of change of origin, <strong>not</strong> of scale.",
+            "If one coefficient is &gt; 1, the other must be &lt; 1 (so their product stays ≤ 1).",
+            "<strong>Relation with r:</strong> <code>r = ±√(b<sub>xy</sub> × b<sub>yx</sub>)</code>.",
+            "If r = ±1 (perfect), both lines <strong>coincide</strong>; if r = 0, both lines are <strong>perpendicular</strong>.",
+          ],
+          example:
+            "Estimating marks from study hours uses Y on X; estimating study hours from marks uses X on Y.",
+        },
+
+        // --- UNIT 3 ---
+        {
+          id: 28,
+          unit: "U3",
+          unitLabel: "Unit 3",
+          priority: "P1",
+          marks: "2m",
+          source: "SE-259 Q2, Model QP-1 Q6/Q7, QP-3 Q4/Q19, QP-4 Q7",
+          title:
+            "Define Probability, Experiment, Trial, Outcome, Sample Space & Basic Rules",
+          simple:
+            "Probability is a number between 0 (impossible) and 1 (certain) measuring how likely an event is.",
+          points: [
+            "<strong>Experiment:</strong> Process producing outcomes (Random = uncertain like coin toss; Deterministic = fixed like 2+3=5).",
+            "<strong>Trial / Outcome / Sample Space (S):</strong> 1 run / single result / set of all possible outcomes (e.g. <code>S = {H, T}</code>).",
+            "<strong>Probability:</strong> <code>P(E) = favorable / total</code>; <code>0 ≤ P(E) ≤ 1</code>; <code>P(S) = 1</code>.",
+            "<strong>Complement Rule:</strong> <code>P(A') = 1 − P(A)</code>.",
+            "<strong>Addition Rule:</strong> <code>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</code>.",
+            "<strong>Multiplication Rule (Independent):</strong> <code>P(A ∩ B) = P(A) × P(B)</code>.",
+          ],
+          example: "Tossing a fair coin has P(Head) = 1/2 = 0.5.",
+        },
+        {
+          id: 29,
+          unit: "U3",
+          unitLabel: "Unit 3",
+          priority: "P1",
+          marks: "8m",
+          source: "Model QP-1 Q19, QP-2 Q7, QP-4 Q6, Handwritten",
+          title: "Events: All 11 Types + Operations with Venn Diagrams",
+          simple:
+            "An event is any subset of outcomes from a sample space — combine them with Union, Intersection, Complement, or Difference.",
+          svg: "venn",
+          points: [
+            "<strong>Simple:</strong> 1 outcome ({3}) | <strong>Compound:</strong> 2+ outcomes ({2,4,6}).",
+            "<strong>Certain:</strong> Always occurs (P=1) | <strong>Impossible:</strong> Never occurs (P=0).",
+            "<strong>Mutually Exclusive:</strong> Cannot happen together (Head &amp; Tail in 1 toss).",
+            "<strong>Exhaustive:</strong> Together cover entire S ({H, T}).",
+            "<strong>Equally Likely:</strong> Same chance (Head &amp; Tail on fair coin).",
+            "<strong>Complementary:</strong> All outcomes NOT in A (A').",
+            "<strong>Independent:</strong> One doesn't affect other (2 coin tosses) | <strong>Dependent:</strong> Affects other (cards without replacement).",
+            "<strong>Identical:</strong> Exact same outcomes (A = B).",
+          ],
+          example:
+            "On a die, A={2,4,6} (even) and B={1,3,5} (odd) are mutually exclusive AND exhaustive.",
+        },
+        {
+          id: 30,
+          unit: "U3",
+          unitLabel: "Unit 3",
+          priority: "P3",
+          marks: "6m",
+          source: "Unit 3 Notes",
+          title:
+            "Approaches to Probability (Classical, Empirical & Subjective)",
+          simple:
+            "Three ways to assign a probability: by pure logic, by past data, or by expert judgment.",
+          points: [
+            "<strong>Classical (Theoretical):</strong> Assumes all outcomes are equally likely (e.g., fair coin or die).",
+            "<strong>Empirical (Relative Frequency):</strong> Based on repeated real-world observations/experiments (e.g., rainy days in Bengaluru over 10 years).",
+            "<strong>Subjective:</strong> Based on personal experience, intuition, or belief (e.g., a doctor estimating recovery chance).",
+          ],
+          example:
+            "Using 10 years of rainfall data to estimate tomorrow's rain chance is the Empirical approach.",
+        },
+        {
+          id: 31,
+          unit: "U3",
+          unitLabel: "Unit 3",
+          priority: "P2",
+          marks: "6m",
+          source: "Unit 3 Notes",
+          title:
+            "Conditional Probability & Bayes' Theorem (Meaning & Applications)",
+          simple:
+            "Conditional probability finds the chance of A given B happened; Bayes' Theorem updates your belief when new evidence arrives.",
+          points: [
+            "<strong>Conditional Probability P(A|B):</strong> Probability of event A occurring given that event B has already occurred.",
+            "<strong>Bayes' Theorem:</strong> Mathematical rule to revise/update initial (prior) probability using new evidence (posterior).",
+            "<strong>Applications:</strong> Medical diagnosis (test results), spam email filters, Naive Bayes ML, fraud detection, weather forecasting.",
+          ],
+          example:
+            "If an email contains 'FREE PRIZE', Bayes' theorem updates the probability that it is spam.",
+        },
+        {
+          id: 32,
+          unit: "U3",
+          unitLabel: "Unit 3",
+          priority: "P1",
+          marks: "6m",
+          source: "SE-259 Q7, Model QP-2 Q6, QP-3 Q8, Handwritten",
+          title: "Random Variable, PMF & PDF (Properties & Comparison Table)",
+          simple:
+            "A random variable turns outcomes into numbers. Use PMF for countable values, PDF for continuous ranges.",
+          points: [
+            "<strong>Random Variable:</strong> Assigns a numerical value to each outcome of a random experiment (e.g., X = number of Heads in 2 tosses).",
+            "<strong>PMF Properties:</strong> <code>P(X=x) ≥ 0</code> and <code>ΣP(x) = 1</code>.",
+            "<strong>PDF Properties:</strong> <code>f(x) ≥ 0</code>, total area under curve = 1, probability at any exact point is <strong>0</strong>.",
+          ],
+          table: {
+            headers: [
+              "Basis",
+              "PMF (Probability Mass Fn)",
+              "PDF (Probability Density Fn)",
+            ],
+            rows: [
+              [
+                "Variable Type",
+                "Discrete (countable)",
+                "Continuous (measured interval)",
+              ],
+              [
+                "At Exact Point",
+                "P(X = x) can be positive",
+                "P(X = x) is always 0",
+              ],
+              ["Example", "No. of defective bulbs", "Height of students"],
+            ],
+          },
+          example:
+            "Counting Heads in 3 coin tosses uses PMF; measuring student heights between 160–170 cm uses PDF.",
+        },
+        {
+          id: 33,
+          unit: "U3",
+          unitLabel: "Unit 3",
+          priority: "P3",
+          marks: "2m",
+          source: "Unit 3 Notes",
+          title: "Expectation E(X) & Variance Var(X) of a Random Variable",
+          simple:
+            "Expectation is the long-run average; Variance measures how widely values spread around that average.",
+          points: [
+            "<strong>Expectation E(X) or μ:</strong> The theoretical mean / average value expected over many repetitions.",
+            "<strong>Variance Var(X) or σ²:</strong> Measures spread/dispersion around E(X). Lower variance = more consistency.",
+          ],
+          example:
+            "Expected number of defective items per production batch helps a factory plan quality checks.",
+        },
+        {
+          id: 34,
+          unit: "U3",
+          unitLabel: "Unit 3",
+          priority: "P1",
+          marks: "8m",
+          source: "SE-259 Q8 & Q19, Handwritten",
+          title:
+            "Normal Probability Distribution: Properties, Empirical Rule & Applications",
+          simple:
+            "The famous symmetric bell curve where most values cluster near the mean and tails taper equally on both sides.",
+          svg: "normalCurve",
+          points: [
+            "1. Bell-shaped, smooth, continuous curve.",
+            "2. Perfectly <strong>symmetrical</strong> around the mean μ.",
+            "3. <strong>Mean = Median = Mode</strong> (all at the center).",
+            "4. Total area under the curve = <strong>1</strong> (100%).",
+            "5. Tails extend infinitely in both directions without touching the X-axis.",
+            "6. Determined by 2 parameters: Mean (μ) = center, SD (σ) = spread.",
+            "7. <strong>Empirical Rule:</strong> ~68% in μ±1σ, ~95% in μ±2σ, ~99.7% in μ±3σ.",
+            "<strong>Applications:</strong> Heights, IQ scores, exam marks, blood pressure, measurement errors.",
+          ],
+          example:
+            "Adult male heights follow a bell curve: most are near average, very few are extremely short or tall.",
+        },
+        {
+          id: 35,
+          unit: "U3",
+          unitLabel: "Unit 3",
+          priority: "P1",
+          marks: "8m",
+          source: "SE-259 Q19, Handwritten",
+          title:
+            "Binomial Probability Distribution: Characteristics & Applications",
+          simple:
+            "Counts how many successes happen in a fixed number of independent yes/no trials.",
+          points: [
+            "Discrete probability distribution.",
+            "<strong>Fixed n</strong> independent trials.",
+            "Only <strong>2 outcomes</strong> per trial: Success (p) or Failure (q = 1 − p).",
+            "<strong>Constant probability (p)</strong> on every trial.",
+            "<strong>Parameters:</strong> n, p | <strong>Mean:</strong> np | <strong>Variance:</strong> npq.",
+            "<strong>Applications:</strong> Coin tosses, defective items in a fixed batch, pass/fail counts, marketing conversions.",
+          ],
+          example:
+            "Tossing a coin 10 times and counting how many Heads you get.",
+        },
+        {
+          id: 36,
+          unit: "U3",
+          unitLabel: "Unit 3",
+          priority: "P2",
+          marks: "6m",
+          source: "Unit 3 Notes",
+          title: "Poisson Distribution: Characteristics & Applications",
+          simple:
+            "Counts how many rare or random events happen inside a fixed block of time, space, or area.",
+          points: [
+            "Discrete probability distribution for <strong>rare/random events</strong>.",
+            "Fixed interval of time, distance, area, or space.",
+            "Events happen independently at a constant average rate <strong>λ</strong>.",
+            "<strong>Parameter:</strong> λ | <strong>Mean = Variance = λ</strong>.",
+            "<strong>Applications:</strong> Help-desk calls per hour, bank arrivals per minute, road accidents per month, typos per page.",
+          ],
+          example:
+            "Number of customer calls arriving at a support desk between 10 AM and 11 AM.",
+        },
+        {
+          id: 37,
+          unit: "U3",
+          unitLabel: "Unit 3",
+          priority: "P1",
+          marks: "8m",
+          source: "Model QP-4 Q19, Unit 3 Notes",
+          title: "Compare Binomial, Poisson & Normal Distributions",
+          simple:
+            "One high-yield table covers all three major distributions for 8 marks.",
+          table: {
+            headers: ["Feature", "Binomial", "Poisson", "Normal"],
+            rows: [
+              ["Type", "Discrete", "Discrete", "Continuous"],
+              ["Parameters", "n, p", "λ", "μ, σ"],
+              ["Mean", "np", "λ", "μ"],
+              ["Variance", "npq", "λ", "σ²"],
+              [
+                "Shape",
+                "Skewed (sym if p=0.5)",
+                "Right-skewed",
+                "Bell-shaped, symmetric",
+              ],
+              [
+                "Key Use",
+                "Successes in fixed trials",
+                "Events in fixed interval",
+                "Continuous measurements",
+              ],
+              [
+                "Example",
+                "Tossing coins",
+                "Call arrivals/hr",
+                "Heights of students",
+              ],
+            ],
+          },
+          example:
+            "Use Binomial for '10 coin tosses', Poisson for 'calls per hour', and Normal for 'weights of packets'.",
+        },
+
+        // --- UNIT 4 ---
+        {
+          id: 38,
+          unit: "U4",
+          unitLabel: "Unit 4",
+          priority: "P1",
+          marks: "6m",
+          source: "SE-259 Q16, Model QP-2 Q8, QP-3 Q7, QP-4 Q13, Handwritten",
+          title:
+            "Population (Finite vs Infinite), Sample, Parameter vs Statistic",
+          simple:
+            "Population is the ENTIRE group (described by a Parameter); Sample is the SELECTED part (described by a Statistic).",
+          table: {
+            headers: ["Finite Population", "Infinite Population"],
+            rows: [
+              [
+                "Limited, countable elements (fixed size).",
+                "Unlimited, uncountable elements.",
+              ],
+              [
+                "E.g., 1,000 students in a college.",
+                "E.g., repeated coin tosses forever.",
+              ],
+            ],
+          },
+          points: [
+            "<strong>Population Parameter:</strong> Numerical value describing the whole population (e.g., μ, P, σ², σ) — fixed, usually unknown.",
+            "<strong>Sample Statistic:</strong> Numerical value calculated from a sample (e.g., x̄, p̂, s², s) — changes from sample to sample.",
+          ],
+          example:
+            "All 1,000 students = Population (true avg μ); 100 selected students = Sample (their avg x̄).",
+        },
+        {
+          id: 39,
+          unit: "U4",
+          unitLabel: "Unit 4",
+          priority: "P2",
+          marks: "6m",
+          source: "Model QP-1 Q13, Ch 9 Notes",
+          title:
+            "Census vs Sampling Method + Principle of Statistical Regularity & Need",
+          simple:
+            "Census studies every single unit; Sampling studies a representative slice to save time, cost, and items.",
+          table: {
+            headers: ["Basis", "Census Method", "Sampling Method"],
+            rows: [
+              [
+                "Coverage",
+                "Every unit (complete enumeration)",
+                "Selected units (partial enumeration)",
+              ],
+              [
+                "Time &amp; Cost",
+                "High time, cost &amp; manpower",
+                "Economical &amp; fast",
+              ],
+              [
+                "Sampling Error",
+                "No sampling error",
+                "Sampling error may occur",
+              ],
+              [
+                "Destructive Test",
+                "Not suitable",
+                "Essential (e.g., testing bulbs)",
+              ],
+            ],
+          },
+          points: [
+            "<strong>Principle of Statistical Regularity:</strong> A sufficiently large sample selected randomly tends to represent the characteristics of the entire population.",
+            "<strong>Need for Sampling:</strong> Saves time/money, practical for huge populations, allows detailed study, essential for destructive testing.",
+          ],
+          example:
+            "You can't break every lightbulb in a factory to test lifespan — you sample a few.",
+        },
+        {
+          id: 40,
+          unit: "U4",
+          unitLabel: "Unit 4",
+          priority: "P1",
+          marks: "8m",
+          source: "SE-259 Q22, Model QP-1 Q13, Ch 9 & 10 Notes",
+          title: "Methods of Sampling (Probability & Non-Probability)",
+          simple:
+            "Probability sampling uses fair random chance; Non-probability sampling relies on convenience or judgment.",
+          points: [
+            "<strong>Probability Sampling (known chance, unbiased):</strong><br/>• <em>Simple Random:</em> Equal chance (lottery method).<br/>• <em>Systematic:</em> Every nth unit after random start.<br/>• <em>Stratified:</em> Split into homogeneous strata (BCA/BCom/BBA), sample each.<br/>• <em>Cluster:</em> Randomly pick whole clusters (e.g., 10 schools).<br/>• <em>Multistage:</em> Districts → colleges → students.",
+            "<strong>Non-Probability Sampling (no random chance, faster but bias risk):</strong><br/>• <em>Convenience:</em> Easily available (canteen).<br/>• <em>Judgment/Purposive:</em> Researcher picks experts.<br/>• <em>Quota:</em> Fixed count per group (50 male/50 female).<br/>• <em>Snowball:</em> Participants refer others (hard-to-reach groups).",
+          ],
+          table: {
+            headers: ["Probability Sampling", "Non-Probability Sampling"],
+            rows: [
+              [
+                "Random selection; known chance.",
+                "Non-random; unknown chance.",
+              ],
+              [
+                "Less bias; good for generalization.",
+                "Higher bias risk; limited generalization.",
+              ],
+            ],
+          },
+          example:
+            "Picking every 10th student from the register is Systematic; asking friends in the canteen is Convenience.",
+        },
+        {
+          id: 41,
+          unit: "U4",
+          unitLabel: "Unit 4",
+          priority: "P3",
+          marks: "2m",
+          source: "Ch 9 Notes",
+          title: "Sampling With Replacement vs Without Replacement",
+          simple:
+            "Either you put the picked item back before the next draw (can repeat), or keep it aside (no repeat).",
+          table: {
+            headers: ["Basis", "With Replacement", "Without Replacement"],
+            rows: [
+              [
+                "Action",
+                "Selected unit returned.",
+                "Selected unit kept aside.",
+              ],
+              ["Repetition", "Allowed more than once.", "Cannot repeat."],
+              [
+                "Population &amp; Prob.",
+                "Unchanged at each draw.",
+                "Decreases / changes after each draw.",
+              ],
+            ],
+          },
+          example:
+            "Drawing numbered slips 1–5 from a bowl and either putting slip #3 back or leaving it on the table.",
+        },
+        {
+          id: 42,
+          unit: "U4",
+          unitLabel: "Unit 4",
+          priority: "P1",
+          marks: "8m",
+          source: "SE-259 Q20a, Model QP-1 Q8, QP-3 Q9, QP-4 Q8, Handwritten",
+          title:
+            "Sampling Distribution of the Sample Mean (+ Comparison Table)",
+          simple:
+            "Take ALL possible samples of size n, find the mean of each — the distribution of those means is the sampling distribution.",
+          points: [
+            "<strong>4 Key Properties:</strong> (1) Its mean equals population mean <code>μ</code> (unbiased), (2) Its SD is Standard Error (shrinks as n grows), (3) Becomes Normal for large n (CLT), (4) Basis of statistical inference.",
+          ],
+          table: {
+            headers: ["Population Dist.", "Sample Dist.", "Sampling Dist."],
+            rows: [
+              [
+                "All individual values in population.",
+                "Individual values in ONE sample.",
+                "Statistic (e.g. mean) across ALL samples of size n.",
+              ],
+              [
+                "E.g., marks of all 1,000 students.",
+                "E.g., marks of 100 students.",
+                "E.g., averages of all possible groups of 100.",
+              ],
+            ],
+          },
+          example:
+            "Every group of 50 students gives a slightly different avg mark; plotting all those averages gives the sampling distribution.",
+        },
+        {
+          id: 43,
+          unit: "U4",
+          unitLabel: "Unit 4",
+          priority: "P1",
+          marks: "2m",
+          source:
+            "SE-259 Q10, Model QP-1 Q9, QP-2 Q9, QP-3 Q10, QP-4 Q9, Handwritten",
+          title: "Standard Error (Mean, Proportion & Difference of Means)",
+          simple:
+            "Standard Error (SE) is just the Standard Deviation of a sampling distribution — smaller SE means a more precise estimate!",
+          points: [
+            "<strong>SE of Sample Mean:</strong> <code>SE = σ / √n</code>",
+            "<strong>SE of Sample Proportion:</strong> <code>SE = √(pq / n)</code> (where q = 1 − p)",
+            "<strong>SE of Difference of Means:</strong> <code>SE = √(σ₁²/n₁ + σ₂²/n₂)</code>",
+            "<strong>Key Rule:</strong> Increasing sample size <strong>n</strong> decreases SE and increases precision.",
+          ],
+          example:
+            "Doubling the survey size shrinks SE, making your sample average closer to the true college average.",
+        },
+        {
+          id: 44,
+          unit: "U4",
+          unitLabel: "Unit 4",
+          priority: "P2",
+          marks: "8m",
+          source: "Model QP-2 Q19, Ch 9 Notes",
+          title: "Central Limit Theorem (CLT) & Role in Normal Approximation",
+          simple:
+            "Even if the population isn't bell-shaped, sample means WILL form a Normal bell curve if sample size n is large enough!",
+          points: [
+            "<strong>Statement:</strong> For a sufficiently large sample size (n), the sampling distribution of the sample mean tends to Normal <code>N(μ, σ²/n)</code>, regardless of the population's original shape.",
+            "<strong>Role in Approximation:</strong> Lets us use Z-tables for non-normal populations; forms the backbone of hypothesis testing, confidence intervals, and binomial/proportion approximation.",
+          ],
+          example:
+            "Individual incomes are heavily skewed, but average incomes of random groups of 100 people form a Normal curve.",
+        },
+        {
+          id: 45,
+          unit: "U4",
+          unitLabel: "Unit 4",
+          priority: "P2",
+          marks: "6m",
+          source: "Model QP-1 Q10, QP-2 Q10 & Q13, Ch 10 Notes",
+          title:
+            "Point vs Interval Estimation & Properties of a Good Estimator",
+          simple:
+            "Point estimation gives ONE number; Interval estimation gives a safe range. Remember good estimator traits with 'UCES'!",
+          points: [
+            "<strong>Point Estimate:</strong> Single numerical value estimating a parameter (e.g., avg marks x̄ = 65).",
+            "<strong>Interval Estimate:</strong> A range with confidence level where parameter likely lies (e.g., 60 to 70).",
+            "<strong>Properties of a Good Estimator (U-C-E-S):</strong><br/>• <strong>Unbiasedness:</strong> Expected value equals true parameter.<br/>• <strong>Consistency:</strong> Approaches true value as n increases.<br/>• <strong>Efficiency:</strong> Minimum variance among estimators.<br/>• <strong>Sufficiency:</strong> Uses all relevant info in the sample.",
+          ],
+          example:
+            "Saying 'the mean is 65' is a point estimate; saying 'between 62 and 68 with 95% confidence' is an interval estimate.",
+        },
+        {
+          id: 46,
+          unit: "U4",
+          unitLabel: "Unit 4",
+          priority: "P1",
+          marks: "8m",
+          source: "SE-259 Q9 & Q21, Model QP-4 Q10 & Q18, Ch 10 Notes",
+          title:
+            "Hypothesis Testing: Meaning, Importance, H0 vs H1, Steps & Significance",
+          simple:
+            "Hypothesis testing is a formal courtroom trial for a statistical claim using sample data as evidence.",
+          points: [
+            "<strong>Meaning &amp; Importance:</strong> Procedure to evaluate a claim about a population. Used in decisions, research validity, and quality control.",
+            "<strong>H₀ (Null) vs H₁ (Alternative):</strong> H₀ assumes <em>no effect/difference</em>; H₁ contradicts H₀ (research claim).",
+            "<strong>Tests:</strong> One-tailed (directional: &gt; or &lt;) vs Two-tailed (≠).",
+            "<strong>Significance Level (α):</strong> Max acceptable Type I error risk (usually 5% or 1%). <strong>P-value:</strong> Evidence against H₀ (if p ≤ α, reject H₀).",
+            "<strong>8-Step Procedure:</strong> 1) Frame claim → 2) State H₀ &amp; H₁ → 3) Fix α → 4) Choose test → 5) Collect data → 6) Compute test stat → 7) Find p-value / critical value → 8) Reject or Fail to Reject H₀.",
+          ],
+          example:
+            "Testing whether a new teaching method raises average class marks above 60.",
+        },
+        {
+          id: 47,
+          unit: "U4",
+          unitLabel: "Unit 4",
+          priority: "P1",
+          marks: "8m",
+          source: "SE-259 Q21, Ch 10 Notes",
+          title:
+            "Types of Hypothesis Tests (t-test, z-test, ANOVA, Chi-Square)",
+          simple:
+            "Pick the right test based on sample size, how many groups you compare, and whether data is numbers or categories.",
+          table: {
+            headers: ["Test", "When Used", "Sub-types / Example"],
+            rows: [
+              [
+                "t-test",
+                "Comparing means; small n / unknown σ",
+                "1-sample, Independent, Paired (e.g., before/after marks).",
+              ],
+              [
+                "z-test",
+                "Known σ / large n / proportions",
+                "Checking if 500g product claim holds (n=36).",
+              ],
+              [
+                "ANOVA",
+                "Comparing 3+ group means at once",
+                "One-way, Two-way (e.g., 3 teaching methods).",
+              ],
+              [
+                "Chi-Square (χ²)",
+                "Categorical counts / frequencies",
+                "Goodness-of-fit, Independence, Homogeneity (gender vs course).",
+              ],
+            ],
+          },
+          example:
+            "Use t-test for 2 classes, ANOVA for 3 classes, and Chi-square for Gender vs BCA/BCom choice.",
+        },
+        {
+          id: 48,
+          unit: "U4",
+          unitLabel: "Unit 4",
+          priority: "P2",
+          marks: "6m",
+          source: "Model QP-3 Q13, Ch 10 Notes",
+          title: "Type I Error (α) vs Type II Error (β) with Examples",
+          simple:
+            "Type I is a false alarm (rejecting what's actually true); Type II is a missed signal (failing to reject what's actually false).",
+          table: {
+            headers: ["Basis", "Type I Error (α)", "Type II Error (β)"],
+            rows: [
+              [
+                "Definition",
+                "Rejecting a <strong>TRUE</strong> H₀.",
+                "Failing to reject a <strong>FALSE</strong> H₀.",
+              ],
+              ["Other Name", "False Positive", "False Negative"],
+              [
+                "Link",
+                "Related to significance level (α).",
+                "Related to power of test.",
+              ],
+              [
+                "Example",
+                "Rejecting a good batch as defective.",
+                "Accepting a defective batch as good.",
+              ],
+            ],
+          },
+          example:
+            "Declaring an ineffective medicine works is Type I; missing a medicine that actually cures is Type II.",
+        },
+        {
+          id: 49,
+          unit: "U4",
+          unitLabel: "Unit 4",
+          priority: "P3",
+          marks: "2m",
+          source: "Ch 10 Notes",
+          title: "Difference Between Estimation & Hypothesis Testing",
+          simple:
+            "Estimation asks 'What is the unknown value?'; Hypothesis testing asks 'Is this specific claim true?'",
+          table: {
+            headers: ["Basis", "Estimation", "Hypothesis Testing"],
+            rows: [
+              [
+                "Goal",
+                "Find an approximate population value.",
+                "Examine/verify a claim about population.",
+              ],
+              [
+                "Output",
+                "Single value or confidence interval.",
+                "Decision: Reject or Fail to Reject H₀.",
+              ],
+              [
+                "Methods",
+                "Point &amp; Interval estimation.",
+                "t-test, z-test, ANOVA, Chi-square.",
+              ],
+            ],
+          },
+          example:
+            "Finding average marks of students = Estimation; testing if average &gt; 60 = Hypothesis Testing.",
+        },
+      ];
+
+      /* =====================================================================
+       STATE & PERSISTENCE
+       ===================================================================== */
+      const STORAGE_KEY = "bu_bca_ps_mastered_v1";
+      const THEME_KEY = "bu_bca_ps_theme_v1";
+
+      let masteredSet = new Set(
+        JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"),
+      );
+      let filters = { search: "", unit: "all", marks: "all", priority: "all" };
+      let allExpanded = false;
+
+      // Flashcard state
+      let fcQueue = [];
+      let fcIndex = 0;
+      let fcFlipped = false;
+
+      /* =====================================================================
+       THEME TOGGLE
+       ===================================================================== */
+      const themeBtn = document.getElementById("themeBtn");
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        themeBtn.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+        localStorage.setItem(THEME_KEY, theme);
+      }
+      const savedTheme =
+        localStorage.getItem(THEME_KEY) ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light");
+      applyTheme(savedTheme);
+      themeBtn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      /* =====================================================================
+       PROGRESS BAR
+       ===================================================================== */
+      function updateProgress() {
+        const count = masteredSet.size;
+        const pct = Math.round((count / QUESTIONS.length) * 100);
+        document.getElementById("progressFill").style.width = pct + "%";
+        document.getElementById("progressLabel").textContent =
+          `${count} / ${QUESTIONS.length} Mastered`;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredSet]));
+      }
+
+      /* =====================================================================
+       RENDER TABLE HELPER
+       ===================================================================== */
+      function renderTable(tbl) {
+        if (!tbl) return "";
+        const ths = tbl.headers.map((h) => `<th>${h}</th>`).join("");
+        const trs = tbl.rows
+          .map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`)
+          .join("");
+        return `<div class="table-wrap"><table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+      }
+
+      /* =====================================================================
+       RENDER ACCORDION LIST
+       ===================================================================== */
+      const cardsList = document.getElementById("cardsList");
+
+      function getFilteredQuestions() {
+        const q = filters.search.trim().toLowerCase();
+        return QUESTIONS.filter((item) => {
+          if (filters.unit !== "all" && item.unit !== filters.unit)
+            return false;
+          if (filters.marks !== "all" && item.marks !== filters.marks)
+            return false;
+          if (filters.priority !== "all" && item.priority !== filters.priority)
+            return false;
+          if (q) {
+            const hay = (
+              item.title +
+              " " +
+              item.simple +
+              " " +
+              (item.points || []).join(" ") +
+              " " +
+              item.example +
+              " " +
+              item.source
+            ).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderCards() {
+        const list = getFilteredQuestions();
+        document.getElementById("resultsCount").textContent =
+          `Showing ${list.length} of ${QUESTIONS.length} questions`;
+
+        if (list.length === 0) {
+          cardsList.innerHTML = `<div class="empty-state">No theory questions match your current filters. Try clearing your search or selecting "All".</div>`;
+          return;
+        }
+
+        cardsList.innerHTML = list
+          .map((item) => {
+            const isDone = masteredSet.has(item.id);
+            const pClass = `badge-${item.priority.toLowerCase()}`;
+            const uClass = `badge-${item.unit.toLowerCase()}`;
+            const pointsHtml = item.points
+              ? `<ul class="points-list">${item.points.map((p) => `<li>${p}</li>`).join("")}</ul>`
+              : "";
+            const tableHtml = item.table ? renderTable(item.table) : "";
+            const svgHtml = item.svg ? SVGS[item.svg] : "";
+
+            return `
+          <article class="card ${isDone ? "mastered" : ""} ${allExpanded ? "open" : ""}" data-id="${item.id}">
+            <div class="card-header">
+              <div class="check-wrap">
+                <input type="checkbox" class="check-input" data-check="${item.id}" ${isDone ? "checked" : ""} aria-label="Mark question ${item.id} mastered" />
+              </div>
+              <div class="card-title-area">
+                <div class="badges-row">
+                  <span class="badge ${pClass}">${item.priority}</span>
+                  <span class="badge ${uClass}">${item.unitLabel}</span>
+                  <span class="badge badge-marks">${item.marks}</span>
+                  <span class="badge badge-source">${item.source}</span>
+                </div>
+                <div class="card-title">${item.id}. ${item.title}</div>
+              </div>
+              <span class="chevron">▼</span>
+            </div>
+            <div class="card-body">
+              <div class="section-block">
+                <div class="section-title">Simple Idea (From Scratch)</div>
+                <div class="simple-box">${item.simple}</div>
+              </div>
+              <div class="section-block">
+                <div class="section-title">Exam-Ready Points</div>
+                ${pointsHtml}
+                ${tableHtml}
+                ${svgHtml}
+              </div>
+              <div class="section-block">
+                <div class="section-title">Real-World Example</div>
+                <div class="example-box">${item.example}</div>
+              </div>
+            </div>
+          </article>
+        `;
+          })
+          .join("");
+      }
+
+      // Event delegation for accordion toggle & checkboxes
+      cardsList.addEventListener("click", (e) => {
+        const cb = e.target.closest(".check-input");
+        if (cb) {
+          e.stopPropagation();
+          const id = Number(cb.dataset.check);
+          const card = cb.closest(".card");
+          if (cb.checked) {
+            masteredSet.add(id);
+            card.classList.add("mastered");
+          } else {
+            masteredSet.delete(id);
+            card.classList.remove("mastered");
+          }
+          updateProgress();
+          return;
+        }
+        const header = e.target.closest(".card-header");
+        if (header) {
+          header.closest(".card").classList.toggle("open");
+        }
+      });
+
+      // Expand / Collapse All
+      const toggleAllBtn = document.getElementById("toggleAllBtn");
+      toggleAllBtn.addEventListener("click", () => {
+        allExpanded = !allExpanded;
+        toggleAllBtn.textContent = allExpanded ? "Collapse All" : "Expand All";
+        document
+          .querySelectorAll(".card")
+          .forEach((c) => c.classList.toggle("open", allExpanded));
+      });
+
+      // Reset Progress
+      document
+        .getElementById("resetProgressBtn")
+        .addEventListener("click", () => {
+          if (masteredSet.size === 0) return;
+          masteredSet.clear();
+          updateProgress();
+          renderCards();
+          buildFlashQueue();
+          renderFlashcard();
+        });
+
+      // Search & Filter pills
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        filters.search = e.target.value;
+        renderCards();
+      });
+
+      function bindFilterGroup(containerId, key) {
+        const el = document.getElementById(containerId);
+        el.addEventListener("click", (e) => {
+          const pill = e.target.closest(".pill");
+          if (!pill) return;
+          el.querySelectorAll(".pill").forEach((p) =>
+            p.classList.remove("active"),
+          );
+          pill.classList.add("active");
+          filters[key] = pill.dataset[key];
+          renderCards();
+        });
+      }
+      bindFilterGroup("unitFilters", "unit");
+      bindFilterGroup("marksFilters", "marks");
+      bindFilterGroup("priorityFilters", "priority");
+
+      /* =====================================================================
+       MODE TABS & 2-MINUTE FLASHCARD MODE
+       ===================================================================== */
+      const tabList = document.getElementById("tabList");
+      const tabFlash = document.getElementById("tabFlash");
+      const listView = document.getElementById("listView");
+      const flashcardView = document.getElementById("flashcardView");
+
+      tabList.addEventListener("click", () => {
+        tabList.classList.add("active");
+        tabFlash.classList.remove("active");
+        listView.classList.remove("hidden");
+        flashcardView.classList.remove("active");
+        renderCards();
+      });
+
+      tabFlash.addEventListener("click", () => {
+        tabFlash.classList.add("active");
+        tabList.classList.remove("active");
+        listView.classList.add("hidden");
+        flashcardView.classList.add("active");
+        buildFlashQueue();
+        renderFlashcard();
+      });
+
+      function buildFlashQueue() {
+        fcQueue = QUESTIONS.filter((q) => !masteredSet.has(q.id));
+        fcIndex = 0;
+        fcFlipped = false;
+      }
+
+      function shuffleQueue() {
+        for (let i = fcQueue.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [fcQueue[i], fcQueue[j]] = [fcQueue[j], fcQueue[i]];
+        }
+        fcIndex = 0;
+        fcFlipped = false;
+      }
+
+      const flashcardBox = document.getElementById("flashcardBox");
+      const fcRemaining = document.getElementById("fcRemaining");
+
+      function renderFlashcard() {
+        fcRemaining.textContent = `${fcQueue.length} unmastered remaining`;
+        if (fcQueue.length === 0) {
+          flashcardBox.classList.remove("flipped");
+          flashcardBox.innerHTML = `
+          <div style="text-align:center;">
+            <div style="font-size:2.2rem;margin-bottom:8px;">🎉</div>
+            <div class="fc-question">All 49 Theory Questions Mastered!</div>
+            <div class="fc-hint">Switch back to Full Theory Guide to review diagrams or hit Reset Progress to practice again.</div>
+          </div>
+        `;
+          return;
+        }
+
+        const item = fcQueue[fcIndex % fcQueue.length];
+        const pClass = `badge-${item.priority.toLowerCase()}`;
+        const uClass = `badge-${item.unit.toLowerCase()}`;
+
+        if (!fcFlipped) {
+          flashcardBox.classList.remove("flipped");
+          flashcardBox.innerHTML = `
+          <div class="badges-row">
+            <span class="badge ${pClass}">${item.priority}</span>
+            <span class="badge ${uClass}">${item.unitLabel}</span>
+            <span class="badge badge-marks">${item.marks}</span>
+          </div>
+          <div class="fc-side-tag">Question • Tap to Reveal Answer</div>
+          <div class="fc-question">${item.id}. ${item.title}</div>
+          <div class="fc-hint">👆 Tap anywhere on this card to flip</div>
+        `;
+        } else {
+          flashcardBox.classList.add("flipped");
+          flashcardBox.innerHTML = `
+          <div class="badges-row">
+            <span class="badge ${pClass}">${item.priority}</span>
+            <span class="badge ${uClass}">${item.unitLabel}</span>
+            <span class="badge badge-marks">${item.marks}</span>
+          </div>
+          <div class="fc-side-tag">Answer</div>
+          <div class="simple-box" style="margin-bottom:10px;"><strong>Simple Idea:</strong> ${item.simple}</div>
+          <div class="example-box"><strong>Real-World Example:</strong> ${item.example}</div>
+          <div class="fc-hint">👆 Tap to flip back • Hit "Got It" if you know it!</div>
+        `;
+        }
+      }
+
+      flashcardBox.addEventListener("click", () => {
+        if (fcQueue.length === 0) return;
+        fcFlipped = !fcFlipped;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcGotItBtn").addEventListener("click", () => {
+        if (fcQueue.length === 0) return;
+        const item = fcQueue[fcIndex % fcQueue.length];
+        masteredSet.add(item.id);
+        updateProgress();
+        fcQueue.splice(fcIndex % fcQueue.length, 1);
+        if (fcIndex >= fcQueue.length) fcIndex = 0;
+        fcFlipped = false;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcNextBtn").addEventListener("click", () => {
+        if (fcQueue.length === 0) return;
+        fcIndex = (fcIndex + 1) % fcQueue.length;
+        fcFlipped = false;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcResetBtn").addEventListener("click", () => {
+        buildFlashQueue();
+        shuffleQueue();
+        renderFlashcard();
+      });
+
+      /* =====================================================================
+       INIT
+       ===================================================================== */
+      updateProgress();
+      renderCards();
+    </script>
+  </body>
+</html>
